@@ -1,0 +1,37 @@
+# Local backup of the original TACO checkout and historical drafts
+/.local/
+
+# Only the published TACO annotations are part of the checkout.
+/data/*
+!/data/annotations.json
+/runs/
+/weights/
+/Ultralytics/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.part
+*.cache
+*.log
+
+# Python, notebooks and local environments
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+build/
+dist/
+
+# Editors and OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
