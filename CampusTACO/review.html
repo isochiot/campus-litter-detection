@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校园垃圾标注复核</title>
+<style>
+:root{--ink:#152725;--muted:#647370;--line:#d9e1de;--accent:#096b59;--light:#e7f5ed;--amber:#a15d12;--mat:#1c2729}
+*{box-sizing:border-box}
+body{background:#f2f5f3;color:var(--ink);margin:0;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:0;background:none;border-radius:7px;padding:0;font-weight:550}
+button:hover{filter:brightness(.94)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #37abcf;outline-offset:2px}
+button svg,.logo{height:17px;width:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1500px,95%);margin:auto}
+header .wrap,.toolbar,.section-title,.caption,#stats,.tools,.modes,.pair,.identity,.actions,.counter,.key{display:flex;align-items:center}
+header .wrap,.toolbar,.section-title,.caption,#stats{justify-content:space-between;gap:12px}
+header .wrap{min-height:76px}
+.identity,.actions,.tools{gap:12px}
+h1,h2,p{margin:0}
+h1{font-size:20px;letter-spacing:.02em;line-height:1.3}
+.logo{height:38px;width:38px;padding:7px;border-radius:10px;background:var(--accent);color:white}
+.meta,.sub{color:var(--muted);font-size:12px}
+.meta{letter-spacing:.14em;font-weight:600;font-size:10px;padding-top:2px}
+.actions button{padding:10px 14px;white-space:nowrap}
+#reset{color:#465b56}#reset:hover{background:#f3f7f5}
+#export{color:white;background:var(--accent)}
+.counter{gap:5px;color:var(--muted);font-size:13px;border-right:1px solid var(--line);padding-right:18px}
+.counter strong{font-size:16px;color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,28vw,400px);gap:20px;padding:22px 0 28px;align-items:start}
+.viewer,aside{min-width:0}
+.monitor{background:var(--mat);border-radius:13px;overflow:hidden;box-shadow:0 1px 3px #25443b0f;color:white}
+.toolbar{min-height:56px;padding:10px 16px;border-bottom:1px solid #ffffff16;font-size:13px}
+.pair{gap:9px;white-space:nowrap}
+.pair button{height:31px;width:31px;color:#d8e5e2;border-radius:6px}
+.pair button:hover{background:#374747}
+#position{font-weight:550;letter-spacing:.06em;min-width:56px;text-align:center}
+.modes{background:#0e191b;border-radius:8px;padding:3px;color:#b4c6c4;gap:2px}
+.modes button{padding:5px 12px;font-size:13px;line-height:1.5;border-radius:5px}
+.modes [aria-pressed=true]{background:#f7faf8;color:#0f322c}
+.show{display:flex;align-items:center;cursor:pointer;gap:6px;white-space:nowrap;margin:0 4px;color:#eef6f3}
+input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0;flex:none}
+#overlay{accent-color:#75e9c5}
+#stage{position:relative;height:clamp(413px,calc(100svh - 316px),1010px);background:#111a1d}
+#view{width:100%;height:100%;display:block}
+#status{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#dae7e5;pointer-events:none}
+.caption{padding:11px 17px;font-size:12px;color:#b9c9c8;flex-wrap:wrap}
+#filename{overflow-wrap:anywhere}
+.key{gap:6px;white-space:nowrap}
+.key i{width:9px;height:9px;border-radius:2px;background:#39ffd4}
+.key i+span+i{margin-left:10px;background:#ffbe59}
+#photos{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-top:14px}
+#photos button{position:relative;height:clamp(62px,6.5vw,102px);border-radius:8px;background:#d8e0dd}
+#photos img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+#photos button[aria-current=true]{box-shadow:0 0 0 2px white,0 0 0 4px var(--accent)}
+#photos span{background:#101c1cc7;color:white;position:absolute;top:6px;left:6px;padding:0 6px;font-size:12px;line-height:21px;border-radius:4px}
+#photos button[aria-current=true] span{background:var(--accent)}
+aside{display:grid;gap:14px}
+.panel{border:1px solid var(--line);border-radius:13px;background:white;box-shadow:0 1px 2px #172b1b04;padding:20px}
+h2{font-size:17px;line-height:1.5}
+#targets{display:grid;gap:8px;margin-top:14px;max-height:clamp(200px,35vh,400px);overflow:auto;padding:3px;margin-inline:-3px}
+.row{display:flex;align-items:center;background:#fff;gap:2px;border:1px solid var(--line);border-radius:9px}
+.row.selected{background:#eff9f4;border-color:#37957e;box-shadow:inset 0 0 0 .4px #37957e}
+.row button{justify-content:flex-start;gap:11px;flex:1;min-width:0;padding:11px 0 11px 12px;text-align:left;overflow-wrap:anywhere}
+.row label{display:flex;align-items:center;justify-content:center;padding:12px;cursor:pointer;align-self:stretch}
+.index{display:inline-grid;place-items:center;flex:none;border-radius:6px;height:25px;min-width:25px;padding:0 4px;background:#d9f1e6;color:#0b6753;font-size:13px;font-weight:650}
+.off .index{background:#fff0d6;color:var(--amber)}
+.line{min-width:0;display:grid}
+.line .sub{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#detail h2{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere;min-width:0}
+#detail[hidden]{display:none}
+#detail p{color:#475b57;line-height:1.7;font-size:13px;margin:10px 0 18px}
+#detail label{font-weight:600;font-size:13px}
+select{display:block;border:1px solid #becdc8;background:white;width:100%;min-width:0;border-radius:7px;height:41px;padding:0 8px;margin-top:6px}
+#stats{border-top:1px solid #e3eae6;margin-top:17px;padding-top:14px;font-size:13px;flex-wrap:wrap;gap:6px}
+#stats span{display:grid;gap:2px;color:var(--muted);font-size:12px}
+#stats b{font-weight:550;font-size:13px;color:var(--ink)}
+.hint{color:var(--muted);font-size:12px;padding:0 4px;line-height:1.75}
+#toast{pointer-events:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#142b27;color:white;padding:10px 18px;box-shadow:0 6px 20px #1828242b;border-radius:9px;max-width:90%;width:max-content}
+#toast:empty{display:none}
+@media(max-width:1020px){
+ .wrap{width:96%} main{gap:14px;grid-template-columns:minmax(0,1fr) 310px;padding-top:14px}
+ .tools,.actions,.pair{gap:6px}.toolbar{padding:9px 10px}.panel{padding:16px}.caption{padding:10px 13px}
+ #photos{gap:8px}#photos span{top:4px;left:4px;font-size:11px;padding:0 4px}
+}
+@media(max-width:815px){
+ .wrap{width:93%}main{display:block}aside{margin-top:17px}
+ .counter{display:none}#stage{height:clamp(330px,54svh,650px)}
+ #photos button{height:clamp(48px,12vw,82px)}#photos{margin-top:12px}
+ .toolbar{min-height:50px}
+ #targets{max-height:none}.row button{padding-block:9px}
+}
+@media(max-width:570px){
+ h1{font-size:16px}.meta{font-size:9px}.identity{gap:7px}.logo{width:29px;height:29px;padding:5px;border-radius:7px}
+ header .wrap{min-height:64px;gap:2px}.actions{gap:4px}.actions button{font-size:12px;padding:9px;gap:4px}
+ #reset span{display:none}#reset{padding-inline:7px}
+ .modes button{padding:5px 8px;font-size:12px}.toolbar{gap:2px;padding:8px}.show{font-size:12px;margin:0;gap:4px}
+ .pair{gap:0}#position{font-size:12px;letter-spacing:0;min-width:43px}.pair button{width:27px}
+ .caption{gap:4px 10px;font-size:11px;padding:9px}.key{gap:4px}.key i+span+i{margin-left:5px}
+ #photos{gap:7px}#photos span{top:auto;bottom:2px;left:2px;font-size:10px;line-height:16px}
+ select{font-size:16px}#stage{height:clamp(280px,47svh,550px)}
+}
+@media(max-width:360px){.logo,#export svg{display:none}.pair button{width:22px}.modes button{padding-inline:5px}.toolbar{padding:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="identity">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2H3a1 1 0 0 0-1 1v5m14-6h5a1 1 0 0 1 1 1v5M8 22H3a1 1 0 0 1-1-1v-5m14 6h5a1 1 0 0 0 1-1v-5"/><path d="M8 16c-4-7 5-7 9-10 1 8-2 13-9 10Zm-2 2 7-7"/></svg>
+    <div><h1>校园垃圾标注复核</h1><p class="meta">TACO &nbsp; / &nbsp; COCO &nbsp; · &nbsp; 初标</p></div>
+  </div>
+  <div class="actions">
+    <div class="counter" aria-live="polite">保留 <strong id="count"></strong> 个目标</div>
+    <button id="reset" aria-label="恢复默认" title="恢复所有照片的默认标注"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 2 8"/></svg><span>恢复默认</span></button>
+    <button id="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 JSON</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="viewer" aria-label="照片与实例标注">
+    <div class="monitor">
+      <div class="toolbar">
+        <div class="pair">
+          <button id="previous" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <span id="position"></span>
+          <button id="next" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="tools">
+          <div class="modes"><button id="full">全图</button><button id="focus">局部放大</button></div>
+          <label class="show"><input id="overlay" type="checkbox" checked>显示标注</label>
+        </div>
+      </div>
+      <div id="stage"><canvas id="view" aria-label="照片、分割轮廓和外接框"></canvas><div id="status" role="status"></div></div>
+      <div class="caption"><span id="filename"></span><span class="key"><i></i><span>保留</span><i></i><span>不导出</span></span></div>
+    </div>
+    <nav id="photos" aria-label="照片列表"></nav>
+  </section>
+  <aside>
+    <section class="panel">
+      <div class="section-title"><h2>本图目标</h2><span class="sub" id="photoCount"></span></div>
+      <div id="targets"></div>
+      <p class="sub" style="margin-top:10px">点名称放大查看。勾选要导出的目标。</p>
+    </section>
+    <section id="detail" class="panel">
+      <h2><span class="index" id="index"></span><span id="name"></span></h2>
+      <p id="note"></p>
+      <label for="category">TACO 类别</label>
+      <select id="category"></select>
+      <div id="stats"><span>外接框尺寸<b id="bounds"></b></span><span>轮廓面积<b id="area"></b></span><span>标注 ID<b id="id"></b></span></div>
+    </section>
+    <p class="hint">修改仅在当前页有效，关闭前请导出。导出会跳过没有勾选目标的照片，避免把它们当作无垃圾样本。</p>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const db = {"info":{"year":2026,"version":"0.1","description":"Campus litter, batch 01. AI-assisted draft with partial user confirmation. TACO taxonomy, COCO instance segmentation.","contributor":null,"url":null,"date_created":"2026-12-15"},"images":[{"id":1500,"width":1280,"height":1707,"file_name":"campus_01/000001.jpg","license":null,"flickr_url":null,"coco_url":null,"date_captured":null,"flickr_640_url":null},{"id":1501,"width":1280,"height":1707,"file_name":"campus_01/000002.jpg","license":null,"flickr_url":null,"coco_url":null,"date_captured":null,"flickr_640_url":null},{"id":1502,"width":1280,"height":1707,"file_name":"campus_01/000003.jpg","license":null,"flickr_url":null,"coco_url":null,"date_captured":null,"flickr_640_url":null},{"id":1503,"width":1280,"height":1707,"file_name":"campus_01/000004.jpg","license":null,"flickr_url":null,"coco_url":null,"date_captured":null,"flickr_640_url":null},{"id":1504,"width":1280,"height":1707,"file_name":"campus_01/000005.jpg","license":null,"flickr_url":null,"coco_url":null,"date_captured":null,"flickr_640_url":null},{"id":1505,"width":4284,"height":5712,"file_name":"campus_01/000006.png","license":null,"flickr_url":null,"coco_url":null,"date_captured":null,"flickr_640_url":null},{"id":1506,"width":3024,"height":4032,"file_name":"campus_01/000007.png","license":null,"flickr_url":null,"coco_url":null,"date_captured":null,"flickr_640_url":null}],"annotations":[{"id":4784,"image_id":1500,"category_id":31,"segmentation":[[676,725,677,721,682,718,684,715,693,713,700,714,702,712,712,709,713,706,712,705,711,708,704,706,694,706,691,702,684,702,684,687,687,683,692,679,695,675,699,673,704,666,728,657,732,654,743,650,746,648,750,648,750,645,760,638,764,636,767,633,772,630,788,618,790,613,799,622,801,625,801,629,800,632,800,641,803,647,802,652,799,656,797,663,794,670,786,680,784,685,777,694,776,704,776,714,773,713,768,709,762,708,759,701,759,694,760,683,756,685,742,686,736,686,729,683,726,685,732,692,734,702,732,715,728,722,721,726,714,728,704,729,700,730,689,730,686,729,678,730]],"area":6466.0,"bbox":[676,613,127,117],"iscrowd":0},{"id":4785,"image_id":1500,"category_id":33,"segmentation":[[387,832,393,824,408,806,426,787,454,756,462,745,468,742,484,748,450,790,430,812,416,829,407,836]],"area":2308.5,"bbox":[387,742,97,94],"iscrowd":0},{"id":4786,"image_id":1501,"category_id":58,"segmentation":[[425,884,426,880,430,877,432,874,444,876,448,872,450,871,457,873,461,875,470,880,473,883,477,885,479,889,479,893,477,893,478,897,468,895,466,898,463,899,457,898,458,901,460,903,456,905,451,905,446,908,446,914,444,914,442,911,437,910,432,911,428,911,426,910,428,909,430,907,427,906,426,903,428,900,432,899,443,898,447,897,448,896,442,896,433,895,429,894,426,891,425,888]],"area":1384.0,"bbox":[425,871,54,43],"iscrowd":0},{"id":4787,"image_id":1501,"category_id":58,"segmentation":[[474,988,474,984,476,982,477,979,482,974,483,972,485,972,486,975,491,978,488,979,487,980,488,982,491,983,491,985,486,987,484,989,480,989,476,990]],"area":182.5,"bbox":[474,972,17,18],"iscrowd":0},{"id":4788,"image_id":1502,"category_id":51,"segmentation":[[875,637,869,636,866,638,858,656,846,666,848,657,854,652,852,645,858,643,858,638,864,629,865,628,866,629,871,628,879,624,867,625,857,621,851,625,841,621,822,616,808,609,804,606,790,600,769,599,758,600,754,597,749,595,740,593,736,590,728,586,728,581,732,572,734,570,736,564,738,566,741,560,744,564,745,571,750,573,749,576,754,576,755,582,754,585,760,589,763,588,767,591,773,590,780,594,784,592,789,595,797,595,803,598,809,596,817,600,823,602,812,600,809,602,817,605,819,608,829,607,836,604,843,608,854,606,869,610,873,605,870,602,868,596,870,590,864,590,872,585,884,582,887,577,895,574,896,577,903,576,907,578,918,580,928,585,922,585,914,583,912,587,920,592,918,596,914,595,915,602,904,610,908,614,906,621,913,626,923,637,929,640,932,649,936,654,933,662,929,659,925,663,918,660,911,656,910,660,905,657,903,649,898,640,890,637,884,636,876,640]],"area":5329.5,"bbox":[728,560,208,106],"iscrowd":0},{"id":4789,"image_id":1503,"category_id":33,"segmentation":[[405,1004,408,998,417,998,422,997,427,994,432,1001,436,1009,440,1020,440,1024,431,1025,421,1028,415,1032,411,1024,407,1012]],"area":850.0,"bbox":[405,994,35,38],"iscrowd":0},{"id":4790,"image_id":1503,"category_id":33,"segmentation":[[1209,963,1213,962,1225,967,1218,988,1213,997,1207,1005,1202,1003,1208,998,1199,1001,1196,997,1196,992,1205,970]],"area":701.5,"bbox":[1196,962,29,43],"iscrowd":0},{"id":4791,"image_id":1504,"category_id":38,"segmentation":[[200,847,200,840,202,829,206,824,211,822,212,818,212,809,216,800,223,794,226,792,230,794,240,794,243,792,252,793,256,792,253,788,259,782,263,786,269,786,271,784,273,779,282,773,283,764,300,762,304,756,309,756,321,761,325,766,325,774,321,779,324,786,325,795,313,812,312,818,316,821,329,820,340,815,342,825,344,831,347,837,342,840,348,844,346,849,350,856,348,861,347,869,343,876,339,887,335,893,320,898,295,892,284,897,268,895,259,898,252,897,242,892,228,890,222,887,214,884,204,877,202,873,204,868,202,862,206,851],[370,800,376,795,380,786,384,794,397,802,401,808,389,804,381,807,376,811,375,805],[396,842,405,832,412,831,405,816,415,819,424,824,429,831,436,837,440,844,434,844,440,849,438,854,445,863,456,864,464,866,470,870,466,873,458,877,471,878,474,880,473,882,459,881,447,883,434,882,426,878,415,872,407,866,400,858,396,851]],"area":17378.0,"bbox":[200,756,274,142],"iscrowd":0},{"id":4792,"image_id":1505,"category_id":33,"segmentation":[[1627,3046,1629,3044,1634,3043,1632,3039,1639,3037,1646,3029,1651,3027,1663,3026,1674,3026,1678,3028,1686,3015,1694,3006,1700,3002,1700,2997,1708,2987,1712,2972,1717,2973,1728,2983,1732,2981,1734,2974,1743,2977,1748,2983,1747,2975,1751,2974,1754,2977,1757,2989,1760,2992,1763,2991,1764,2994,1758,3002,1758,3006,1763,3006,1770,3013,1771,3018,1769,3022,1771,3035,1769,3048,1768,3062,1766,3071,1761,3077,1748,3086,1741,3093,1735,3096,1721,3106,1719,3112,1722,3116,1727,3111,1738,3106,1740,3107,1740,3112,1735,3117,1734,3121,1731,3121,1727,3126,1723,3127,1721,3131,1717,3133,1706,3130,1698,3125,1693,3117,1689,3112,1683,3097,1680,3085,1679,3075,1669,3065,1661,3064,1629,3055,1629,3050]],"area":12010.5,"bbox":[1627,2972,144,161],"iscrowd":0},{"id":4793,"image_id":1506,"category_id":58,"segmentation":[[2136,1833,2142,1844,2149,1850,2151,1856,2156,1859,2160,1866,2180,1882,2186,1883,2190,1893,2194,1895,2195,1907,2184,1925,2185,1932,2190,1936,2190,1952,2178,1966,2178,1978,2168,1986,2169,1995,2165,2005,2150,2022,2143,2026,2142,2032,2137,2031,2133,2036,2124,2038,2121,2047,2116,2050,2111,2048,2111,2045,2114,2044,2112,2039,2119,2036,2119,2032,2110,2030,2107,2023,2102,2022,2092,2011,2088,2011,2085,2019,2058,2042,2054,2040,2054,2033,2049,2024,2052,2012,2051,2004,2055,1993,2043,1992,2034,1958,2041,1946,2047,1924,2052,1916,2054,1905,2068,1870,2071,1867,2085,1863,2093,1853,2126,1836,2135,1836]],"area":22507.0,"bbox":[2034,1833,161,217],"iscrowd":0},{"id":4794,"image_id":1504,"category_id":58,"segmentation":[[765,342,767,339,774,337,780,336,789,337,793,342,792,344,771,346,768,345]],"area":202.5,"bbox":[765,336,28,10],"iscrowd":0},{"id":4795,"image_id":1505,"category_id":58,"segmentation":[[250,1010,254,1005,254,997,267,991,270,1001,275,1012,265,1015,254,1020]],"area":415.0,"bbox":[250,991,25,29],"iscrowd":0},{"id":4796,"image_id":1506,"category_id":58,"segmentation":[[2850,1680,2856,1668,2865,1670,2880,1674,2892,1684,2894,1690,2886,1694,2874,1698,2866,1698,2856,1689,2852,1690]],"area":868.0,"bbox":[2850,1668,44,30],"iscrowd":0}],"scene_annotations":[{"image_id":1500,"background_ids":[1]},{"image_id":1501,"background_ids":[2,3,5]},{"image_id":1502,"background_ids":[2,5]},{"image_id":1503,"background_ids":[2,5]},{"image_id":1504,"background_ids":[2,3,5]},{"image_id":1505,"background_ids":[2]},{"image_id":1506,"background_ids":[3,5]}],"licenses":[],"categories":[{"supercategory":"Aluminium foil","id":0,"name":"Aluminium foil"},{"supercategory":"Battery","id":1,"name":"Battery"},{"supercategory":"Blister pack","id":2,"name":"Aluminium blister pack"},{"supercategory":"Blister pack","id":3,"name":"Carded blister pack"},{"supercategory":"Bottle","id":4,"name":"Other plastic bottle"},{"supercategory":"Bottle","id":5,"name":"Clear plastic bottle"},{"supercategory":"Bottle","id":6,"name":"Glass bottle"},{"supercategory":"Bottle cap","id":7,"name":"Plastic bottle cap"},{"supercategory":"Bottle cap","id":8,"name":"Metal bottle cap"},{"supercategory":"Broken glass","id":9,"name":"Broken glass"},{"supercategory":"Can","id":10,"name":"Food Can"},{"supercategory":"Can","id":11,"name":"Aerosol"},{"supercategory":"Can","id":12,"name":"Drink can"},{"supercategory":"Carton","id":13,"name":"Toilet tube"},{"supercategory":"Carton","id":14,"name":"Other carton"},{"supercategory":"Carton","id":15,"name":"Egg carton"},{"supercategory":"Carton","id":16,"name":"Drink carton"},{"supercategory":"Carton","id":17,"name":"Corrugated carton"},{"supercategory":"Carton","id":18,"name":"Meal carton"},{"supercategory":"Carton","id":19,"name":"Pizza box"},{"supercategory":"Cup","id":20,"name":"Paper cup"},{"supercategory":"Cup","id":21,"name":"Disposable plastic cup"},{"supercategory":"Cup","id":22,"name":"Foam cup"},{"supercategory":"Cup","id":23,"name":"Glass cup"},{"supercategory":"Cup","id":24,"name":"Other plastic cup"},{"supercategory":"Food waste","id":25,"name":"Food waste"},{"supercategory":"Glass jar","id":26,"name":"Glass jar"},{"supercategory":"Lid","id":27,"name":"Plastic lid"},{"supercategory":"Lid","id":28,"name":"Metal lid"},{"supercategory":"Other plastic","id":29,"name":"Other plastic"},{"supercategory":"Paper","id":30,"name":"Magazine paper"},{"supercategory":"Paper","id":31,"name":"Tissues"},{"supercategory":"Paper","id":32,"name":"Wrapping paper"},{"supercategory":"Paper","id":33,"name":"Normal paper"},{"supercategory":"Paper bag","id":34,"name":"Paper bag"},{"supercategory":"Paper bag","id":35,"name":"Plastified paper bag"},{"supercategory":"Plastic bag & wrapper","id":36,"name":"Plastic film"},{"supercategory":"Plastic bag & wrapper","id":37,"name":"Six pack rings"},{"supercategory":"Plastic bag & wrapper","id":38,"name":"Garbage bag"},{"supercategory":"Plastic bag & wrapper","id":39,"name":"Other plastic wrapper"},{"supercategory":"Plastic bag & wrapper","id":40,"name":"Single-use carrier bag"},{"supercategory":"Plastic bag & wrapper","id":41,"name":"Polypropylene bag"},{"supercategory":"Plastic bag & wrapper","id":42,"name":"Crisp packet"},{"supercategory":"Plastic container","id":43,"name":"Spread tub"},{"supercategory":"Plastic container","id":44,"name":"Tupperware"},{"supercategory":"Plastic container","id":45,"name":"Disposable food container"},{"supercategory":"Plastic container","id":46,"name":"Foam food container"},{"supercategory":"Plastic container","id":47,"name":"Other plastic container"},{"supercategory":"Plastic glooves","id":48,"name":"Plastic glooves"},{"supercategory":"Plastic utensils","id":49,"name":"Plastic utensils"},{"supercategory":"Pop tab","id":50,"name":"Pop tab"},{"supercategory":"Rope & strings","id":51,"name":"Rope & strings"},{"supercategory":"Scrap metal","id":52,"name":"Scrap metal"},{"supercategory":"Shoe","id":53,"name":"Shoe"},{"supercategory":"Squeezable tube","id":54,"name":"Squeezable tube"},{"supercategory":"Straw","id":55,"name":"Plastic straw"},{"supercategory":"Straw","id":56,"name":"Paper straw"},{"supercategory":"Styrofoam piece","id":57,"name":"Styrofoam piece"},{"supercategory":"Unlabeled litter","id":58,"name":"Unlabeled litter"},{"supercategory":"Cigarette","id":59,"name":"Cigarette"}],"scene_categories":[{"id":0,"name":"Clean"},{"id":1,"name":"Indoor, Man-made"},{"id":2,"name":"Pavement"},{"id":3,"name":"Sand, Dirt, Pebbles"},{"id":4,"name":"Trash"},{"id":5,"name":"Vegetation"},{"id":6,"name":"Water"}],"review":[{"annotation_id":4784,"label":"墙角的纸巾","note":"纸巾有多处折叠，按一团标注。本图只标地上的纸巾和白条。","include":true},{"annotation_id":4785,"label":"地上的白条","note":"已确认是垃圾。条带较薄，暂按普通纸张标注，材质待核。","include":true},{"annotation_id":4786,"label":"车架下的白色物品","note":"已确认是垃圾。白色部分相互重叠，暂合为一个实例，无法可靠区分件数和材质。","include":true},{"annotation_id":4787,"label":"缝隙里的小团","note":"已确认是垃圾。它在车架下方的窄缝内，只有约 17 × 18 像素，无法判断材质。","include":true},{"annotation_id":4788,"label":"路缘的黑色网绳","note":"黑色细条连接两端的团块，暂归入绳线类。草叶间的细丝边缘为近似轮廓，下方黄叶不计入。","include":true},{"annotation_id":4789,"label":"砖面上的白色碎片","note":"位于路缘石下方。外形像纸片，暂按普通纸张标注，材质待核。","include":true},{"annotation_id":4790,"label":"草丛里的白色碎片","note":"位于画面右边，底部被草叶部分遮挡。暂按普通纸张标注，材质待核。","include":true},{"annotation_id":4791,"label":"水阀旁的黑色袋子","note":"黑袋已确认为垃圾。袋子被水阀挡住，三段可见轮廓合计一件。绿色盖子、管道和阀门都留在轮廓外。","include":true},{"annotation_id":4792,"label":"带粉色印花的白色碎片","note":"碎片有折痕和印花，暂按普通纸张标注。已确认右上角的串灯不属于垃圾。","include":true},{"annotation_id":4793,"label":"草地上的蓝色团状物","note":"蓝色物品上有白色细带，外缘被草叶部分遮挡。具体类别待核，暂归入第 58 类。","include":true},{"annotation_id":4794,"label":"远处的红色小物","note":"候选。位于椅子右后方，可能是花瓣或包装碎片，默认不计入。","include":false},{"annotation_id":4795,"label":"左上方砖缝的蓝色小片","note":"候选。蓝色部分卡在砖缝里，画面模糊，无法确认是否属于垃圾。","include":false},{"annotation_id":4796,"label":"右侧泥地的浅色小片","note":"候选。靠近草地边缘，轮廓像薄片，也可能是浅色石子。","include":false}]};
+const $=id=>document.getElementById(id);
+const reviews=new Map(db.review.map(r=>[r.annotation_id,r]));
+const labels=new Map(db.categories.map(c=>[c.id,c.name]));
+const n=db.images.length, pad=x=>String(x).padStart(2,'0');
+const canvas=$('view'), ctx=canvas.getContext('2d');
+let states, page=0, items=[], selected=0, zoom=false, photo=null, hits=[], timer;
+const state=a=>states.get(a.id);
+function initial(){
+  states=new Map(db.annotations.map(a=>[a.id,{include:reviews.get(a.id).include,category:a.category_id}]));
+}
+function notify(s){
+  clearTimeout(timer);$('toast').textContent=s;
+  timer=setTimeout(()=>$('toast').textContent='',3000);
+}
+function update(){
+  const kept=db.annotations.filter(a=>state(a).include);
+  $('count').textContent=kept.length+' / '+db.annotations.length;
+  $('export').disabled=!kept.length;
+  $('photoCount').textContent='保留 '+items.filter(a=>state(a).include).length+' / '+items.length;
+  items.forEach((a,j)=>{
+    const row=$('targets').children[j], st=state(a);
+    row.classList.toggle('selected',j===selected);
+    row.classList.toggle('off',!st.include);
+    row.querySelector('button').setAttribute('aria-pressed',String(j===selected));
+    row.querySelector('input').checked=st.include;
+    row.querySelector('.sub').textContent=labels.get(st.category);
+  });
+  const a=items[selected];
+  $('detail').hidden=!a;
+  $('focus').disabled=!a;
+  if(a){
+    const r=reviews.get(a.id);
+    $('detail').classList.toggle('off',!state(a).include);
+    $('index').textContent=selected+1;
+    $('name').textContent=r.label;
+    $('note').textContent=r.note;
+    $('category').value=state(a).category;
+    $('bounds').textContent=a.bbox.slice(2).map(v=>+v.toFixed(1)).join(' × ')+' px';
+    $('area').textContent=a.area.toLocaleString('zh-CN')+' px²';
+    $('id').textContent=a.id;
+  }
+  render();
+}
+function choose(j,local=true){
+  selected=j;zoom=local;update();
+}
+function openPhoto(i){
+  clearTimeout(timer);$('toast').textContent='';
+  page=(i+n)%n;
+  const im=db.images[page];
+  items=db.annotations.filter(a=>a.image_id===im.id);
+  selected=0;zoom=false;
+  $('position').textContent=pad(page+1)+' / '+pad(n);
+  $('filename').textContent=im.file_name.split('/').pop()+' · '+im.width+' × '+im.height;
+  [...$('photos').children].forEach((b,j)=>b.setAttribute('aria-current',String(page===j)));
+  $('targets').replaceChildren();
+  items.forEach((a,j)=>{
+    const r=reviews.get(a.id),row=document.createElement('div');row.className='row';
+    row.innerHTML='<button><span class="index"></span><span class="line"><span class="label"></span><span class="sub"></span></span></button><label><input type="checkbox"></label>';
+    row.querySelector('.index').textContent=j+1;
+    row.querySelector('.label').textContent=r.label;
+    row.querySelector('button').onclick=()=>choose(j);
+    const box=row.querySelector('input');
+    box.setAttribute('aria-label','保留'+r.label);
+    box.onchange=()=>{state(a).include=box.checked;choose(j,zoom)};
+    $('targets').append(row);
+  });
+  $('targets').scrollTop=0;
+  const img=new Image();photo=img;
+  $('status').textContent='正在载入照片…';
+  img.onload=()=>{
+    if(img!==photo)return;
+    if(img.naturalWidth!==im.width||img.naturalHeight!==im.height){
+      photo=null;$('status').textContent='图像尺寸与标注不符，请核对文件。';
+    }else $('status').textContent='';
+    render();
+  };
+  img.onerror=()=>{if(img===photo)$('status').textContent='未找到照片，请保留图片文件夹与复核页的相对位置。'};
+  img.src=im.file_name;
+  update();
+}
+function render(){
+  $('full').setAttribute('aria-pressed',String(!zoom));
+  $('focus').setAttribute('aria-pressed',String(zoom));
+  const w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(devicePixelRatio||1,3);
+  if(!w||!h)return;
+  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);hits=[];
+  if(!photo||!photo.complete||!photo.naturalWidth)return;
+  const {width:W,height:H}=db.images[page];
+  let k=Math.min(w/W,h/H),left=(w-W*k)/2,top=(h-H*k)/2;
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+  if(zoom&&items.length){
+    const [x,y,bw,bh]=items[selected].bbox;
+    k=Math.max(k,Math.min(w/(bw*1.65),h/(bh*1.65),10));
+    if(W*k>w)left=clamp(w/2-(x+bw/2)*k,w-W*k,0);else left=(w-W*k)/2;
+    if(H*k>h)top=clamp(h/2-(y+bh/2)*k,h-H*k,0);else top=(h-H*k)/2;
+  }
+  ctx.drawImage(photo,left,top,W*k,H*k);
+  if(!$('overlay').checked)return;
+  const order=items.map((_,j)=>j).filter(j=>j!==selected);
+  if(items.length)order.push(selected);
+  const tags=[];
+  for(const j of order){
+    const a=items[j], current=j===selected, keep=state(a).include;
+    const tint=keep?'#39ffd4':'#ffbe59';
+    const [x,y,bw,bh]=a.bbox;
+    const X=left+x*k,Y=top+y*k,B=bw*k,D=bh*k;
+    if(X>w||X+B<0||Y>h||Y+D<0)continue;
+    ctx.save();
+    ctx.beginPath();
+    for(const p of a.segmentation){
+      ctx.moveTo(left+p[0]*k,top+p[1]*k);
+      for(let l=2;l<p.length;l+=2)ctx.lineTo(left+p[l]*k,top+p[l+1]*k);
+      ctx.closePath();
+    }
+    ctx.fillStyle=tint+(current?'4a':'28');ctx.fill();
+    ctx.lineJoin='round';ctx.lineWidth=current?1.7:1.2;ctx.strokeStyle=tint;ctx.stroke();
+    if(!current)ctx.setLineDash([5,3]);
+    ctx.lineWidth=current?3.5:3;ctx.strokeStyle='#111b1e9c';ctx.strokeRect(X,Y,B,D);
+    ctx.strokeStyle=tint;ctx.lineWidth=current?2:1.4;ctx.strokeRect(X,Y,B,D);
+    ctx.restore();
+    const d=22,tx=clamp(X,2,w-d-2);
+    let ty=clamp(Y>=d+3?Y-d-2:Y+D+2,2,h-d-2);
+    if(tags.some(t=>Math.abs(t.tx-tx)<d&&Math.abs(t.ty-ty)<d))ty=clamp(Y+D+3,2,h-d-2);
+    tags.push({tx,ty,j,tint,current});
+    hits.push({x:X-6,y:Y-6,w:B+12,h:D+12,j});
+  }
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 13px system-ui';
+  for(const {tx,ty,j,tint,current} of tags){
+    ctx.fillStyle=current?tint:'#142123';ctx.fillRect(tx,ty,22,22);
+    ctx.strokeStyle=current?'#152723':tint;ctx.lineWidth=1.3;ctx.strokeRect(tx,ty,22,22);
+    ctx.fillStyle=current?'#0a2b24':tint;ctx.fillText(j+1,tx+11,ty+11.5);
+    hits.push({x:tx-3,y:ty-3,w:28,h:28,j});
+  }
+}
+function hit(e){
+  const x=e.offsetX,y=e.offsetY;
+  for(let i=hits.length-1;i>=0;i--){
+    const b=hits[i];
+    if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)return b;
+  }
+}
+canvas.onmousemove=e=>{canvas.style.cursor=hit(e)?'pointer':'default'};
+canvas.onclick=e=>{const b=hit(e);if(b)choose(b.j)};
+$('previous').onclick=()=>openPhoto(page-1);
+$('next').onclick=()=>openPhoto(page+1);
+$('full').onclick=()=>{zoom=false;render()};
+$('focus').onclick=()=>{zoom=true;render()};
+$('overlay').onchange=render;
+$('category').onchange=e=>{state(items[selected]).category=Number(e.target.value);update()};
+$('reset').onclick=()=>{
+  initial();zoom=false;$('overlay').checked=true;update();notify('已恢复所有照片的默认标注');
+};
+$('export').onclick=()=>{
+  const {review, ...out}=db;
+  out.annotations=db.annotations.filter(a=>state(a).include).map(a=>({...a,category_id:state(a).category}));
+  const ids=new Set(out.annotations.map(a=>a.image_id));
+  if(!ids.size)return;
+  out.images=db.images.filter(im=>ids.has(im.id));
+  out.scene_annotations=db.scene_annotations.filter(s=>ids.has(s.image_id));
+  const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='annotations_reviewed.json';document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  notify('已导出 '+out.images.length+' 张照片的 '+out.annotations.length+' 个目标');
+};
+for(const c of db.categories)$('category').add(new Option(c.id+' · '+c.name,c.id));
+$('photos').style.setProperty('--n',n);
+db.images.forEach((im,i)=>{
+  const b=document.createElement('button'),thumb=new Image(),tag=document.createElement('span');
+  thumb.src=im.file_name;thumb.alt='';thumb.decoding='auto';tag.textContent=pad(i+1);
+  b.setAttribute('aria-label','第 '+(i+1)+' 张照片');
+  b.onclick=()=>openPhoto(i);b.append(thumb,tag);$('photos').append(b);
+});
+initial();openPhoto(0);
+new ResizeObserver(render).observe($('stage'));
+</script>
+</body>
+</html>
