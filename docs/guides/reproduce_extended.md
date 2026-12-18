@@ -2,7 +2,7 @@
 
 最新版期末报告另含[本校照片微调、固定测试及复现步骤](campustaco_final.md)。完整项目包位于 `runs/campustaco_final/CampusLitter-final.zip`。以下说明保留 E7–E16 的归档路径。
 
-[扩展版报告](final_report_extended.pdf) · [中文解读](extended_results.md) · [原实验复现](reproduce_final.md) · [指标汇总](../results/extended/comparison.csv) · [训练日志与参数](../results/extended/training/) · [验证和测试评分](../results/extended/scores/)
+[扩展版报告](../final_report_revised.pdf) · [中文解读](extended_results.md) · [原实验复现](../archive/reports/reproduce_final.md) · [指标汇总](../../results/extended/comparison.csv) · [训练日志与参数](../../results/extended/training/) · [验证和测试评分](../../results/extended/scores/)
 
 本轮在期末初版基础上增加训练轮数、模型容量、数据增强和部署对照。旧版 `runs/final` 与 `results/final` 保留，扩展实验写入 `runs/extended` 与 `results/extended`。下列命令从项目根目录运行。
 
@@ -12,11 +12,11 @@
 
 ## 交付包
 
-本地 `runs/extended/CampusLitter-extended.zip` 随附 19 份期末最佳权重、两份 COCO 预训练权重、训练日志、评估预测、报告和源码。解压后可用 `sha256sum -c SHA256SUMS` 校验文件。压缩包省略原始照片、训练中间权重和虚拟环境。安装依赖后，可直接运行 `python tools/app.py --extended --device cpu`。需要修改报告时见[编译说明](final/BUILD.md)。
+本地 `runs/extended/CampusLitter-extended.zip` 随附 19 份期末最佳权重、两份 COCO 预训练权重、训练日志、评估预测、报告和源码。解压后可用 `sha256sum -c SHA256SUMS` 校验文件。压缩包省略原始照片、训练中间权重和虚拟环境。安装依赖后，可直接运行 `python tools/app.py --extended --device cpu`。需要修改报告时见[编译说明](../final/BUILD.md)。
 
 ## 仅重算评估结果
 
-归档包含每张图像的预估框、分数、类别、延迟、图像 ID，以及评分所需的 TACO 和 HAIDA 框标注。依赖安装见[原实验复现](reproduce_final.md)。下列命令不需要 GPU 或训练图片。第二条命令会更新扩展版的指标文件。
+归档包含每张图像的预估框、分数、类别、延迟、图像 ID，以及评分所需的 TACO 和 HAIDA 框标注。依赖安装见[原实验复现](../archive/reports/reproduce_final.md)。下列命令不需要 GPU 或训练图片。第二条命令会更新扩展版的指标文件。
 
 ```bash
 source .venv/bin/activate
@@ -44,7 +44,7 @@ python tools/tables_extended.py
 bash docs/final/build.sh --extended
 ```
 
-[顺序脚本](../tools/run_extended.sh)先执行 E7，再下载 YOLO11s 并核对 SHA-256，随后依次完成 E8–E16。第二个脚本补做 E9 多尺度测试时增强（TTA）和两个独立续训随机种子。后者固定同一份 E8 父权重，重复的是 1280 续训部分。默认使用 GPU 0，可通过 `DEVICE` 指定。第一个脚本会复用已完成的训练、已有数据和与权重校验和匹配的预测。第二个脚本复用已完成的训练，并重新执行对应的五项推理。若要重新训练或使用不同的数据或超参数，请新建工作副本，保留原始实验与数据准备结果，移出副本中的 `runs/extended` 和 `results/extended/{training,scores,predictions}`。同一目录不要同时启动两个顺序脚本。
+[顺序脚本](../../tools/run_extended.sh)先执行 E7，再下载 YOLO11s 并核对 SHA-256，随后依次完成 E8–E16。第二个脚本补做 E9 多尺度测试时增强（TTA）和两个独立续训随机种子。后者固定同一份 E8 父权重，重复的是 1280 续训部分。默认使用 GPU 0，可通过 `DEVICE` 指定。第一个脚本会复用已完成的训练、已有数据和与权重校验和匹配的预测。第二个脚本复用已完成的训练，并重新执行对应的五项推理。若要重新训练或使用不同的数据或超参数，请新建工作副本，保留原始实验与数据准备结果，移出副本中的 `runs/extended` 和 `results/extended/{training,scores,predictions}`。同一目录不要同时启动两个顺序脚本。
 
 单独重跑第一个实验时，先确保新工作目录对应的输出目录尚不存在。
 
@@ -64,9 +64,9 @@ python tools/eval_extended.py e7_n100 --device 0
 
 ## 数据准备与防泄漏
 
-[切片构造规则](../results/extended/tiles.md)、[过采样与粘贴规则](../results/extended/paste.md)、[联合数据与六类映射](../results/extended/joint_data.md)分别说明了训练样本的来源。只对训练集执行切片、粘贴和困难背景挖掘，按原始测试整图计分。两对已知训练与验证近重复仍可能影响最佳轮次，配置选择和阈值拟合均剔除这两张验证图。
+[切片构造规则](../../results/extended/tiles.md)、[过采样与粘贴规则](../../results/extended/paste.md)、[联合数据与六类映射](../../results/extended/joint_data.md)分别说明了训练样本的来源。只对训练集执行切片、粘贴和困难背景挖掘，按原始测试整图计分。两对已知训练与验证近重复仍可能影响最佳轮次，配置选择和阈值拟合均剔除这两张验证图。
 
-E13 使用 [prepare_negatives.py](../tools/prepare_negatives.py)。对每张训练图，从边长至多 480、与所有框留有至少 8 像素间隔的候选窗口内，用固定随机种子选取至多一处。837 张图有候选窗口。用 24 轮 source 在 CPU 上给窗口评分，按最大预测分数降序排列。目检前 192 个窗口，保留 130 个无明显垃圾的困难背景。漏标的微小物体仍可能存在。脚本默认重放[已复核的固定 ID](../configs/splits/negatives.json)，`python tools/prepare_negatives.py --mine` 另可重新生成评分和复核拼图。新训练的 source 权重会导致排名变化。
+E13 使用 [prepare_negatives.py](../../tools/prepare_negatives.py)。对每张训练图，从边长至多 480、与所有框留有至少 8 像素间隔的候选窗口内，用固定随机种子选取至多一处。837 张图有候选窗口。用 24 轮 source 在 CPU 上给窗口评分，按最大预测分数降序排列。目检前 192 个窗口，保留 130 个无明显垃圾的困难背景。漏标的微小物体仍可能存在。脚本默认重放[已复核的固定 ID](../../configs/splits/negatives.json)，`python tools/prepare_negatives.py --mine` 另可重新生成评分和复核拼图。新训练的 source 权重会导致排名变化。
 
 ## 结果解读
 

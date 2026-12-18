@@ -1,0 +1,66 @@
+\section{Related Work}
+\begin{itemize}
+\setlength{\itemsep}{8pt}
+\setlength{\parsep}{4pt}
+\item \textbf{Litter in outdoor scenes.}
+In one photograph from TACO \citep{taco}, a cup and its lid have separate labels. C\'ordova et al.\ \citep[Table~7]{cordova} found that every detector they tested drew one box around the pair. A reviewer could use that box to find both pieces, although it can match at most one label. Our detector makes the opposite error in Figure~\ref{fig:app}, where it assigns three boxes to one object. We therefore count the items a detector finds separately from the boxes a person has to review.
+
+The choice of annotation unit also influenced our training data. We left out pLitterStreet \citep{street} because its annotations include bins and piles of litter, neither of which corresponds to a single discarded item.
+
+\item \textbf{Small-object detection.}
+Proen\c{c}a and Sim\~oes \citep{taco} traced many errors on TACO to cigarettes and suggested that resizing left too few pixels to recognize them. A feature pyramid combines spatial detail from early layers with information from deeper layers \citep{fpn}. A finer prediction grid can help locate a visible fragment, but it cannot restore detail lost during resizing.
+
+Changing the input scale gives the detector access to more detail. SNIP trains at several resolutions and selects objects within a specific size range at each resolution \citep{snip}. SAHI runs the detector on overlapping crops so that small objects occupy more pixels \citep{sahi}. We compare a finer grid with slicing on the same items. A cigarette still counts as small in our evaluation even if it fills much of a crop.
+
+\item \textbf{Transfer to new scenes.}
+Bartolo et al.\ \citep{bartolo} trained litter detectors on SODA with guidance from a teacher model that had access to masks derived from bounding boxes. Their gains carried over to two datasets unseen during training. Yuan et al.\ \citep{yuan} used unlabeled aerial images from the target site to adapt a detector for urban waste. They copied regions from those images into labeled training scenes and used the detector's predictions as labels for the new regions.
+
+With annotated campus photographs, we can fine-tune directly and examine which detections change on held-out images. In our aerial experiment, the target category changes as well as the viewpoint. HAIDA distinguishes bottles from other waste \citep{haida,liao}. We evaluate bottles alone, so even a precisely located wrapper counts as a false alarm.
+
+\item \textbf{Copy-paste augmentation.}
+Kisantal et al.\ \citep{kisantal} sampled COCO images containing small objects more frequently during training. Detection improved for small objects and declined for large ones. Their result makes repeated originals a useful control for copy-paste experiments.
+
+The evidence on where to paste objects is mixed. On PASCAL VOC, Dvornik et al.\ \citep{dvornik} found that placing objects at random reduced mean average precision. Ghiasi et al.\ \citep{paste} improved average precision for both masks and boxes on COCO with random placement. Our campus experiment compares augmented images with repeated originals at a fixed number of updates. The augmented set also includes crops and color changes, so the result reflects the combined effect of these transformations.
+
+\item \textbf{Confidence calibration and review thresholds.}
+Guo et al.\ \citep{guo} studied how closely a classifier's confidence tracks how often it is correct. For detectors, the relation between confidence and precision can vary with box size and position \citep{detcal}. Kuzucu et al.\ \citep{calibration} showed that changing the cutoff can change which detector appears better calibrated. If a detector misses a cigarette entirely, no score for that item enters the calibration error. We therefore measure small-object recall and false alarms per image at the cutoff a reviewer uses.
+\end{itemize}
+
+\clearpage
+\section{Method}
+\label{sec:method}
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,font=\sffamily\small,
+  stage/.style={draw=black!48,fill=black!3,rounded corners=2pt,
+    align=center,inner sep=4pt,minimum height=32pt,text width=100pt},
+  route/.style={->,>=stealth,line width=.8pt,draw=black!75}]
+\node[stage] (base) at (0,0) {\textbf{Train on TACO}\\YOLO11n or YOLO11s};
+\node[stage,fill=teal!7,draw=teal!65!black] (high) at (133,0)
+  {\textbf{Fine-tune at 1280}\\General detector (E9)};
+\node[stage,fill=teal!7,draw=teal!65!black] (local) at (266,0)
+  {\textbf{Adapt on campus}\\18 development photos};
+\node[stage] (views) at (266,-61) {\textbf{Predict boxes}\\Single, TTA or sliced};
+\node[stage] (merge) at (133,-61) {\textbf{Merge predictions}\\Suppress duplicates};
+\node[stage] (review) at (0,-61) {\textbf{Review detections}\\Apply a fixed cutoff};
+\draw[route] (base) -- (high);
+\draw[route] (high) -- (local);
+\draw[route] (local) -- (views);
+\draw[route] (high.south) -- (133,-30.5) -| ([xshift=-25pt]views.north);
+\draw[route] (views) -- (merge);
+\draw[route] (merge) -- (review);
+\end{tikzpicture}
+\caption{CampusLitter pipeline. The two paths into the prediction step let us compare E9 and its locally adapted variants with the same inference settings on each photograph.}
+\label{fig:workflow}
+\end{figure}
+
+We pool TACO categories into one litter class and train COCO-pretrained YOLO11 models at a nominal resolution of 640 pixels. The model with the highest validation AP50 continues training at 1280. We call this general detector E9 (Figure~\ref{fig:workflow}).
+
+\paragraph{Adapting to campus scenes.}
+We freeze the first layers of E9 and fine-tune the rest. \emph{Repeat} reuses the original photos. \emph{Full} mixes originals with transformed images, ground crops and pasted objects. \emph{Reduced} replaces crops containing pasted objects with originals. All three receive the same number of updates.
+
+\paragraph{A finer prediction grid.}
+A 16-pixel square spans roughly $2\times2$ cells on the finest standard YOLO11 prediction grid (P3). A stride-4 grid (P2) gives it $4\times4$ cells. To test this change on YOLO11n, we retain P3 through P5 and add a P2 head. A C3k2 block fuses upsampled P3 features with stride-4 backbone features. We copy the P3 prediction weights and lower the new classification bias by $\log 4$ because P2 has four times as many cells.
+
+\paragraph{From detections to review.}
+We run the detector once on the full image, at three scales with TTA, or on the full image and overlapping tiles. After mapping boxes back to the original image, we apply non-maximum suppression (NMS). We select the score cutoff that maximizes validation F1 with at most one false positive per image on average and keep it fixed for testing.

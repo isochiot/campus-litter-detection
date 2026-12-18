@@ -1,6 +1,6 @@
 # CampusTACO 校园照片增强与开发集试验
 
-[本地样本对照页](../data/campustaco_aug/preview.html) · [增强数据压缩包](../runs/campustaco_v03/CampusTACO-augmented.zip) · [分组与阈值对照表](../results/campustaco_pilot/comparison.csv) · [逐目标匹配记录](../results/campustaco_pilot/metrics.json)
+[本地样本对照页](../../data/campustaco_aug/preview.html) · [增强数据压缩包](../../runs/campustaco_v03/CampusTACO-augmented.zip) · [分组与阈值对照表](../../results/campustaco_pilot/comparison.csv) · [逐目标匹配记录](../../results/campustaco_pilot/metrics.json)
 
 本页记录开发阶段。[最终微调和 16 张留出照片的测试](campustaco_final.md)已在固定方案后完成。
 
@@ -8,7 +8,7 @@
 
 ## 哪些数据参与了实验
 
-只用了 CampusTACO 第 3 批的 18 张开发图，含 23 个真实标注，其中 4 个为小目标。在此开发阶段，前两批的 16 张独立测试图没有参与增强、训练、调参或评分。[冻结的划分](../configs/splits/campustaco_v03.json)保持不变。全部开发图都含垃圾，现有标注为 AI 辅助初标，部分已由拍摄者确认。
+只用了 CampusTACO 第 3 批的 18 张开发图，含 23 个真实标注，其中 4 个为小目标。在此开发阶段，前两批的 16 张独立测试图没有参与增强、训练、调参或评分。[冻结的划分](../../configs/splits/campustaco_v03.json)保持不变。全部开发图都含垃圾，现有标注为 AI 辅助初标，部分已由拍摄者确认。
 
 同一实物的多个视角和相近场景容易造成数据泄漏。因此先把文件 000017–000027 放入 A 组，000028–000034 放入 B 组。多次出现的杯子、印花袋和口罩都留在 A 组。每个合成物及其背景都取自同一组。两组物品类型和场景分布有差异，结果对分组方式敏感。
 
@@ -25,7 +25,7 @@
 
 144 张包含 18 张原图和 126 张衍生图。92 个小目标框中有 72 个来自新粘贴的位置，其余 20 个来自原标注及其重复变换。它们都源自上述 18 张开发图，独立实拍样本量没有增加。小目标以长边归一到 640 后的外接框面积小于 32² 像素定义。
 
-从每张开发图上选取一个[地面窗口](../configs/splits/campustaco_ground.json)，与原有标注框最少相隔 65 像素。合成时用原始实例掩膜分离前景，改变角度和大小，按局部亮度调整前景并增加接触阴影。程序避开原有框和其他粘贴框。人工检查过裁片与粘贴位置，微小漏标、合成边缘与不自然的物体比例仍有可能影响结果。地面裁片仅作训练负样本，不能代表完整的干净校园照片。
+从每张开发图上选取一个[地面窗口](../../configs/splits/campustaco_ground.json)，与原有标注框最少相隔 65 像素。合成时用原始实例掩膜分离前景，改变角度和大小，按局部亮度调整前景并增加接触阴影。程序避开原有框和其他粘贴框。人工检查过裁片与粘贴位置，微小漏标、合成边缘与不自然的物体比例仍有可能影响结果。地面裁片仅作训练负样本，不能代表完整的干净校园照片。
 
 ## 对真实开发图的效果
 
@@ -65,4 +65,4 @@ python tools/check_campustaco_aug.py
 python tools/pilot_campustaco.py --stage score --check-local
 ```
 
-[生成脚本](../tools/augment_campustaco.py)的默认输出为 `data/campustaco_aug`。训练程序读取该目录。完整试验使用[微调脚本](../tools/pilot_campustaco.py)中的固定配置与组别。新工作区从 `runs/campustaco_v03/dev`、`runs/extended/e9_high/weights/best.pt` 和增强数据开始，执行 `python tools/pilot_campustaco.py --stage all --device 0`。该程序会保护已存在的微调目录与预测。只从归档复算时可用 `--stage score`，省略 `--check-local`。
+[生成脚本](../../tools/augment_campustaco.py)的默认输出为 `data/campustaco_aug`。训练程序读取该目录。完整试验使用[微调脚本](../../tools/pilot_campustaco.py)中的固定配置与组别。新工作区从 `runs/campustaco_v03/dev`、`runs/extended/e9_high/weights/best.pt` 和增强数据开始，执行 `python tools/pilot_campustaco.py --stage all --device 0`。该程序会保护已存在的微调目录与预测。只从归档复算时可用 `--stage score`，省略 `--check-local`。

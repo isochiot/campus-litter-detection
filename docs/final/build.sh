@@ -12,18 +12,16 @@ if ! command -v latexmk >/dev/null || ! command -v pdflatex >/dev/null; then
     exit 1
 fi
 
-entry=report
-target=final_report
 case "${1:-}" in
-    --extended) entry=extended; target=final_report_extended ;;
-    "") ;;
+    --extended|"") ;;
     *) echo "Usage: $0 [--extended]" >&2; exit 2 ;;
 esac
-mkdir -p build
-latexmk -pdf -outdir=build -interaction=nonstopmode -halt-on-error -file-line-error "$entry.tex"
-if grep -E 'There were undefined (references|citations)|multiply defined labels' "build/$entry.log"; then
-    echo "Fix unresolved citations or references in build/$entry.log before exporting." >&2
+out=../tmp/build
+mkdir -p "$out"
+latexmk -pdf -outdir="$out" -interaction=nonstopmode -halt-on-error -file-line-error extended.tex
+if grep -E 'There were undefined (references|citations)|multiply defined labels' "$out/extended.log"; then
+    echo "Fix unresolved citations or references in $out/extended.log before exporting." >&2
     exit 1
 fi
-cp "build/$entry.pdf" "../$target.pdf"
-echo "Created docs/$target.pdf"
+cp "$out/extended.pdf" ../final_report_revised.pdf
+echo "Created docs/final_report_revised.pdf"

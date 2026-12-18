@@ -1,0 +1,28 @@
+\begin{table}[ht]
+\caption{TACO test results for ten labels mapped to six groups (Ten) and direct training (Six).}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{AP50} & \multicolumn{2}{c}{AP}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Category & Ten & Six & Ten & Six\\
+\midrule
+\tablebody{six}
+\bottomrule
+\end{tabular}
+\end{table}
+\input{extended_class}
+\clearpage
+\section{A review tool for photographs}
+\begin{figure}[ht]
+\noindent\begin{minipage}[c]{.56\linewidth}
+\includegraphics[width=\linewidth]{extended_local_app.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.405\linewidth}
+The local Gradio tool starts with E9. Users can switch to Repeat, six or ten categories, or aerial bottles. E9 and Repeat use TTA with a default cutoff of 0.475. A slider filters cached predictions and updates the count. Users can download an annotated PNG.
+
+\medskip
+The app binds to loopback and temporarily caches uploads. Field use requires consent, limits on retention and safeguards for bystanders.
+\end{minipage}
+\caption{The six-class model proposes three overlapping labels for one region (rows 2--4). Orange question marks flag scores below 0.50. TACO validation image 347, OpenLitterMap \& Contributors (ODbL in the source metadata).}
+\end{figure}

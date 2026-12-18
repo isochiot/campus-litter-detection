@@ -1,6 +1,6 @@
 # CampusTACO 校园背景裁片
 
-[结果解读](../../docs/campustaco_final.md#校园背景误报测试) · [比较表](comparison.csv) · [逐片记录](per_crop.csv) · [裁片清单](regions.json)
+[结果解读](../../docs/guides/campustaco_final.md#校园背景误报测试) · [比较表](comparison.csv) · [逐片记录](per_crop.csv) · [裁片清单](regions.json)
 
 本实验在原始整图测试完成后追加，使用同一批照片中的局部背景，保持四组权重和两个阈值固定。未改变原始照片、正样本标注、既有分组或整图评估结果。
 

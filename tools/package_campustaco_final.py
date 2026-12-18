@@ -54,10 +54,10 @@ def sha(path):
 
 
 def source_files():
-    files = [PAPER / name for name in ("extended.tex", "references.tex", "neurips_2026.sty")]
-    files.extend(PAPER / "figures" / name for name in ("scale.pdf", "duration.pdf", "extended_local.pdf"))
-    for pattern in ("extended*.tex", "tables/ext_*.tex", "figures/extended*.pdf", "figures/extended*.png"):
-        files.extend(PAPER.glob(pattern))
+    files = [PAPER / "neurips_2025.sty", *PAPER.glob("extended*.tex")]
+    figures = ("duration.pdf", "extended_examples.pdf", "extended_local.pdf", "extended_local_app.png")
+    files.extend(PAPER / "figures" / name for name in figures)
+    files.extend(f for f in PAPER.glob("tables/ext_*.tex") if f.name != "ext_defaults.tex")
     return {"main.tex" if f.name == "extended.tex" else f.relative_to(PAPER).as_posix(): f for f in files}
 
 

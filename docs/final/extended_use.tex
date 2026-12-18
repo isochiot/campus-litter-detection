@@ -1,28 +1,26 @@
-\begin{table}[ht]
-\caption{TACO test results for ten labels mapped to six groups (Ten) and direct training (Six).}
+\subsection{Choosing the review threshold}
+\label{sec:review}
+\begin{table}[!ht]
+\caption{Test results for a global cutoff $t$ or separate cutoffs for small ($t_s$) and other ($t_o$) predicted boxes. All cutoffs and calibration maps use validation data. The last two rows use HAIDA.}
+\label{tab:policies}
 \centering\small
-\begin{tabular}{@{}lrrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
 \toprule
-& \multicolumn{2}{c}{AP50} & \multicolumn{2}{c}{AP}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Category & Ten & Six & Ten & Six\\
+&\multicolumn{4}{c}{Global}&\multicolumn{4}{c}{By size}&\multicolumn{2}{c}{ECE}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-11}
+Model & $t$ & \rs & F1 & \fpi & $t_s$ & $t_o$ & \rs & \fpi & Raw & Fit\\
 \midrule
-\tablebody{six}
+\tablebody{policies}
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
-\input{extended_class}
-\clearpage
-\section{A review tool for photographs}
-\begin{figure}[ht]
-\noindent\begin{minipage}[c]{.56\linewidth}
-\includegraphics[width=\linewidth]{extended_local_app.png}
-\end{minipage}\hfill
-\begin{minipage}[c]{.405\linewidth}
-The local Gradio tool starts with E9. Users can switch to Repeat, six or ten categories, or aerial bottles. E9 and Repeat use TTA with a default cutoff of 0.475. A slider filters cached predictions and updates the count. Users can download an annotated PNG.
 
-\medskip
-The app binds to loopback and temporarily caches uploads. Field use requires consent, limits on retention and safeguards for bystanders.
-\end{minipage}
-\caption{The six-class model proposes three overlapping labels for one region (rows 2--4). Orange question marks flag scores below 0.50. TACO validation image 347, OpenLitterMap \& Contributors (ODbL in the source metadata).}
-\end{figure}
+\input{extended_thresholds}
+
+\subsection{Category recognition}
+To test whether coarser labels improve recognition, we compare 16 epochs of six-class training from Source with grouping ten-class predictions after NMS (Table~\ref{tab:six}).
+\input{extended_class}
+
+\subsection{Inference cost}
+\input{extended_speed}

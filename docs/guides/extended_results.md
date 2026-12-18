@@ -2,7 +2,7 @@
 
 本页记录公开数据的 E7–E16 实验。[本校照片微调与独立测试](campustaco_final.md)另列，附期末实验结果索引。
 
-[NeurIPS 格式报告](final_report_extended.pdf) · [训练和评估复现](reproduce_extended.md) · [26 行指标表](../results/extended/comparison.csv) · [训练曲线与阈值曲线](../results/extended/duration.png) · [配对差值及区间](../results/extended/paired.csv) · [本地演示](demo.md)
+[NeurIPS 格式报告](../final_report_revised.pdf) · [训练和评估复现](reproduce_extended.md) · [26 行指标表](../../results/extended/comparison.csv) · [训练曲线与阈值曲线](../../results/extended/duration.png) · [配对差值及区间](../../results/extended/paired.csv) · [本地演示](demo.md)
 
 **先把 YOLO11n 训练到 100 轮，测试 AP50 从 0.4540 降至 0.4296。** 本轮有效的组合是 YOLO11s 训练 100 轮，在 1280 分辨率下续训，再做三尺度测试时增强（TTA）。三次续训的平均 AP50 为 **0.5020**，置信度 0.25 下小目标平均召回率为 **38.6%**，每图平均误报 **2.24** 个。两项精度目标在这批测试照片上均达到，AP50 余量很小。演示默认阈值限制了误报，小目标召回随之降到 27.0%。
 
@@ -36,15 +36,15 @@ AP50 按保留的全部预测分数排序，IoU 固定为 0.5。表中命中、�
 
 | 续训种子 | 中位时延 | 第 95 百分位时延 |
 | --- | ---: | ---: |
-| [42，主实验](../results/extended/predictions/e9_tta.json) | 45.1 ms | 47.1 ms |
-| [43](../results/extended/predictions/e9_seed43_tta.json) | 47.3 ms | 51.5 ms |
-| [44](../results/extended/predictions/e9_seed44_tta.json) | 45.6 ms | 47.8 ms |
+| [42，主实验](../../results/extended/predictions/e9_tta.json) | 45.1 ms | 47.1 ms |
+| [43](../../results/extended/predictions/e9_seed43_tta.json) | 47.3 ms | 51.5 ms |
+| [44](../../results/extended/predictions/e9_seed44_tta.json) | 45.6 ms | 47.8 ms |
 
-三组中位时延均低于 50 ms。种子 43 的第 95 百分位时延为 51.5 ms，部分图片仍会超过 50 ms。训练期间 PyTorch 记录的最高显存用量出现在 [E8](../results/extended/training/e8_s100.json)，峰值分配 5,215 MiB，峰值预留 6,064 MiB（约 5.92 GiB）。这些统计只覆盖 PyTorch 分配器管理的显存。
+三组中位时延均低于 50 ms。种子 43 的第 95 百分位时延为 51.5 ms，部分图片仍会超过 50 ms。训练期间 PyTorch 记录的最高显存用量出现在 [E8](../../results/extended/training/e8_s100.json)，峰值分配 5,215 MiB，峰值预留 6,064 MiB（约 5.92 GiB）。这些统计只覆盖 PyTorch 分配器管理的显存。
 
 ### 检测精度与演示阈值
 
-[三次续训统计](../results/extended/seeds.json)固定同一份 E8 权重，仅改变高分辨率续训的随机种子。每次最多 40 轮，连续 12 轮无改善时停止。用训练器在 199 张验证图上的 AP50–95 选择最佳轮次，另用剔除两张已知近重复图后的 197 张验证图选择推理方式和阈值。
+[三次续训统计](../../results/extended/seeds.json)固定同一份 E8 权重，仅改变高分辨率续训的随机种子。每次最多 40 轮，连续 12 轮无改善时停止。用训练器在 199 张验证图上的 AP50–95 选择最佳轮次，另用剔除两张已知近重复图后的 197 张验证图选择推理方式和阈值。
 
 | 续训种子 | 实际轮数 | 最佳轮次 | 单次推理 AP50 | TTA AP50 | TTA 小目标召回 | TTA 误报 / 图 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -55,7 +55,7 @@ AP50 按保留的全部预测分数排序，IoU 固定为 0.5。表中命中、�
 
 三次训练共用测试图片。主实验分组重采样得到的 AP50 95% 区间为 [0.412, 0.625]，小目标召回区间为 [26.8%, 56.0%]。多次试验已参考这批 TACO 测试图的既往结果，相关比较属于探索性分析。
 
-[演示](../results/extended/app.json)保留种子 42。根据验证 AP50 选择 TTA，随后在验证集上限定平均每图至多一个误报，再选整体 F1 最高的全局阈值。每图一个误报是本次建议的复核预算。
+[演示](../../results/extended/app.json)保留种子 42。根据验证 AP50 选择 TTA，随后在验证集上限定平均每图至多一个误报，再选整体 F1 最高的全局阈值。每图一个误报是本次建议的复核预算。
 
 | 同一主模型 | 阈值 | 小目标命中 | 小目标召回 | 误报数 | 误报 / 图 | 整体 F1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

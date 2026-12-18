@@ -4,15 +4,15 @@ DDA4220 课程项目。基于 YOLO11n 和 YOLO11s，研究高分辨率训练、�
 
 ## 期末最终交付物
 
-**课程提交请使用 [final_report_extended.pdf](docs/final_report_extended.pdf)**（NeurIPS 格式，10 页，含团队分工）。Git 标签 `course-final` 标记本次提交。文件名相近的 `final_report.pdf` 是期末初版，仅供回顾。
+**课程提交请使用 [final_report_revised.pdf](docs/final_report_revised.pdf)**（NeurIPS 2025 模板，10 页，含团队分工）。[修改前的原稿与期末初版](docs/archive/reports/)已单独归档。
 
 | 产物 | 文件与使用说明 |
 | --- | --- |
-| 报告源码 | [下载 Overleaf 源码包](https://raw.githubusercontent.com/isochiot/campus-litter-detection/course-final/docs/neurips-source.zip) 后上传到 Overleaf，入口为 `main.tex`。仓库内入口为 [extended.tex](docs/final/extended.tex)，另见[编译说明](docs/final/BUILD.md)。 |
-| 公开数据实验 | [中文分析](docs/extended_results.md) · [实验对照表](results/extended/comparison.csv) · [多次续训结果](results/extended/seeds.json) · [复现步骤](docs/reproduce_extended.md) |
-| 本校微调与独立测试 | [中文分析与复现](docs/campustaco_final.md) · [汇总指标](results/campustaco_final/comparison.csv) · [逐图结果](results/campustaco_final/per_image.csv) · [误报对照图](results/campustaco_final/paired.png) |
-| 校园背景误报测试 | [结果说明](docs/campustaco_final.md#校园背景误报测试) · [汇总指标](results/campustaco_background/comparison.csv) · [逐样本结果](results/campustaco_background/per_crop.csv) |
-| Gradio 演示 | [程序入口](tools/app.py) · [本校模式使用说明](docs/demo.md#本校微调)。默认模型为 YOLO11s E9，可切换至本校微调模型 Repeat。 |
+| 报告源码 | [下载 Overleaf 源码包](docs/final/neurips-source.zip) 后上传到 Overleaf，入口为 `main.tex`。仓库内入口为 [extended.tex](docs/final/extended.tex)，另见[编译说明](docs/final/BUILD.md)。 |
+| 公开数据实验 | [中文分析](docs/guides/extended_results.md) · [实验对照表](results/extended/comparison.csv) · [多次续训结果](results/extended/seeds.json) · [复现步骤](docs/guides/reproduce_extended.md) |
+| 本校微调与独立测试 | [中文分析与复现](docs/guides/campustaco_final.md) · [汇总指标](results/campustaco_final/comparison.csv) · [逐图结果](results/campustaco_final/per_image.csv) · [误报对照图](results/campustaco_final/paired.png) |
+| 校园背景误报测试 | [结果说明](docs/guides/campustaco_final.md#校园背景误报测试) · [汇总指标](results/campustaco_background/comparison.csv) · [逐样本结果](results/campustaco_background/per_crop.csv) |
+| Gradio 演示 | [程序入口](tools/app.py) · [本校模式使用说明](docs/guides/demo.md#本校微调)。默认模型为 YOLO11s E9，可切换至本校微调模型 Repeat。 |
 
 **核验结果**只需仓库中的预测归档。使用 Python 3.10 安装[依赖](requirements-final.txt)后，从仓库根目录运行以下命令，无需原图、GPU 或训练权重。
 
@@ -25,7 +25,7 @@ python tools/background_campustaco.py check
 
 ## 本校实拍微调与独立测试
 
-用第 3 批 18 张本校照片完成了三组固定预算的微调。第 1、2 批 16 张照片作为独立测试集。阈值 0.25 下，原始 E9 和等量原图微调均使用 TTA，命中同样的 11/22 个目标和 6/10 个小目标，误报从 **39 降至 11**，AP50 从 0.4564 升至 0.4789。界面阈值 0.475 下误报从 17 降至 6，同时少命中一个小目标。在[背景误报测试](docs/campustaco_final.md#校园背景误报测试)中，E9 和等量原图微调在默认阈值 0.475 下均未对 16 个背景样本报框。
+用第 3 批 18 张本校照片完成了三组固定预算的微调。第 1、2 批 16 张照片作为独立测试集。阈值 0.25 下，原始 E9 和等量原图微调均使用 TTA，命中同样的 11/22 个目标和 6/10 个小目标，误报从 **39 降至 11**，AP50 从 0.4564 升至 0.4789。界面阈值 0.475 下误报从 17 降至 6，同时少命中一个小目标。在[背景误报测试](docs/guides/campustaco_final.md#校园背景误报测试)中，E9 和等量原图微调在默认阈值 0.475 下均未对 16 个背景样本报框。
 
 ## 公开数据扩展实验 · E7–E16
 
@@ -33,17 +33,17 @@ python tools/background_campustaco.py check
 
 ## 历史版本 · 期末初版
 
-[初版 PDF](docs/final_report.pdf) · [中文结果分析](docs/final_results.md) · [16 组测试结果](results/final/comparison.csv) · [复现说明](docs/reproduce_final.md) · [本地演示](docs/demo.md) · [NeurIPS 源码](docs/final/report.tex)
+[初版 PDF](docs/archive/reports/final_report.pdf) · [中文结果分析](docs/archive/reports/final_results.md) · [16 组测试结果](results/final/comparison.csv) · [复现说明](docs/archive/reports/reproduce_final.md) · [本地演示](docs/guides/demo.md) · [NeurIPS 源码](docs/archive/reports/final/report.tex)
 
 - 在 206 张 TACO 测试图上，验证集选出的 1280 模型 AP50 为 **0.464**，分数阈值 0.25 下找到 71/333 个小目标，每图 0.80 个误报。
-- [HAIDA 校园与海滨航拍子集](results/final/campus_data.md)按视频和日期拆分为 75 帧训练、27 帧验证、132 帧测试。640 模型微调后，瓶子 AP50 从 0.132 升至 0.553。航拍数据只标注瓶子。本校实拍结果见[校园微调分析](docs/campustaco_final.md)。
+- [HAIDA 校园与海滨航拍子集](results/final/campus_data.md)按视频和日期拆分为 75 帧训练、27 帧验证、132 帧测试。640 模型微调后，瓶子 AP50 从 0.132 升至 0.553。航拍数据只标注瓶子。本校实拍结果见[校园微调分析](docs/guides/campustaco_final.md)。
 - 训练记录和预测归档保存在 [results/final/](results/final/)。本地权重位于 `runs/final/<任务>/weights/best.pt`。完整压缩包 `runs/final/CampusLitter-final.zip` 包含 7 份训练权重，Git 不追踪这些二进制模型。
 
 ### 运行期末初版
 
 本工作区可直接执行 `.venv/bin/python tools/app.py --device 0`，在浏览器访问 [本机界面](http://127.0.0.1:7860)。仅使用 CPU 时改为 `--device cpu`。界面默认阈值由验证集选择。
 
-在新环境请先按[复现说明](docs/reproduce_final.md)安装依赖。已包含预测记录和用于离线评分的框标注，可先重算指标再决定是否训练。
+在新环境请先按[复现说明](docs/archive/reports/reproduce_final.md)安装依赖。已包含预测记录和用于离线评分的框标注，可先重算指标再决定是否训练。
 
 ```bash
 python tools/analyze_final.py --from-archive
@@ -51,11 +51,11 @@ python tools/check_final.py
 python -m unittest discover -s tests -v
 ```
 
-从原始数据和预训练权重开始完整运行可执行 `bash tools/run_final.sh`。仅编译报告可执行 `bash docs/final/build.sh`。
+从原始数据和预训练权重开始完整运行可执行 `bash tools/run_final.sh`。如需单独编译初版，见[报告编译说明](docs/final/BUILD.md)。
 
 ## 中期记录
 
-[中期报告（修订版）](docs/%5Brevised%5Dmidterm_report.pdf) · [开题书](docs/DDA4220_research_proposal.pdf) · [中期实验与复现命令](docs/README.md)
+[中期报告（修订版）](docs/archive/coursework/%5Brevised%5Dmidterm_report.pdf) · [开题书](docs/archive/coursework/DDA4220_research_proposal.pdf) · [中期实验与复现命令](docs/archive/coursework/README.md)
 
 下面的命令保留中期实验流程。期末已单独从原图训练，可直接使用上方流程。
 

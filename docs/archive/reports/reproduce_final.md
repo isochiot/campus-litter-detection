@@ -1,12 +1,12 @@
 # 期末实验复现
 
-期末工作对应[修订版期中报告](%5Brevised%5Dmidterm_report.pdf)第 6 节。所有路径相对仓库根目录。训练使用单张 RTX 4060 Laptop 8 GB，Python 3.10.19、PyTorch 2.5.1+cu121 和 Ultralytics 8.4.236。无需中期权重。
+期末工作对应[修订版期中报告](../coursework/%5Brevised%5Dmidterm_report.pdf)第 6 节。所有路径相对仓库根目录。训练使用单张 RTX 4060 Laptop 8 GB，Python 3.10.19、PyTorch 2.5.1+cu121 和 Ultralytics 8.4.236。无需中期权重。
 
 ## 使用现有结果
 
-- 阅读 [NeurIPS 版 PDF](final_report.pdf)，或直接运行 `bash docs/final/build.sh`，仅重新排版已有的正文和图表。安装方式见 [BUILD.md](final/BUILD.md)。
-- [comparison.csv](../results/final/comparison.csv) 汇总每个配置在独立测试集上的指标。[metrics.json](../results/final/metrics.json) 另含验证集决策、各组指标、逐阈值结果、校准及重采样区间。[classes.csv](../results/final/classes.csv) 为十类明细。[training](../results/final/training/) 按训练任务保存逐轮日志和参数。
-- 本工作区已生成 `runs/final/<任务名>/weights/best.pt` 和 `last.pt`，以及 `weights/yolo11n.pt`。Git 不追踪训练权重、下载的照片或 Python 环境。在本工作区运行 `.venv/bin/python tools/app.py --device 0`，然后在浏览器访问 [本机界面](http://127.0.0.1:7860)。[界面说明](demo.md) 也提供 CPU 选项。
+- 阅读 [NeurIPS 版 PDF](final_report.pdf)，重新排版初版的步骤见[编译说明](../../final/BUILD.md)。
+- [comparison.csv](../../../results/final/comparison.csv) 汇总每个配置在独立测试集上的指标。[metrics.json](../../../results/final/metrics.json) 另含验证集决策、各组指标、逐阈值结果、校准及重采样区间。[classes.csv](../../../results/final/classes.csv) 为十类明细。[training](../../../results/final/training/) 按训练任务保存逐轮日志和参数。
+- 本工作区已生成 `runs/final/<任务名>/weights/best.pt` 和 `last.pt`，以及 `weights/yolo11n.pt`。Git 不追踪训练权重、下载的照片或 Python 环境。在本工作区运行 `.venv/bin/python tools/app.py --device 0`，然后在浏览器访问 [本机界面](http://127.0.0.1:7860)。[界面说明](../../guides/demo.md) 也提供 CPU 选项。
 
 ## 从数据和预训练权重重跑
 
@@ -21,7 +21,7 @@ python -m unittest discover -s tests -v
 bash tools/run_final.sh
 ```
 
-将本次提供的六个 `TACO_01_of_06.zip` 至 `TACO_06_of_06.zip` 放在项目根目录。若已有解压后的 `data/batch_*/` 也可直接使用。没有压缩包时可先运行 `python tools/download_parallel.py --size orig` 从标注中的链接获取原图。脚本从 [Ultralytics](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt) 下载预训练模型，从 [HAIDA 作者仓库](https://github.com/LiaoSteve/HAIDA-Trash-Dataset-High-Resolution-Aerial-image) 指向的存储下载原版压缩包。详见[校园数据分组和来源](../results/final/campus_data.md)。另可执行 `python tools/audit_street.py` 复核 pLitterStreet 标签兼容性，街景数据不参与训练。
+将本次提供的六个 `TACO_01_of_06.zip` 至 `TACO_06_of_06.zip` 放在项目根目录。若已有解压后的 `data/batch_*/` 也可直接使用。没有压缩包时可先运行 `python tools/download_parallel.py --size orig` 从标注中的链接获取原图。脚本从 [Ultralytics](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt) 下载预训练模型，从 [HAIDA 作者仓库](https://github.com/LiaoSteve/HAIDA-Trash-Dataset-High-Resolution-Aerial-image) 指向的存储下载原版压缩包。详见[校园数据分组和来源](../../../results/final/campus_data.md)。另可执行 `python tools/audit_street.py` 复核 pLitterStreet 标签兼容性，街景数据不参与训练。
 
 `run_final.sh` 复用已完整生成的训练任务，拒绝覆盖未完成的同名训练目录，会重新推理并更新结果、权重配置和图表。保留原结果时请在另一工作目录复跑。每次重跑须核对报告中的分析文字和截图，数值表与图脚本不会替换正文。固定种子不能消除所有 GPU、缓存与环境差异。
 
@@ -45,7 +45,7 @@ python tools/check_final.py
 python tools/figures_final.py
 ```
 
-离线复核只需执行 `python tools/analyze_final.py --from-archive` 和 `python tools/check_final.py`。CPU 即可，不需要下载模型或照片。评估优先读取本地转换后的标注，缺失时从 `results/final/ground_truth/` 读取归档的 COCO 框和图像尺寸。运行 `python tools/figures_final.py` 另需转换后的 TACO 测试图，供报告图 5 的案例使用。图 6 是实际浏览器截图，见[本地演示](demo.md)。
+离线复核只需执行 `python tools/analyze_final.py --from-archive` 和 `python tools/check_final.py`。CPU 即可，不需要下载模型或照片。评估优先读取本地转换后的标注，缺失时从 `results/final/ground_truth/` 读取归档的 COCO 框和图像尺寸。运行 `python tools/figures_final.py` 另需转换后的 TACO 测试图，供报告图 5 的案例使用。图 6 是实际浏览器截图，见[本地演示](../../guides/demo.md)。
 
 NPZ 内 `boxes` 每行依次为原始评估图 ID、左上角 x/y、右下角 x/y、原始分数、从 0 开始的类别。空预测图仍记录在 `ids` 中。`views` 和 `ms` 分别为视图数与耗时。各配置 JSON 含权重 SHA-256。校准、阈值、置信区间均可从这些记录重算。
 

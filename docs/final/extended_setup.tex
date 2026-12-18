@@ -1,0 +1,46 @@
+\subsection{Datasets and splits}
+\begin{table}[!ht]
+\caption{Images and annotated boxes in each split. HAIDA counts bottle appearances across frames. CampusTACO uses its entire development set for the final fits after a two-fold pilot.}
+\label{tab:splits}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Dataset & Train or dev. & Validation & Test & Total\\
+\midrule
+TACO & 1,095 / 3,450 & 199 / 690 & 206 / 644 & 1,500 / 4,784\\
+HAIDA subset & 75 / 444 & 27 / 99 & 132 / 509 & 234 / 1,052\\
+CampusTACO & 18 / 23 & --- & 16 / 22 & 34 / 45\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\clearpage
+
+\paragraph{TACO.}
+We group photographs by batch and blocks of ten file numbers (Table~\ref{tab:splits}). We correct orientation and resize originals to a maximum long edge of 1280 pixels. A perceptual hash audit followed by visual inspection found two repeated scenes across training and validation. No flagged pair involved the test set. We retain the original validation set for checkpoint selection and exclude images 1084 and 1157 from subsequent model, threshold and calibration choices, leaving 197 images.
+
+\paragraph{HAIDA.}
+We keep videos intact. September clips supply training frames and an October clip supplies validation frames. Testing covers a November sequence on paving and a coastal sequence. The latter contains all 34 test frames without labeled bottles. A detection of other litter counts as a false positive in this bottle-only task.
+
+\paragraph{CampusTACO v0.3.}
+We reserve batches 1 and 2 for testing and use batch 3 for development. Each photo contains litter. We count each marked appearance, including items of unknown type. The photographer checked a subset of the AI-assisted labels. Six unconfirmed candidates, five in the test batches, are excluded.
+
+\subsection{Evaluation metrics and experimental settings}
+\paragraph{A fixed definition of size.}
+For a box of width $w$ and height $h$ in a $W\times H$ image, we compute its equivalent side length at a common image scale,
+\begin{equation}
+d=\sqrt{wh}\,\frac{640}{\max(W,H)}.
+\label{eq:scale}
+\end{equation}
+Small-object recall (\rs) uses the labels with $d<32$ pixels. This keeps all 333 small TACO test objects in the same group when we double the input resolution or crop a scene.
+
+\paragraph{Ranking and fixed thresholds.}
+We report COCO average precision \citep{coco} at intersection over union (IoU) 0.50 (AP50) and averaged over ten IoUs from 0.50 to 0.95 (AP). \aps{} uses COCO's small-area rule. For precision (P), recall (R), their harmonic mean (F1) and false positives per image (\fpi), we match predictions in descending score order to the best unused same-class label at IoU $\geq0.5$. Unmatched predictions count as false positives (FP). Unless stated otherwise, we use score 0.25. We target AP50 $\geq0.50$ and \rs{} above 30\% on TACO.
+
+\paragraph{Training and inference.}
+We train with AdamW, mixed precision and seed 42 unless specified. We use square padding, a score floor of 0.001 and NMS at IoU 0.7. TTA uses scales 1, 0.83 and 0.67 with a flip at the middle scale. Tiles span half the long edge, overlap by at least 20\% and merge with the full view at IoU 0.5.
+
+\paragraph{Latency budget.}
+The 8\,GB RTX 4060 Laptop GPU let us train at 1280 pixels, up from 640 on the 4\,GB RTX 3050 at midterm. We kept the 50\,ms target for median latency. After ten warm-ups, we time preprocessing through NMS and transfer to the CPU, excluding file access, decoding and display.
+
+\paragraph{Uncertainty.}
+We draw 2,000 paired bootstrap samples of the 25 TACO test groups and recompute AP50 and recall. We report 95\% percentile intervals conditional on the fitted models. Earlier test results motivated these comparisons, so we treat them as exploratory.

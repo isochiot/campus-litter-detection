@@ -1,0 +1,5 @@
+\paragraph{Three continuations.}
+Seeds 42, 43 and 44 select epochs 18, 15 and 12. Single-pass AP50 is $0.4834\pm0.0048$ (mean and sample standard deviation). TTA reaches 0.5002, 0.5003 and 0.5057, averaging $0.5020\pm0.0032$. At 0.25, mean small recall is $0.386\pm0.013$ with $2.24\pm0.37$ false positives per image. All three runs share the parent model and test images.
+
+\paragraph{Conclusion.}
+On TACO, YOLO11s with TTA met both accuracy goals at the reference evaluation settings. On our campus, fine-tuning reduced the number of boxes to review while preserving the same 11 matches at 0.25. The background test also showed how the interface cutoff filtered out a false alarm on a fallen leaf. We will evaluate clean campus paths separately with the same models and cutoffs.

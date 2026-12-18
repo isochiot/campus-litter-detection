@@ -1,0 +1,38 @@
+\section{Discussion and Limitations}
+Full with TTA had the highest campus AP50. Even when a detector ranks correct boxes near the top, many false alarms can score above the review cutoff. At 0.25 with TTA, Full produced four times as many false alarms as Repeat for the same matches (Table~\ref{tab:local}). With Repeat, a reviewer would have 33 fewer boxes to check.
+
+For a first pass at 0.475, we favor single-pass Repeat. It found the same items as Repeat with TTA in less than half the time. At 0.25, TTA recovered the second scrap of paper in photo 04. The black bag in photo 05 remained undetected. The Gradio tool lets reviewers switch detectors, adjust the cutoff on cached predictions and export an annotated photo.
+
+\begin{figure}[!ht]
+\noindent\begin{minipage}[c]{.49\linewidth}
+% Detail from the existing review screenshot (1560 x 1481 pixels).
+\includegraphics[width=\linewidth,trim=916bp 776bp 230bp 418bp,clip]{extended_local_app.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.465\linewidth}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlr@{}}
+\toprule
+Box & Predicted class & Score\\
+\midrule
+1 & Bottle & 0.627\\
+2 & Other & 0.415\\
+3 & Can or cup & 0.324\\
+4 & Container accessory & 0.321\\
+\bottomrule
+\end{tabular*}
+
+\medskip
+Boxes 2, 3 and 4 overlap the same red object. Counting each box separately would count that object three times. The interface flags scores below 0.50 with a question mark.
+\end{minipage}
+\caption{Detail from the Gradio review tool on TACO validation image 347. The six-class detector displays four boxes at a cutoff of 0.30. Photo by OpenLitterMap \& Contributors (ODbL in the source metadata).}
+\label{fig:app}
+\end{figure}
+
+\paragraph{What the sample can support.}
+The 16 campus test photographs contain only ten small items. A single match shifts small-object recall by ten percentage points. Repeated views may show the same physical item, and missing labels may turn genuine detections into apparent false positives. The reduction in alerts is particularly sensitive to one scene. The three TACO continuations share a parent checkpoint, and two repeated scenes may have influenced checkpoint selection.
+
+\paragraph{Limits of the workload estimate.}
+We counted boxes, without measuring human review time. A cluttered region can take longer to interpret than an isolated box (Figure~\ref{fig:app}). Every campus test image contains litter, and cropped backgrounds cannot establish the false-alarm rate on clean paths. A follow-up study should sample complete routes on new days, include clean scenes, independently verify labels and time reviewers at both cutoffs. Any field trial should limit image retention and protect bystanders.
+
+\section{Conclusion}
+Fine-tuning on repeated campus photographs cut the review list from 50 boxes to 22 while preserving all 11 matches at 0.25 with TTA. On TACO, high-resolution fine-tuning with TTA met both accuracy targets at that cutoff. At the stricter default, the detector averaged fewer than one false alarm per TACO test image and found 27\% of small items, below our 30\% target.
