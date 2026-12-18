@@ -1,8 +1,17 @@
-# CampusLitter · 实验记录
+# CampusLitter · 项目文档
+
+**期末提交版为 [final_report_extended.pdf](final_report_extended.pdf)**。报告共 10 页，含团队分工。完整交付清单见[项目首页](../README.md#期末最终交付物)。
+
+- [LaTeX 入口](final/extended.tex) · [编译说明](final/BUILD.md) · [Overleaf 源码包](https://raw.githubusercontent.com/isochiot/campus-litter-detection/course-final/docs/neurips-source.zip)
+- [本校微调与独立测试](campustaco_final.md) · [校园背景误报测试](campustaco_final.md#校园背景误报测试) · [公开数据分析](extended_results.md) · [复现步骤](reproduce_extended.md) · [演示说明](demo.md#本校微调)
+
+历史版本包括[期末初版 PDF](final_report.pdf)、[初版分析](final_results.md)和[初版复现说明](reproduce_final.md)。
+
+## 中期实验记录
 
 [返回项目首页](../README.md) · [开题书](DDA4220_research_proposal.pdf) · [中期报告（修订版）](%5Brevised%5Dmidterm_report.pdf)
 
-本页以修订版中期报告为准。所有命令从仓库根目录执行。报告指标保存在 [results/](../results/)，新评估和绘图默认写入 `runs/`。
+下文以修订版中期报告为准。所有命令从仓库根目录执行。报告指标保存在 [results/](../results/)，新评估和绘图默认写入 `runs/`。
 
 ## 实验结果
 

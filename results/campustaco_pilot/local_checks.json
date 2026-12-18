@@ -1,0 +1,41 @@
+{
+  "initial_sha256": "190019a77eb3da48ce8ee10778808dd2bb7e92db1c19675014b054466a786467",
+  "runs": {
+    "repeat_trainA": {
+      "train_images": 88,
+      "val_images": 7,
+      "image_label_pairs": 95,
+      "last_sha256": "dd0ef64cc69b61d4721456dbd5aee186a1d75ef2da714db282648b7c798ddcde"
+    },
+    "repeat_trainB": {
+      "train_images": 56,
+      "val_images": 11,
+      "image_label_pairs": 67,
+      "last_sha256": "73f23fd2c19c4e0b7d47ef1f57149f3c3038bb47bcdafc1fb8bb5c4babc1cdb5"
+    },
+    "augmented_trainA": {
+      "train_images": 88,
+      "val_images": 7,
+      "image_label_pairs": 95,
+      "last_sha256": "b454b993692d9e1461534c3e1b43960bb11af296d9f03d62ea422be742668ab4"
+    },
+    "augmented_trainB": {
+      "train_images": 56,
+      "val_images": 11,
+      "image_label_pairs": 67,
+      "last_sha256": "c6ccfeb549d2133ddfc1881c5ee752e07686a204e04ae4eec17eb70f18ff92d9"
+    },
+    "mild_trainA": {
+      "train_images": 88,
+      "val_images": 7,
+      "image_label_pairs": 95,
+      "last_sha256": "587733bcc30cf3e7ebe684654ada0940ccc04b5faf95b6e80ac5e84126f92bf8"
+    },
+    "mild_trainB": {
+      "train_images": 56,
+      "val_images": 11,
+      "image_label_pairs": 67,
+      "last_sha256": "3bb15bf7bad36654679c30e1e39bd1dd4346bb25d45fff155fa99a16e533604a"
+    }
+  }
+}

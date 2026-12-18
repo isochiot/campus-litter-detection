@@ -35,3 +35,6 @@ dist/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Original datasets delivered as local archives
+/TACO_??_of_06.zip

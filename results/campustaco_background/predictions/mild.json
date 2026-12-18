@@ -1,0 +1,8 @@
+{
+  "method": "mild",
+  "weights": "runs/campustaco_final/mild/weights/last.pt",
+  "sha256": "8946d7f1009db22fbc5933e787751cb9db98a150e983d789eb844ec3ceab2b36",
+  "regions_sha256": "75a8d77c26c450f04397e9becf9af661ad171a33d8d0fdb85667faee4ad0d763",
+  "predictions_sha256": "4c70aeb5714381acb5349aa26de1b83c419e1274627970220852622d1da9eaf7",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

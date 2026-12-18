@@ -1,0 +1,18 @@
+{
+  "seconds": 136.96160863599653,
+  "peak_allocated_MiB": 2292.31298828125,
+  "peak_reserved_MiB": 3052.0,
+  "parameters": 2604883,
+  "strides": [
+    8.0,
+    16.0,
+    32.0
+  ],
+  "initial": "runs/final/source/weights/best.pt",
+  "initial_sha256": "7a6dfa223a87674af4b0aa6d8c96f32bb1cd2c91d00c75a5f82e0ee1bb7dedac",
+  "epochs": 10,
+  "best_epoch": 10,
+  "val_ap": 0.35576,
+  "val_ap50": 0.50332,
+  "sha256": "c1da2b0ca12b55708b51a99b5cd449d5b3ee953156923eb2689b8a98d85fa5dc"
+}

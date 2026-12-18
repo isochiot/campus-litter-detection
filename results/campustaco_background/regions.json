@@ -1,0 +1,1327 @@
+{
+  "description": "Post hoc negative controls from CampusTACO v0.3. One screened region per parent. Only the held-out parent regions are evaluated. These are not additional independent scenes.",
+  "selection": "Half by three-eighths of the short side for evaluation. Prefer lower centre, inset one sixteenth. Avoid all default and review-only boxes by 5% of short side. Visual shifts on 01,05,07,15. Development regions reuse the separate ground windows from augmentation.",
+  "original_protocol_sha256": "e0e5abead3295cacfc8330e0a87ed753722bc1745db338af7758ab05c36f0871",
+  "annotations_sha256": "c1ccaa28193696a80baf21d0f369254687c8837900c77e11c655c5939ee84217",
+  "review_sha256": "c9cdc031b8d2df8b1ff4ff2be101a615ba7e1c866d44906d26b2c685d4a1226c",
+  "ground_windows_sha256": "d9a52729a0c1af679e5015b758bb374a20b10d833d90f26ede14e5c3883490e4",
+  "weights": {
+    "e9": [
+      "runs/extended/e9_high/weights/best.pt",
+      "190019a77eb3da48ce8ee10778808dd2bb7e92db1c19675014b054466a786467"
+    ],
+    "repeat": [
+      "runs/campustaco_final/repeat/weights/last.pt",
+      "6b40fd2994b39f21b6607762ed1038acafd9f1827646cff03bf976134e86ed5f"
+    ],
+    "augmented": [
+      "runs/campustaco_final/augmented/weights/last.pt",
+      "6341df2c3449975c206d637f6351254ddf1294d366757db3fae6a66139bae294"
+    ],
+    "mild": [
+      "runs/campustaco_final/mild/weights/last.pt",
+      "8946d7f1009db22fbc5933e787751cb9db98a150e983d789eb844ec3ceab2b36"
+    ]
+  },
+  "scores": [
+    0.25,
+    0.475
+  ],
+  "mode": "tta",
+  "size": 1280,
+  "half": false,
+  "items": [
+    {
+      "id": 1500,
+      "name": "000001",
+      "batch": "campus_01",
+      "split": "eval",
+      "src": "images/eval/000001.png",
+      "roi": [
+        640,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_01/000001.jpg",
+      "source_sha256": "3675aa8884e2b4d44994e2e72a97b54c1376fc304788fa71beb0802321be676b",
+      "clearance": 311,
+      "excluded": [
+        {
+          "id": 4784,
+          "bbox": [
+            676,
+            613,
+            127,
+            117
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4785,
+          "bbox": [
+            387,
+            742,
+            97,
+            94
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "014c3ce587048a6739987248d00083c94031b60888bdc66c76b95e05ee6a2adb"
+    },
+    {
+      "id": 1501,
+      "name": "000002",
+      "batch": "campus_01",
+      "split": "eval",
+      "src": "images/eval/000002.png",
+      "roi": [
+        320,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_01/000002.jpg",
+      "source_sha256": "7c9486574ce3af31017038508e0f3c4bc816df8824e7e9861cf8221efac3737b",
+      "clearance": 157,
+      "excluded": [
+        {
+          "id": 4786,
+          "bbox": [
+            425,
+            871,
+            54,
+            43
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4787,
+          "bbox": [
+            474,
+            972,
+            17,
+            18
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "f5347d72cafddb629fc119da6e3a45a3ada9de123d913efd9fc983d96647f06a"
+    },
+    {
+      "id": 1502,
+      "name": "000003",
+      "batch": "campus_01",
+      "split": "eval",
+      "src": "images/eval/000003.png",
+      "roi": [
+        320,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_01/000003.jpg",
+      "source_sha256": "7b59ce4f097004f5e94af2dbc236d0a875a836627fbf9a339b0d01ab5ef6f7de",
+      "clearance": 481,
+      "excluded": [
+        {
+          "id": 4788,
+          "bbox": [
+            728,
+            560,
+            208,
+            106
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "67dc582f4ebd84ba5b75afd654dc0c0de57bb055f40c95aad24c330f11f42a61"
+    },
+    {
+      "id": 1503,
+      "name": "000004",
+      "batch": "campus_01",
+      "split": "eval",
+      "src": "images/eval/000004.png",
+      "roi": [
+        320,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_01/000004.jpg",
+      "source_sha256": "2e9b744ec20ba489cddf9e0aa89329668ca58d5888969fa6606a6d305fd1b28e",
+      "clearance": 115,
+      "excluded": [
+        {
+          "id": 4789,
+          "bbox": [
+            405,
+            994,
+            35,
+            38
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4790,
+          "bbox": [
+            1196,
+            962,
+            29,
+            43
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "a63011fb5e7fc34bb49b5967fa3c564b8add2d63a932860997068732a184b83b"
+    },
+    {
+      "id": 1504,
+      "name": "000005",
+      "batch": "campus_01",
+      "split": "eval",
+      "src": "images/eval/000005.png",
+      "roi": [
+        0,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_01/000005.jpg",
+      "source_sha256": "394b98bb9b1d1327606b646dbe8e63ac1351de4809c6f9fbc78650d64ee551b0",
+      "clearance": 249,
+      "excluded": [
+        {
+          "id": 4791,
+          "bbox": [
+            200,
+            756,
+            274,
+            142
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4794,
+          "bbox": [
+            765,
+            336,
+            28,
+            10
+          ],
+          "candidate": true
+        }
+      ],
+      "sha256": "e0996f571216cbd2fbae104024cabdcfecbbdc83e9ba7632540f02df19b69430"
+    },
+    {
+      "id": 1505,
+      "name": "000006",
+      "batch": "campus_01",
+      "split": "eval",
+      "src": "images/eval/000006.png",
+      "roi": [
+        1071,
+        3838,
+        2142,
+        1606
+      ],
+      "size": [
+        4284,
+        5712
+      ],
+      "source": "campus_01/000006.png",
+      "source_sha256": "d5a807a7bd2b7d0c8ed7e5004af12420c2be9243b7c5292119cb96236869ae0f",
+      "clearance": 705,
+      "excluded": [
+        {
+          "id": 4792,
+          "bbox": [
+            1627,
+            2972,
+            144,
+            161
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4795,
+          "bbox": [
+            250,
+            991,
+            25,
+            29
+          ],
+          "candidate": true
+        }
+      ],
+      "sha256": "2224942523a4aa0055bcb829b0665c2aab6fdec0b5caff6b9d9366bbf9d0b716"
+    },
+    {
+      "id": 1506,
+      "name": "000007",
+      "batch": "campus_01",
+      "split": "eval",
+      "src": "images/eval/000007.png",
+      "roi": [
+        420,
+        2709,
+        1512,
+        1134
+      ],
+      "size": [
+        3024,
+        4032
+      ],
+      "source": "campus_01/000007.png",
+      "source_sha256": "e020441b57abdda3f2c98c5f1e07b21b71030d99c92db8c82bf4c766a8b718cc",
+      "clearance": 659,
+      "excluded": [
+        {
+          "id": 4793,
+          "bbox": [
+            2034,
+            1833,
+            161,
+            217
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4796,
+          "bbox": [
+            2850,
+            1668,
+            44,
+            30
+          ],
+          "candidate": true
+        }
+      ],
+      "sha256": "1b745026b0089f084bb341be33e79df7c1888f4a4d519a1cf9c4d97b849d1781"
+    },
+    {
+      "id": 1507,
+      "name": "000008",
+      "batch": "campus_02",
+      "split": "eval",
+      "src": "images/eval/000008.png",
+      "roi": [
+        320,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_02/000008.jpg",
+      "source_sha256": "9a8e82137080b626cebe22a348069465540347315b0d38c5dd7d86654de7e690",
+      "clearance": 153.5,
+      "excluded": [
+        {
+          "id": 4797,
+          "bbox": [
+            440.0,
+            759.0,
+            209.0,
+            234.5
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "10fa3574ac42b50f07b0bcba55988a3201ce66e12ec3fde13934709a041fe9f4"
+    },
+    {
+      "id": 1508,
+      "name": "000009",
+      "batch": "campus_02",
+      "split": "eval",
+      "src": "images/eval/000009.png",
+      "roi": [
+        192,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_02/000009.jpg",
+      "source_sha256": "bece7a2e3c5be7875cdf2e339e211a84be124082146d925f99b4bedc7ff6a2ea",
+      "clearance": 89.79999999999995,
+      "excluded": [
+        {
+          "id": 4798,
+          "bbox": [
+            130.0,
+            432.1,
+            124.1,
+            183.7
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4799,
+          "bbox": [
+            921.8,
+            1285.0,
+            245.4,
+            203.9
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "7a6919549235a3a5cb5972e753cab73147f41a98911f17d66e1cd3604d290a83"
+    },
+    {
+      "id": 1509,
+      "name": "000010",
+      "batch": "campus_02",
+      "split": "eval",
+      "src": "images/eval/000010.png",
+      "roi": [
+        320,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_02/000010.jpg",
+      "source_sha256": "06be457d42f47327946e1dd95cb9ea9032b2cd0a881f763c1fa5750c0394d43a",
+      "clearance": 550.0,
+      "excluded": [
+        {
+          "id": 4800,
+          "bbox": [
+            732.0,
+            518.0,
+            80.0,
+            79.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "bc05b011884dbb634ec9cae496043e633a6ed8988e413614617fea14515e83c7"
+    },
+    {
+      "id": 1510,
+      "name": "000011",
+      "batch": "campus_02",
+      "split": "eval",
+      "src": "images/eval/000011.png",
+      "roi": [
+        320,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_02/000011.jpg",
+      "source_sha256": "473ad4a6f840d7da48ceda91d464e105b59e69f54435e8913a2be652ed0ccfe6",
+      "clearance": 776.0,
+      "excluded": [
+        {
+          "id": 4801,
+          "bbox": [
+            720.0,
+            334.8,
+            40.0,
+            36.2
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "3b64aa429ed76cc757c9884614880d4d47945d235e861dc4751652ca5b3d766e"
+    },
+    {
+      "id": 1511,
+      "name": "000012",
+      "batch": "campus_02",
+      "split": "eval",
+      "src": "images/eval/000012.png",
+      "roi": [
+        320,
+        1147,
+        640,
+        480
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_02/000012.jpg",
+      "source_sha256": "97762b3c8970afccdbce85ba59974a5a88878602380100f890c5aa8366b7c5db",
+      "clearance": 231.00000000000006,
+      "excluded": [
+        {
+          "id": 4802,
+          "bbox": [
+            690.0,
+            836.8,
+            127.0,
+            79.2
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "5f9315adb9a4406b4086bede63876057cceb4cdb62c2669b1898b18de1892f68"
+    },
+    {
+      "id": 1512,
+      "name": "000013",
+      "batch": "campus_02",
+      "split": "eval",
+      "src": "images/eval/000013.png",
+      "roi": [
+        1071,
+        3838,
+        2142,
+        1606
+      ],
+      "size": [
+        4284,
+        5712
+      ],
+      "source": "campus_02/000013.png",
+      "source_sha256": "306b150e6b74f214bd837d71f9da507af2f59950c7b3719a3e8dfe791a39b4ad",
+      "clearance": 2235.0,
+      "excluded": [
+        {
+          "id": 4803,
+          "bbox": [
+            2911.0,
+            262.0,
+            843.0,
+            623.0
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4804,
+          "bbox": [
+            2590.0,
+            746.0,
+            1127.0,
+            857.0
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4805,
+          "bbox": [
+            3227.0,
+            902.0,
+            104.0,
+            114.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "1fc32f38d257d146c69e633ecad347c0bf0f2c29f7728f9e24cbc2ca4a5ca519"
+    },
+    {
+      "id": 1513,
+      "name": "000014",
+      "batch": "campus_02",
+      "split": "eval",
+      "src": "images/eval/000014.png",
+      "roi": [
+        756,
+        2709,
+        1512,
+        1134
+      ],
+      "size": [
+        3024,
+        4032
+      ],
+      "source": "campus_02/000014.png",
+      "source_sha256": "53cb18a0a12c37fc7c19b9fbc02642a37a61634a49f27749a00d4b2535904d86",
+      "clearance": 186.0,
+      "excluded": [
+        {
+          "id": 4806,
+          "bbox": [
+            1697.0,
+            2467.0,
+            61.0,
+            56.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "f2e74b4420ac4ecce0e33a24ef89a5cc77260f3f8fc4a753091b624314aacad2"
+    },
+    {
+      "id": 1514,
+      "name": "000015",
+      "batch": "campus_02",
+      "split": "eval",
+      "src": "images/eval/000015.png",
+      "roi": [
+        3570,
+        2410,
+        2142,
+        1606
+      ],
+      "size": [
+        5712,
+        4284
+      ],
+      "source": "campus_02/000015.jpg",
+      "source_sha256": "e1fc8c74a8e162dd2add156c50027d7e7bc6c508262dce7fee8972dffcb0c33a",
+      "clearance": 320.0,
+      "excluded": [
+        {
+          "id": 4807,
+          "bbox": [
+            2747.0,
+            1955.0,
+            784.0,
+            135.0
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4809,
+          "bbox": [
+            1226.3,
+            2938.7,
+            122.0,
+            82.0
+          ],
+          "candidate": true
+        },
+        {
+          "id": 4810,
+          "bbox": [
+            672.0,
+            3421.7,
+            50.3,
+            49.3
+          ],
+          "candidate": true
+        }
+      ],
+      "sha256": "105e85ce6c74557d475a9d08e37e0313bded163bc134ccfae3f1ae65717d7c9d"
+    },
+    {
+      "id": 1515,
+      "name": "000016",
+      "batch": "campus_02",
+      "split": "eval",
+      "src": "images/eval/000016.png",
+      "roi": [
+        1071,
+        3838,
+        2142,
+        1606
+      ],
+      "size": [
+        4284,
+        5712
+      ],
+      "source": "campus_02/000016.png",
+      "source_sha256": "8b27bd90c126044be477f47188bfbe6e3e635e3c50f949767d6bb662ed9f9a08",
+      "clearance": 989.7,
+      "excluded": [
+        {
+          "id": 4808,
+          "bbox": [
+            1433.2,
+            2515.6,
+            298.2,
+            332.7
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "9ab277e10df0caaed69a829790fd7371cb0b407eba4522ded09518bcc4c1bafe"
+    },
+    {
+      "id": 1516,
+      "name": "000017",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000017.png",
+      "roi": [
+        165,
+        1100,
+        710,
+        540
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000017.jpg",
+      "source_sha256": "18f8f7ca4d894e26fbeb02f15867fc12405fe30ba1357b05141ac10ec0ec6a60",
+      "clearance": 84.89999999999998,
+      "excluded": [
+        {
+          "id": 4811,
+          "bbox": [
+            485.6,
+            685.0,
+            283.9,
+            330.1
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "05a3bca8c3c4d653feeda0c9d26411031af3994727d79a9286b842b8b4e03bbc"
+    },
+    {
+      "id": 1517,
+      "name": "000018",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000018.png",
+      "roi": [
+        280,
+        95,
+        760,
+        620
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000018.jpg",
+      "source_sha256": "6168acb4ec9853505081894b82965bc1aca29c00d075e1fdb4b141bef21c8b1e",
+      "clearance": 146.60000000000002,
+      "excluded": [
+        {
+          "id": 4812,
+          "bbox": [
+            606.4,
+            861.6,
+            142.9,
+            189.6
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "b566befeabeba588c363e454694969168c33203804cf05e12eee338e768af65e"
+    },
+    {
+      "id": 1518,
+      "name": "000019",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000019.png",
+      "roi": [
+        420,
+        50,
+        720,
+        610
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000019.jpg",
+      "source_sha256": "bf2aa58c6ab7c0be35bf3f97a3694136cfd0280fca38707cd8b38d99c1ab8985",
+      "clearance": 100.0,
+      "excluded": [
+        {
+          "id": 4813,
+          "bbox": [
+            422.0,
+            760.0,
+            391.0,
+            305.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "11ee333d1f56adbdcb42e433d8193ad134e4fa3c5b17167583c6ae5a2e045a69"
+    },
+    {
+      "id": 1519,
+      "name": "000020",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000020.png",
+      "roi": [
+        10,
+        10,
+        525,
+        390
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000020.jpg",
+      "source_sha256": "883af67e45e4462f55bd85259ed9cf8ca1f253f647946b3d370bec5e4deb2de7",
+      "clearance": 366.0,
+      "excluded": [
+        {
+          "id": 4814,
+          "bbox": [
+            362.0,
+            766.0,
+            406.0,
+            335.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "874cd39034b70cdb64eac85687def5622ba51ff99badc58d89bcbc184058b130"
+    },
+    {
+      "id": 1520,
+      "name": "000021",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000021.png",
+      "roi": [
+        220,
+        1130,
+        700,
+        520
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000021.jpg",
+      "source_sha256": "bfbc257d9ffd70e7beda7b03acc37ee7e014a07e689c14b17820ab680dd933b8",
+      "clearance": 81.89999999999998,
+      "excluded": [
+        {
+          "id": 4815,
+          "bbox": [
+            608.2,
+            860.1,
+            203.5,
+            188.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "6bf5e082a408b27e13378406ac14ac63b1903a4dc6d115b0a87093c5feb61e25"
+    },
+    {
+      "id": 1521,
+      "name": "000022",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000022.png",
+      "roi": [
+        75,
+        70,
+        740,
+        670
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000022.jpg",
+      "source_sha256": "b5ad0ae6f6d86c73118d25a48b2e7069120a4140ff1e9380b79a3c2cb4e3bfc0",
+      "clearance": 75.79999999999995,
+      "excluded": [
+        {
+          "id": 4816,
+          "bbox": [
+            584.5,
+            815.8,
+            155.9,
+            224.6
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4817,
+          "bbox": [
+            812.0,
+            1305.0,
+            40.0,
+            21.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "36669e6f6e2163faf20f403341fa3ac8d6f0d6ca8fd681db3ee803c3ebdd5ac3"
+    },
+    {
+      "id": 1522,
+      "name": "000023",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000023.png",
+      "roi": [
+        180,
+        35,
+        760,
+        630
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000023.jpg",
+      "source_sha256": "a97e726e135ed7c1527b379abea7da5abbd31a287167610d77e885b85869ac6d",
+      "clearance": 130.0,
+      "excluded": [
+        {
+          "id": 4818,
+          "bbox": [
+            354.0,
+            795.0,
+            473.0,
+            630.0
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4819,
+          "bbox": [
+            1205.0,
+            1317.0,
+            44.0,
+            24.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "8d93424aac9bed0e1368cc758599e8e79b25923d58e25645ba92b2a2073f31b5"
+    },
+    {
+      "id": 1523,
+      "name": "000024",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000024.png",
+      "roi": [
+        310,
+        115,
+        675,
+        650
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000024.jpg",
+      "source_sha256": "66d3d3cec2111885db677c153d5e48c6e14e9b1c78d85f4e172401c61b6d52e2",
+      "clearance": 111.0,
+      "excluded": [
+        {
+          "id": 4820,
+          "bbox": [
+            571.0,
+            876.0,
+            195.2,
+            273.5
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "ce22fbc57cc8721633b2c0376f767ef30f62a8ca20ed549a10752400a51d91d1"
+    },
+    {
+      "id": 1524,
+      "name": "000025",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000025.png",
+      "roi": [
+        620,
+        24,
+        600,
+        610
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000025.jpg",
+      "source_sha256": "86f913fbc0ad6b8f984cc5def2f58659f121cfeadcd7320e6c0cb68a9d497bd9",
+      "clearance": 186.29999999999995,
+      "excluded": [
+        {
+          "id": 4821,
+          "bbox": [
+            504.0,
+            820.3,
+            222.2,
+            196.4
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "15cdf59f944f4cfed3a92372f9d1018cdbeb9e7ed5d9432ae0d8c829dd274ffa"
+    },
+    {
+      "id": 1525,
+      "name": "000026",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000026.png",
+      "roi": [
+        236,
+        252,
+        555,
+        525
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000026.jpg",
+      "source_sha256": "0f3bbaf8b6394682f52b5fd9e316e2721b99a1f769f274b1e37c68ef6f8313a2",
+      "clearance": 83.0,
+      "excluded": [
+        {
+          "id": 4822,
+          "bbox": [
+            487.8,
+            860.0,
+            245.2,
+            179.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "91dc0c7d69f4d90815e8486b8686e081cec63c5441a6f878d394899d46ede18a"
+    },
+    {
+      "id": 1526,
+      "name": "000027",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000027.png",
+      "roi": [
+        380,
+        90,
+        650,
+        675
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000027.jpg",
+      "source_sha256": "382c0d4eb8848650ee87b6f37a499aa55817c1004b4230c8ba0af352b4f89980",
+      "clearance": 82.0,
+      "excluded": [
+        {
+          "id": 4823,
+          "bbox": [
+            350.3,
+            847.0,
+            204.4,
+            338.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "95f43ab3fd799d1a328f20b47773fef5ce7325c1ee756380817c480068220c47"
+    },
+    {
+      "id": 1527,
+      "name": "000028",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000028.png",
+      "roi": [
+        660,
+        30,
+        570,
+        680
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000028.jpg",
+      "source_sha256": "904258c6bdce5b18d63c60bed700d18300bf08f26d93faa9cef8882183596d05",
+      "clearance": 96.5,
+      "excluded": [
+        {
+          "id": 4824,
+          "bbox": [
+            539.0,
+            806.5,
+            168.0,
+            233.5
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "b4ac0c4de308af1fc3aba7301903643db19ae01f53faa6290be259c6bf538bdc"
+    },
+    {
+      "id": 1528,
+      "name": "000029",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000029.png",
+      "roi": [
+        730,
+        1240,
+        530,
+        430
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000029.jpg",
+      "source_sha256": "79d8839f61911b83253ba3b8d361aebafb2120bc90e6a6d5780b23812bfb26bc",
+      "clearance": 222.0,
+      "excluded": [
+        {
+          "id": 4825,
+          "bbox": [
+            432.5,
+            701.0,
+            324.5,
+            317.0
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4826,
+          "bbox": [
+            687.0,
+            614.0,
+            173.0,
+            126.0
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4834,
+          "bbox": [
+            720.0,
+            242.0,
+            39.0,
+            40.0
+          ],
+          "candidate": true
+        }
+      ],
+      "sha256": "6e294b33c01824b6c9ca32d1a0d4ed816266e671905db051748d109861582324"
+    },
+    {
+      "id": 1529,
+      "name": "000030",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000030.png",
+      "roi": [
+        583,
+        1160,
+        620,
+        515
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000030.jpg",
+      "source_sha256": "218e17c4f9f467a5ae8915cf7cbf3bbbd1f35a488f77039b999f613b9660d3c0",
+      "clearance": 65.0,
+      "excluded": [
+        {
+          "id": 4827,
+          "bbox": [
+            544.0,
+            904.0,
+            167.0,
+            191.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "6a0d82582a95e1d353acbf33f65a4b5739e3255a5cd0c8e73750abd072fe43b2"
+    },
+    {
+      "id": 1530,
+      "name": "000031",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000031.png",
+      "roi": [
+        65,
+        190,
+        600,
+        555
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000031.jpg",
+      "source_sha256": "ce4fbd4749d1cd7d00a4d69f359ae3aad4036bcb8809c74f6e1709de023d1720",
+      "clearance": 118.20000000000005,
+      "excluded": [
+        {
+          "id": 4828,
+          "bbox": [
+            484.0,
+            941.0,
+            197.5,
+            195.0
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4829,
+          "bbox": [
+            783.2,
+            789.8,
+            40.8,
+            28.9
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "fb582e3492b3f9541ac5e0f1733376a1ce25a649e24ba4ebf7912a35b8e446ce"
+    },
+    {
+      "id": 1531,
+      "name": "000032",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000032.png",
+      "roi": [
+        435,
+        1090,
+        670,
+        500
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000032.jpg",
+      "source_sha256": "f80527585eb8a446a6c098474ba711c0293d3c50c2595a37f30e134d4f1cd5fc",
+      "clearance": 84.99999999999994,
+      "excluded": [
+        {
+          "id": 4830,
+          "bbox": [
+            601.3,
+            854.7,
+            99.4,
+            150.3
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "004794eafda89f318deba40fa031f455d1dd064cd00ee7ced1c0843bbd094ca4"
+    },
+    {
+      "id": 1532,
+      "name": "000033",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000033.png",
+      "roi": [
+        670,
+        1180,
+        560,
+        455
+      ],
+      "size": [
+        1280,
+        1706
+      ],
+      "source": "campus_03/000033.jpg",
+      "source_sha256": "58318e4075ae656aa35c1a3e65da602b64b300715107320adfba3ceed1e20b00",
+      "clearance": 72.0,
+      "excluded": [
+        {
+          "id": 4831,
+          "bbox": [
+            481.0,
+            865.0,
+            301.0,
+            243.0
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "d91ad5ab5d93f58ecf734c876f13a54b56774a48a5cbd0037996d754578e1241"
+    },
+    {
+      "id": 1533,
+      "name": "000034",
+      "batch": "campus_03",
+      "split": "dev",
+      "src": "images/dev/000034.png",
+      "roi": [
+        200,
+        1140,
+        680,
+        500
+      ],
+      "size": [
+        1280,
+        1707
+      ],
+      "source": "campus_03/000034.jpg",
+      "source_sha256": "333304bc075d4b2a15276957ca5d52b61a019400af251f7a4387b3f4fa0a1f5a",
+      "clearance": 69.0,
+      "excluded": [
+        {
+          "id": 4832,
+          "bbox": [
+            502.0,
+            899.0,
+            138.0,
+            58.0
+          ],
+          "candidate": false
+        },
+        {
+          "id": 4833,
+          "bbox": [
+            656.0,
+            1042.5,
+            29.0,
+            28.5
+          ],
+          "candidate": false
+        }
+      ],
+      "sha256": "30be707d2465ef1c69ec7c5d2500f9d4c80bd1807812f53417fb7d31346ec0a3"
+    }
+  ]
+}

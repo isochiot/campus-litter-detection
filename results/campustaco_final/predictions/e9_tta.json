@@ -1,0 +1,19 @@
+{
+  "case": "e9_tta",
+  "weights": "runs/extended/e9_high/weights/best.pt",
+  "sha256": "190019a77eb3da48ce8ee10778808dd2bb7e92db1c19675014b054466a786467",
+  "protocol": "e0e5abead3295cacfc8330e0a87ed753722bc1745db338af7758ab05c36f0871",
+  "gt": "28f82653e9c1ee1ed7c136a044c25ebf21e9a40dfb830c69b2673f88bfe5d471",
+  "predictions": "027a2c1635bec6983d8896d49b55e61231e3b9cc9dddc091510af40c09997261",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "options": {
+    "size": 1280,
+    "sliced": false,
+    "device": "0",
+    "augment": true,
+    "half": false
+  },
+  "torch": "2.5.1+cu121",
+  "ultralytics": "8.4.236",
+  "peak_allocated_mib": 241.07958984375
+}

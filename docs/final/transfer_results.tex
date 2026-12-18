@@ -1,0 +1,11 @@
+\paragraph{Learning the target domain.}
+Source finds 138 of 509 annotated bottles. Restricting the ten-class detector to its bottle output leaves just ten predictions, five correct. Fine-tuning at 640 raises the number of hits to 381 while reducing false positives from 455 to 252. Adapting High at 1280 raises AP50 from 0.203 to 0.623. This measures a simultaneous change in viewpoint and target definition, since training now rewards only annotated bottles.
+
+\paragraph{The pooled result hides a large gap.}
+Adapt high achieves AP50 of 0.237 on the November pavers and 0.908 on the coast. The coast supplies 401 of 509 labels. Conversely, the 40 paver frames account for 217 of 263 unmatched predictions. In \texttt{data1\_117.jpg} the model returns 15 boxes for three annotated bottles, including boxes over bags and a rectangular package. The detector sometimes finds real discarded objects outside the evaluation taxonomy. This is also a failure of specificity for a user who requests bottles alone.
+
+\paragraph{Slicing has a measurable review cost.}
+For Adapt, the seven-view pass finds 59 additional bottles in aggregate, including 50 additional small ones, and adds 167 false positives. The fraction of empty frames with an alert rises from $2/34$ to $10/34$. One can prioritize recall with tiles or reduce alerts with a single pass. The preferred trade-off depends on the reviewer's time budget.
+
+\paragraph{Does specialization transfer back?}
+We applied the 640 specialist to the original TACO test fold as a check on retention. Its AP50 fell from the parent model's 0.454 to 0.119. This comparison asks the specialist to cover all litter again, so it reflects both the narrower label set and the change in imagery. We therefore retain separate models for the two tasks.

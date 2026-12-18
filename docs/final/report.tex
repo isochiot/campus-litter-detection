@@ -1,0 +1,102 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,xcolor}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={CampusLitter: Small-object detection and transfer to campus walkways},
+  pdfauthor={Yixi Cai, Haoxiang Ye, Hanjie Xu, Yifan Zhou}}
+\graphicspath{{figures/}}
+\title{CampusLitter: Small-Object Detection and\\Transfer to Campus Walkways}
+\author{Yixi Cai \qquad Haoxiang Ye \qquad Hanjie Xu \qquad Yifan Zhou\\
+\normalfont DDA4220 \enspace Deep Learning and Applications \enspace $\cdot$ \enspace Fall 2026\\
+\normalfont Final project report}
+\newcommand{\rs}{\ensuremath{R_{\mathrm{s}}}}
+\newcommand{\aps}{\ensuremath{\mathrm{AP}_{\mathrm{s}}}}
+\newcommand{\fpi}{\ensuremath{\mathrm{FP/im}}}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{What would make a litter detector useful?}
+A reviewer looking at a photograph of a walkway needs to find a bottle cap among paving stones and decide whether a pale patch is a wrapper or a reflection. Highlighting every plausible patch makes the reviewer inspect the scene twice. We therefore measure both the fraction of small items found and the number of extra boxes a person would have to check.
+
+Our midterm experiments identified a gap between small and larger objects. Enlarging a thumbnail cannot restore lost detail, while cutting an image into patches can remove context. Here we train on higher-detail images, test a finer feature map, and measure how much the choice of model matters once the score threshold is allowed to change. The project targets are AP50 of at least 0.50, small-object recall above 0.30 at the reference operating point, and at most 50\,ms for a 640-pixel image on a laptop GPU. We also examine the original 4\,GB memory goal.
+
+The second question is whether a detector trained on varied photographs can help on a specific walkway. TACO covers many types of discarded objects in natural settings \citep{taco}. HAIDA provides a different view, with drone footage of bottles on campus paving and coastal paths \citep{haida,liao}. We use the latter as a bounded test of adaptation with few labeled frames. The associated application lets a reviewer switch between general litter, ten named categories, and a specialist for aerial bottle imagery.
+
+\section{Data and evaluation boundaries}
+\paragraph{A common scale for small objects.}
+Let a box have width $w$ and height $h$ in an image of dimensions $W\times H$. We report its equivalent side length
+\begin{equation}
+d=\sqrt{wh}\,\frac{640}{\max(W,H)}.
+\label{eq:scale}
+\end{equation}
+We use $d<32$ for small-object recall, $32\leq d<96$ for medium objects and $d\geq96$ for large objects. All predictions and labels are mapped to this common coordinate system after inference. A box stays in the same evaluation group even when a model sees twice as many pixels along each axis.
+
+\begin{table}[t]
+\caption{Frozen partitions before model selection. Entries give images / annotated boxes. A HAIDA box denotes one appearance of a bottle in a video frame.}
+\label{tab:splits}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Dataset & Train & Validation & Test & Total\\
+\midrule
+TACO & 1,095 / 3,450 & 199 / 690 & 206 / 644 & 1,500 / 4,784\\
+HAIDA subset & 75 / 444 & 27 / 99 & 132 / 509 & 234 / 1,052\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{scale.pdf}
+\caption{Scale measured before network resizing. The vertical line marks $d=32$ pixels. On HAIDA, 351 of 509 test boxes lie in the $[16,32)$ range. TACO contains 220 boxes below 16 pixels, compared with 67 on HAIDA. The right panel uses the full splits in Table~\ref{tab:splits}.}
+\label{fig:scale}
+\end{figure}
+
+\paragraph{Source photographs.}
+We retain the project's frozen TACO partition by batch and blocks of ten file numbers. We correct JPEG orientation before resizing. In 152 files a quarter-turn restores the annotated width and height, and one more image needs a half-turn. We render from the originals with Lanczos resampling, capping the long edge at 1280 pixels, and store JPEGs at quality 95. The main detector merges all 60 categories. A second label map assigns every box to one of ten categories.
+
+A duplicate audit compared SHA-256 and 63-bit perceptual hashes across folds. A threshold of six differing bits flagged two train--validation pairs, confirmed visually as repeated scenes. No pair involving the test fold passed this screen. We retain the original 199-image validation split for epoch selection, which may make that step optimistic. For all subsequent TACO configuration choices, thresholds and calibration fits we remove validation images 1084 and 1157, leaving 197 images and 681 boxes. Hashing cannot exclude all overlapping views.
+
+\paragraph{Campus transfer.}
+We use two complete HAIDA series, \texttt{data1} and \texttt{data7\_DJI}, identified by comparison to the National Taiwan Ocean University scenes in Figure~2(a,b) of Liao and Juang~\citep{liao}. The archive does not provide independent GPS confirmation for each frame. September clips form the training fold and an October clip provides validation. The test fold combines a November recording on similar paving (40 frames, 108 boxes) and the entire coastal sequence (92 frames, 401 boxes). No video is split. The 34 frames without annotated bottles all come from the coast. The images can contain other objects such as plastic bags. In this benchmark any unmatched detection counts as a false positive, including a correct localization of unlabeled litter.
+
+\paragraph{Compatibility check.}
+We audited all 79,101 annotations of pLitterStreet, a vehicle-based plastic litter dataset \citep{street}. Its 1,295 pile labels and 768 bin labels would mix groups and receptacles with individual discarded objects. Those two labels occur in 1,290 of 13,064 images. We excluded this dataset from training because the annotation policy also leaves coverage of non-plastic items uncertain.
+
+\section{Experimental design}
+\subsection{Training branches}
+Our starting point is a COCO-pretrained YOLO11n \citep{yolo}. Its three head levels use strides of 8, 16 and 32 pixels. We retain the detection loss with gains 7.5 for box regression, 0.5 for classification and 1.5 for distribution focal loss. Mixed-precision AdamW training uses a one-epoch warm-up, seed 42, a linear learning-rate schedule and the default geometric and color augmentations. We select each checkpoint by trainer validation AP averaged over IoU thresholds 0.50 to 0.95.
+
+\paragraph{What changes in the small-object experiments?}
+The \emph{Source} checkpoint is trained for 24 epochs with batch size 16 and initial learning rate 0.0015. Training sizes vary in stride-32 steps from 544 to 736 around 640. From the same checkpoint we restart the optimizer for three eight-epoch continuations. These share batch size 4, nominal batch size 64 with gradient accumulation, learning rate 0.0005 and the same mosaic schedule. We disable mosaic in the last two continuation epochs and the last four epochs of the longer stages.
+
+\begin{itemize}
+\item \emph{Control} continues at 640. \emph{High} trains at 1280 on the same image files. Evaluating both checkpoints at both resolutions separates input size at test time from the effects of training at that size.
+\item \emph{P2} upsamples the stride-8 features, concatenates them with stride-4 backbone features and adds a C3k2 block. The new 64-channel level supplements the three existing heads. We copy the P3 towers to initialize its regressors and classifier, lowering the classification bias by $\log 4$ for the fourfold increase in candidate locations. A 16-pixel square now covers four cells per axis at the finest level.
+\end{itemize}
+We also test High with three inference scales (1, 0.83, 0.67) and a horizontal flip at the middle scale, using Ultralytics test-time augmentation (TTA). The general application model maximizes TACO validation AP50 across these configurations. The ten-class diagnostic starts from Source and fine-tunes for 16 epochs with the same input jitter, batch size 16 and learning rate 0.001.
+
+\paragraph{Aerial adaptation and slicing.}
+We fine-tune Source at 640 and High at 1280 on the 75 labeled training frames for 20 epochs each (batch 4, nominal batch 16, learning rate 0.0008). We compare both to their parent on the same held-out frames. A separate control retains only the ten-class model's bottle predictions. For both 640 models we implement slicing following the principle of SAHI \citep{sahi}. Each square tile spans half the original long edge. We step by 80\% of that side, anchoring the final tile to the far edge. We batch six tiles with the full frame, map predictions back and apply a second non-maximum suppression (NMS) at IoU 0.5. This tests a combined full-frame and tiled policy.
+
+\subsection{Metrics and selection rules}
+We run square letterboxed FP32 inference, keeping up to 300 detections per input above 0.001 after NMS at IoU 0.7. TTA combines scales before NMS. COCO evaluation \citep{coco} uses up to 100 detections per class per image. AP50 fixes IoU at 0.50. AP and \aps{} average over ten IoUs from 0.50 through 0.95, with COCO area and ignore rules for \aps{}. The inclusive small-area endpoint in COCO affects one HAIDA box exactly at $32^2$. For precision, recall and \fpi{}, we greedily match boxes in decreasing score order to the best unused label at IoU $\geq0.50$ with the same category. The reference minimum score is 0.25.
+
+To quantify sampling variation we resample the 25 TACO test groups with replacement 2,000 times, pairing draws across models. We recompute the 101-point AP50 precision envelope and thresholded metrics on each draw and report percentile intervals. These intervals condition on one training seed. HAIDA has only two test sequences, so we show their results separately and avoid treating repeated frames as independent trials.
+
+\paragraph{Training budget.}
+High and P2 reach their best validation AP at epoch eight, the last continuation epoch (Figure~\ref{fig:learning}). Control peaks at five and both campus runs peak at eight of twenty. We compare equal continuation budgets, without assuming convergence. P2 raises the parameter count from 2.60 to 2.72 million and adds 25,600 candidate locations at 640.
+
+\clearpage
+\input{findings}
+\FloatBarrier
+\input{references}
+\end{document}

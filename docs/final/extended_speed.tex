@@ -1,0 +1,17 @@
+\begin{table}[ht]
+\caption{Single-pass inference, comparing FP32 with FP16 (E16). Times are milliseconds and memory is the peak PyTorch allocation in MiB. Both precision modes use the same checkpoint.}
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{AP50}&\multicolumn{2}{c}{Median}&\multicolumn{2}{c}{95th percentile}&\multicolumn{2}{c}{Memory}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Model & FP32 & FP16 & FP32 & FP16 & FP32 & FP16 & FP32 & FP16\\
+\midrule
+\tablebody{speed}
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Local performance.}
+All final training and latency measurements used one 8\,GB RTX 4060 Laptop GPU. Peak training memory was 5,215\,MiB allocated and 6,064\,MiB reserved in E8. CampusTACO adaptation reserved at most 2,430\,MiB. After ten warm-ups, we timed resizing, inference, NMS and CPU transfer with GPU synchronization per image. We excluded file access, decoding and rendering. With TTA at 1280 on TACO, seeds 42, 43 and 44 met the 50\,ms goal with medians of 45.1, 47.3 and 45.6\,ms. The 95th percentiles were 47.1, 51.5 and 47.8\,ms. Single-pass FP16 preserved small-object recall at 1280.
+
+\input{extended_repetitions}

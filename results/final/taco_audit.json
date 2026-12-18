@@ -1,0 +1,89 @@
+{
+  "orientation": "Original JPEG tag 274, default 1. PIL transposes codes 2 through 8. Code 0 is unchanged.",
+  "counts": {
+    "train": {
+      "images": 1095,
+      "orientation_codes": {
+        "0": 1,
+        "1": 963,
+        "3": 1,
+        "6": 127,
+        "8": 3
+      },
+      "exif_corrected": 131
+    },
+    "val": {
+      "images": 199,
+      "orientation_codes": {
+        "0": 7,
+        "1": 176,
+        "6": 16
+      },
+      "exif_corrected": 16
+    },
+    "test": {
+      "images": 206,
+      "orientation_codes": {
+        "1": 200,
+        "6": 6
+      },
+      "exif_corrected": 6
+    }
+  },
+  "exif_corrected": 153,
+  "fingerprint": "SHA-256 and 63-bit DCT perceptual hash on upright1280 JPEGs, as in prepare_campus.py.",
+  "max_hamming_distance": 6,
+  "pairs": {
+    "train_val": {
+      "pairs": 217905,
+      "exact_pairs": 0,
+      "min_phash_distance": 0,
+      "near_pairs": [
+        {
+          "distance": 0,
+          "train": {
+            "id": 1131,
+            "file_name": "batch_6/000047.JPG"
+          },
+          "val": {
+            "id": 1157,
+            "file_name": "batch_6/000019.JPG"
+          }
+        },
+        {
+          "distance": 6,
+          "train": {
+            "id": 1147,
+            "file_name": "batch_6/000029.JPG"
+          },
+          "val": {
+            "id": 1084,
+            "file_name": "batch_6/000097.JPG"
+          }
+        }
+      ]
+    },
+    "train_test": {
+      "pairs": 225570,
+      "exact_pairs": 0,
+      "min_phash_distance": 12,
+      "near_pairs": []
+    },
+    "val_test": {
+      "pairs": 40994,
+      "exact_pairs": 0,
+      "min_phash_distance": 14,
+      "near_pairs": []
+    }
+  },
+  "validation_exclude_ids": [
+    1084,
+    1157
+  ],
+  "validation_retained": {
+    "images": 197,
+    "instances": 681
+  },
+  "scope": "Filter train-val candidates for post-training selection only. Test membership stays fixed.",
+  "limitation": "A perceptual hash can miss repeated views, particularly after viewpoint changes."
+}

@@ -1,0 +1,34 @@
+{
+  "seed": 42,
+  "tile_side": 960,
+  "stride": 768,
+  "max_tiles_per_parent": 3,
+  "candidate_windows": {
+    "partial_rejected": 6148,
+    "background": 9665,
+    "positive": 1272
+  },
+  "train_full": 1095,
+  "train_crops": 1095,
+  "train_total": 2190,
+  "val_full": 199,
+  "val_crops": 0,
+  "train_full_boxes": 3450,
+  "train_full_small": 1721,
+  "crop_boxes": 1458,
+  "train_total_boxes": 4908,
+  "distinct_crop_boxes": 1437,
+  "distinct_small_boxes_recropped": 936,
+  "small_to_non_small": 591,
+  "distinct_crop_parents": 767,
+  "crop_parent_orientation_tags": {
+    "0": 1,
+    "1": 680,
+    "6": 83,
+    "8": 3
+  },
+  "positive_crops": 971,
+  "crops_with_originally_small": 612,
+  "background_crops": 124,
+  "manifest_sha256": "9174df4d9be1eb4aadfacaba42efdb27db755f036dd01016dbe1a773ade5ec55"
+}

@@ -1,0 +1,140 @@
+\makeatletter
+\newcommand{\tablebody}[1]{\@@input tables/#1.tex }
+\makeatother
+\section{Resolution, feature stride and detection errors}
+\label{sec:scale}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{learning.pdf}
+\caption{Validation AP over the continuation and adaptation stages. Points mark the best epoch in each training run. The two panels use different scales and label spaces. These are the trainer's validation curves. We recompute all comparisons below with COCO evaluation and square inputs.}
+\label{fig:learning}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{TACO results. Val is AP50 on 197 validation photographs. All remaining columns use the same 206 test photographs. \rs{}, precision (P), recall (R) and \fpi{} use score 0.25. Time is the median latency in milliseconds.}
+\label{tab:source}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Model & Val & AP50 & AP & \aps & \rs & P & R & \fpi & ms\\
+\midrule
+\tablebody{taco}
+\bottomrule
+\end{tabular}
+\end{table}
+\input{scale_results}
+\clearpage
+
+\section{What transfers to campus footage?}
+\begin{table}[ht]
+\centering
+\caption{Bottle localization on HAIDA (132 frames). Each row scores the same 509 bottle boxes. Empty FP counts all unmatched boxes on the 34 frames with no annotated bottle. Latencies are in milliseconds per frame.}
+\label{tab:campus}
+\small
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Model & AP50 & AP & \rs & P & R & \fpi & Empty FP & p50 & p95\\
+\midrule
+\tablebody{campus}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{campus.pdf}
+\caption{A different recording on familiar paving and a separate coastal walkway provide distinct transfer tests. The right panel counts frames that would trigger at least one review at 0.25. Several boxes can occur on the same frame.}
+\label{fig:domain}
+\end{figure}
+\input{transfer_results}
+\clearpage
+
+\section{Choosing which detections to show}
+\paragraph{Decision rule.}
+We maximize validation F1 under a review budget of at most one false positive per image. The budget is an experimental choice. We search 0.025 to 0.50 in steps of 0.025 and 0.55 to 1.00 in steps of 0.05. The global policy uses one threshold, while the size policy searches all pairs $(t_s,t_o)$ independently. We use $t_s$ for a \emph{predicted} box with $d<32$ and $t_o$ otherwise, then repeat matching. True box size only enters the recall breakdown. Ties favor fewer false positives, then more similar thresholds. All scores in the interface use the global policy.
+
+\begin{table}[ht]
+\centering
+\caption{Thresholds chosen on the corresponding validation fold and applied unchanged to test. The budget only constrains validation. The source-domain rows use TACO and the adapted rows use HAIDA.}
+\label{tab:thresholds}
+\small
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Model & Rule & $t_s$ & $t_o$ & \rs & P & R & F1 & \fpi\\
+\midrule
+\tablebody{thresholds}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{tradeoff.pdf}
+\caption{TACO threshold sweeps and reliability. Left, each dot marks score 0.25 and the horizontal line marks the small-recall target. Right, the validation-selected model's candidate precision is compared with its mean score in ten bins. The diagonal represents perfect agreement.}
+\label{fig:tradeoff}
+\end{figure}
+\input{policy_results}
+
+\paragraph{Calibration method.}
+On fixed candidates with score $s\geq0.05$, we set $y=1$ for a match at IoU 0.5 and $y=0$ otherwise. We fit $q(s)=\sigma(a\,\mathrm{logit}(s)+b)$ by minimizing validation binary cross-entropy with $0.01\leq a\leq10$ and $|b|\leq10$. The map preserves rank.
+
+\clearpage
+\section{Can a reviewer trust confidence scores?}
+We measure mean squared error (Brier score) and score-only expected calibration error (ECE) over ten equal-width bins $B_j$ \citep{guo,detcal}. We compare the mean score in each bin with its match rate,
+\begin{equation}
+\mathrm{ECE} = \frac{1}{N}\sum_{j:B_j\ne\varnothing} |B_j|\,\left|\bar q_j-\bar y_j\right|.
+\end{equation}
+Objects without a candidate do not enter ECE. High misses most small objects despite a low ECE.
+
+\begin{table}[ht]
+\centering
+\caption{Calibration on fixed test candidates. Each map uses labels from that domain's validation set. The Source row evaluates TACO weights on HAIDA. Lower is better.}
+\label{tab:calibration}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{ECE} & \multicolumn{2}{c}{Brier score}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Model & Candidates & Raw & Rescaled & Raw & Rescaled\\
+\midrule
+\tablebody{calibration}
+\bottomrule
+\end{tabular}
+\end{table}
+\input{calibration_results}
+
+\section{Recognizing what was discarded}
+\begin{table}[ht]
+\centering
+\caption{TACO category diagnostics. Small counts test annotations with $d<32$. The last three columns give true positives at 0.25 with correct class required (Named), with the same predictions collapsed to one class (Pooled), and from the selected general detector (Single).}
+\label{tab:ten}
+\centering\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Category & Train & Test & Small & AP50 & AP & Named & Pooled & Single\\
+\midrule
+\tablebody{classes}
+\bottomrule
+\end{tabular}
+\end{table}
+\input{categories_results}
+
+\clearpage
+\section{Photo review and deployment limits}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{examples.pdf}
+\caption{Three TACO test scenes selected for background and scale. Teal and orange outline true objects found and missed by High at 0.25. False positives are omitted. Photos by OpenLitterMap \& Contributors.}
+\label{fig:examples}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.86\linewidth]{app.png}
+\caption{The local Gradio interface after inference. Box numbers link annotations to scores and pixel coordinates. An orange question mark requests review. The validation photograph is TACO image 347, credited to OpenLitterMap \& Contributors (ODbL in the source metadata).}
+\label{fig:app}
+\end{figure}
+\input{deployment}

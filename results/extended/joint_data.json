@@ -1,0 +1,100 @@
+{
+  "broad_classes": {
+    "Bottle": [
+      "Bottle"
+    ],
+    "Can or cup": [
+      "Can",
+      "Cup"
+    ],
+    "Container accessory": [
+      "Bottle cap",
+      "Lid",
+      "Pop tab",
+      "Straw"
+    ],
+    "Plastic bag or wrapper": [
+      "Plastic bag + wrapper"
+    ],
+    "Cigarette": [
+      "Cigarette"
+    ],
+    "Other": [
+      "Other"
+    ]
+  },
+  "campus_train_id_offset": 10000,
+  "ext_joint": {
+    "train": {
+      "images": 1170,
+      "instances": 3894,
+      "campus_images": 75,
+      "campus_instances": 444,
+      "instances_by_class": {
+        "Litter": 3894
+      }
+    },
+    "val": {
+      "images": 199,
+      "instances": 690,
+      "campus_images": 0,
+      "campus_instances": 0,
+      "instances_by_class": {
+        "Litter": 690
+      }
+    },
+    "test": {
+      "images": 206,
+      "instances": 644,
+      "campus_images": 0,
+      "campus_instances": 0,
+      "instances_by_class": {
+        "Litter": 644
+      }
+    }
+  },
+  "e5_broad": {
+    "train": {
+      "images": 1095,
+      "instances": 3450,
+      "campus_images": 0,
+      "campus_instances": 0,
+      "instances_by_class": {
+        "Bottle": 312,
+        "Can or cup": 338,
+        "Container accessory": 455,
+        "Plastic bag or wrapper": 630,
+        "Cigarette": 491,
+        "Other": 1224
+      }
+    },
+    "val": {
+      "images": 199,
+      "instances": 690,
+      "campus_images": 0,
+      "campus_instances": 0,
+      "instances_by_class": {
+        "Bottle": 58,
+        "Can or cup": 61,
+        "Container accessory": 80,
+        "Plastic bag or wrapper": 119,
+        "Cigarette": 100,
+        "Other": 272
+      }
+    },
+    "test": {
+      "images": 206,
+      "instances": 644,
+      "campus_images": 0,
+      "campus_instances": 0,
+      "instances_by_class": {
+        "Bottle": 69,
+        "Can or cup": 66,
+        "Container accessory": 101,
+        "Plastic bag or wrapper": 101,
+        "Cigarette": 76,
+        "Other": 231
+      }
+    }
+  }
+}

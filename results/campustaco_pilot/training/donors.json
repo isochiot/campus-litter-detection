@@ -1,0 +1,1251 @@
+{
+  "000017_orig": {
+    "parent": 1516,
+    "annotations": [
+      4811
+    ],
+    "pasted": []
+  },
+  "000017_neg": {
+    "parent": 1516,
+    "annotations": [],
+    "pasted": []
+  },
+  "000017_view1": {
+    "parent": 1516,
+    "annotations": [
+      4811
+    ],
+    "pasted": []
+  },
+  "000017_view2": {
+    "parent": 1516,
+    "annotations": [
+      4811
+    ],
+    "pasted": []
+  },
+  "000017_mix1": {
+    "parent": 1516,
+    "annotations": [
+      4811,
+      4818
+    ],
+    "pasted": [
+      4818
+    ]
+  },
+  "000017_paste1": {
+    "parent": 1516,
+    "annotations": [
+      4812
+    ],
+    "pasted": [
+      4812
+    ]
+  },
+  "000017_mix2": {
+    "parent": 1516,
+    "annotations": [
+      4811,
+      4823,
+      4814
+    ],
+    "pasted": [
+      4823,
+      4814
+    ]
+  },
+  "000017_paste2": {
+    "parent": 1516,
+    "annotations": [
+      4815,
+      4813
+    ],
+    "pasted": [
+      4815,
+      4813
+    ]
+  },
+  "000018_orig": {
+    "parent": 1517,
+    "annotations": [
+      4812
+    ],
+    "pasted": []
+  },
+  "000018_neg": {
+    "parent": 1517,
+    "annotations": [],
+    "pasted": []
+  },
+  "000018_view1": {
+    "parent": 1517,
+    "annotations": [
+      4812
+    ],
+    "pasted": []
+  },
+  "000018_view2": {
+    "parent": 1517,
+    "annotations": [
+      4812
+    ],
+    "pasted": []
+  },
+  "000018_mix1": {
+    "parent": 1517,
+    "annotations": [
+      4812,
+      4821
+    ],
+    "pasted": [
+      4821
+    ]
+  },
+  "000018_paste1": {
+    "parent": 1517,
+    "annotations": [
+      4811
+    ],
+    "pasted": [
+      4811
+    ]
+  },
+  "000018_mix2": {
+    "parent": 1517,
+    "annotations": [
+      4812,
+      4817,
+      4820
+    ],
+    "pasted": [
+      4817,
+      4820
+    ]
+  },
+  "000018_paste2": {
+    "parent": 1517,
+    "annotations": [
+      4816,
+      4818
+    ],
+    "pasted": [
+      4816,
+      4818
+    ]
+  },
+  "000019_orig": {
+    "parent": 1518,
+    "annotations": [
+      4813
+    ],
+    "pasted": []
+  },
+  "000019_neg": {
+    "parent": 1518,
+    "annotations": [],
+    "pasted": []
+  },
+  "000019_view1": {
+    "parent": 1518,
+    "annotations": [
+      4813
+    ],
+    "pasted": []
+  },
+  "000019_view2": {
+    "parent": 1518,
+    "annotations": [
+      4813
+    ],
+    "pasted": []
+  },
+  "000019_mix1": {
+    "parent": 1518,
+    "annotations": [
+      4813,
+      4819
+    ],
+    "pasted": [
+      4819
+    ]
+  },
+  "000019_paste1": {
+    "parent": 1518,
+    "annotations": [
+      4822
+    ],
+    "pasted": [
+      4822
+    ]
+  },
+  "000019_mix2": {
+    "parent": 1518,
+    "annotations": [
+      4813,
+      4823,
+      4822
+    ],
+    "pasted": [
+      4823,
+      4822
+    ]
+  },
+  "000019_paste2": {
+    "parent": 1518,
+    "annotations": [
+      4816,
+      4821
+    ],
+    "pasted": [
+      4816,
+      4821
+    ]
+  },
+  "000020_orig": {
+    "parent": 1519,
+    "annotations": [
+      4814
+    ],
+    "pasted": []
+  },
+  "000020_neg": {
+    "parent": 1519,
+    "annotations": [],
+    "pasted": []
+  },
+  "000020_view1": {
+    "parent": 1519,
+    "annotations": [
+      4814
+    ],
+    "pasted": []
+  },
+  "000020_view2": {
+    "parent": 1519,
+    "annotations": [
+      4814
+    ],
+    "pasted": []
+  },
+  "000020_mix1": {
+    "parent": 1519,
+    "annotations": [
+      4814,
+      4817
+    ],
+    "pasted": [
+      4817
+    ]
+  },
+  "000020_paste1": {
+    "parent": 1519,
+    "annotations": [
+      4820
+    ],
+    "pasted": [
+      4820
+    ]
+  },
+  "000020_mix2": {
+    "parent": 1519,
+    "annotations": [
+      4814,
+      4812,
+      4823
+    ],
+    "pasted": [
+      4812,
+      4823
+    ]
+  },
+  "000020_paste2": {
+    "parent": 1519,
+    "annotations": [
+      4819,
+      4815
+    ],
+    "pasted": [
+      4819,
+      4815
+    ]
+  },
+  "000021_orig": {
+    "parent": 1520,
+    "annotations": [
+      4815
+    ],
+    "pasted": []
+  },
+  "000021_neg": {
+    "parent": 1520,
+    "annotations": [],
+    "pasted": []
+  },
+  "000021_view1": {
+    "parent": 1520,
+    "annotations": [
+      4815
+    ],
+    "pasted": []
+  },
+  "000021_view2": {
+    "parent": 1520,
+    "annotations": [
+      4815
+    ],
+    "pasted": []
+  },
+  "000021_mix1": {
+    "parent": 1520,
+    "annotations": [
+      4815,
+      4814
+    ],
+    "pasted": [
+      4814
+    ]
+  },
+  "000021_paste1": {
+    "parent": 1520,
+    "annotations": [
+      4813
+    ],
+    "pasted": [
+      4813
+    ]
+  },
+  "000021_mix2": {
+    "parent": 1520,
+    "annotations": [
+      4815,
+      4820,
+      4814
+    ],
+    "pasted": [
+      4820,
+      4814
+    ]
+  },
+  "000021_paste2": {
+    "parent": 1520,
+    "annotations": [
+      4811,
+      4821
+    ],
+    "pasted": [
+      4811,
+      4821
+    ]
+  },
+  "000022_orig": {
+    "parent": 1521,
+    "annotations": [
+      4816,
+      4817
+    ],
+    "pasted": []
+  },
+  "000022_neg": {
+    "parent": 1521,
+    "annotations": [],
+    "pasted": []
+  },
+  "000022_view1": {
+    "parent": 1521,
+    "annotations": [
+      4816,
+      4817
+    ],
+    "pasted": []
+  },
+  "000022_view2": {
+    "parent": 1521,
+    "annotations": [
+      4816,
+      4817
+    ],
+    "pasted": []
+  },
+  "000022_mix1": {
+    "parent": 1521,
+    "annotations": [
+      4816,
+      4817,
+      4813
+    ],
+    "pasted": [
+      4813
+    ]
+  },
+  "000022_paste1": {
+    "parent": 1521,
+    "annotations": [
+      4811
+    ],
+    "pasted": [
+      4811
+    ]
+  },
+  "000022_mix2": {
+    "parent": 1521,
+    "annotations": [
+      4816,
+      4817,
+      4818,
+      4821
+    ],
+    "pasted": [
+      4818,
+      4821
+    ]
+  },
+  "000022_paste2": {
+    "parent": 1521,
+    "annotations": [
+      4812,
+      4813
+    ],
+    "pasted": [
+      4812,
+      4813
+    ]
+  },
+  "000023_orig": {
+    "parent": 1522,
+    "annotations": [
+      4818,
+      4819
+    ],
+    "pasted": []
+  },
+  "000023_neg": {
+    "parent": 1522,
+    "annotations": [],
+    "pasted": []
+  },
+  "000023_view1": {
+    "parent": 1522,
+    "annotations": [
+      4818,
+      4819
+    ],
+    "pasted": []
+  },
+  "000023_view2": {
+    "parent": 1522,
+    "annotations": [
+      4818,
+      4819
+    ],
+    "pasted": []
+  },
+  "000023_mix1": {
+    "parent": 1522,
+    "annotations": [
+      4818,
+      4819,
+      4816
+    ],
+    "pasted": [
+      4816
+    ]
+  },
+  "000023_paste1": {
+    "parent": 1522,
+    "annotations": [
+      4817
+    ],
+    "pasted": [
+      4817
+    ]
+  },
+  "000023_mix2": {
+    "parent": 1522,
+    "annotations": [
+      4818,
+      4819,
+      4815,
+      4823
+    ],
+    "pasted": [
+      4815,
+      4823
+    ]
+  },
+  "000023_paste2": {
+    "parent": 1522,
+    "annotations": [
+      4822,
+      4820
+    ],
+    "pasted": [
+      4822,
+      4820
+    ]
+  },
+  "000024_orig": {
+    "parent": 1523,
+    "annotations": [
+      4820
+    ],
+    "pasted": []
+  },
+  "000024_neg": {
+    "parent": 1523,
+    "annotations": [],
+    "pasted": []
+  },
+  "000024_view1": {
+    "parent": 1523,
+    "annotations": [
+      4820
+    ],
+    "pasted": []
+  },
+  "000024_view2": {
+    "parent": 1523,
+    "annotations": [
+      4820
+    ],
+    "pasted": []
+  },
+  "000024_mix1": {
+    "parent": 1523,
+    "annotations": [
+      4820,
+      4819
+    ],
+    "pasted": [
+      4819
+    ]
+  },
+  "000024_paste1": {
+    "parent": 1523,
+    "annotations": [
+      4818
+    ],
+    "pasted": [
+      4818
+    ]
+  },
+  "000024_mix2": {
+    "parent": 1523,
+    "annotations": [
+      4820,
+      4812,
+      4814
+    ],
+    "pasted": [
+      4812,
+      4814
+    ]
+  },
+  "000024_paste2": {
+    "parent": 1523,
+    "annotations": [
+      4816,
+      4823
+    ],
+    "pasted": [
+      4816,
+      4823
+    ]
+  },
+  "000025_orig": {
+    "parent": 1524,
+    "annotations": [
+      4821
+    ],
+    "pasted": []
+  },
+  "000025_neg": {
+    "parent": 1524,
+    "annotations": [],
+    "pasted": []
+  },
+  "000025_view1": {
+    "parent": 1524,
+    "annotations": [
+      4821
+    ],
+    "pasted": []
+  },
+  "000025_view2": {
+    "parent": 1524,
+    "annotations": [
+      4821
+    ],
+    "pasted": []
+  },
+  "000025_mix1": {
+    "parent": 1524,
+    "annotations": [
+      4821,
+      4822
+    ],
+    "pasted": [
+      4822
+    ]
+  },
+  "000025_paste1": {
+    "parent": 1524,
+    "annotations": [
+      4819
+    ],
+    "pasted": [
+      4819
+    ]
+  },
+  "000025_mix2": {
+    "parent": 1524,
+    "annotations": [
+      4821,
+      4817,
+      4815
+    ],
+    "pasted": [
+      4817,
+      4815
+    ]
+  },
+  "000025_paste2": {
+    "parent": 1524,
+    "annotations": [
+      4811,
+      4814
+    ],
+    "pasted": [
+      4811,
+      4814
+    ]
+  },
+  "000026_orig": {
+    "parent": 1525,
+    "annotations": [
+      4822
+    ],
+    "pasted": []
+  },
+  "000026_neg": {
+    "parent": 1525,
+    "annotations": [],
+    "pasted": []
+  },
+  "000026_view1": {
+    "parent": 1525,
+    "annotations": [
+      4822
+    ],
+    "pasted": []
+  },
+  "000026_view2": {
+    "parent": 1525,
+    "annotations": [
+      4822
+    ],
+    "pasted": []
+  },
+  "000026_mix1": {
+    "parent": 1525,
+    "annotations": [
+      4822,
+      4817
+    ],
+    "pasted": [
+      4817
+    ]
+  },
+  "000026_paste1": {
+    "parent": 1525,
+    "annotations": [
+      4816
+    ],
+    "pasted": [
+      4816
+    ]
+  },
+  "000026_mix2": {
+    "parent": 1525,
+    "annotations": [
+      4822,
+      4813,
+      4820
+    ],
+    "pasted": [
+      4813,
+      4820
+    ]
+  },
+  "000026_paste2": {
+    "parent": 1525,
+    "annotations": [
+      4812,
+      4821
+    ],
+    "pasted": [
+      4812,
+      4821
+    ]
+  },
+  "000027_orig": {
+    "parent": 1526,
+    "annotations": [
+      4823
+    ],
+    "pasted": []
+  },
+  "000027_neg": {
+    "parent": 1526,
+    "annotations": [],
+    "pasted": []
+  },
+  "000027_view1": {
+    "parent": 1526,
+    "annotations": [
+      4823
+    ],
+    "pasted": []
+  },
+  "000027_view2": {
+    "parent": 1526,
+    "annotations": [
+      4823
+    ],
+    "pasted": []
+  },
+  "000027_mix1": {
+    "parent": 1526,
+    "annotations": [
+      4823,
+      4811
+    ],
+    "pasted": [
+      4811
+    ]
+  },
+  "000027_paste1": {
+    "parent": 1526,
+    "annotations": [
+      4819
+    ],
+    "pasted": [
+      4819
+    ]
+  },
+  "000027_mix2": {
+    "parent": 1526,
+    "annotations": [
+      4823,
+      4815,
+      4818
+    ],
+    "pasted": [
+      4815,
+      4818
+    ]
+  },
+  "000027_paste2": {
+    "parent": 1526,
+    "annotations": [
+      4822,
+      4814
+    ],
+    "pasted": [
+      4822,
+      4814
+    ]
+  },
+  "000028_orig": {
+    "parent": 1527,
+    "annotations": [
+      4824
+    ],
+    "pasted": []
+  },
+  "000028_neg": {
+    "parent": 1527,
+    "annotations": [],
+    "pasted": []
+  },
+  "000028_view1": {
+    "parent": 1527,
+    "annotations": [
+      4824
+    ],
+    "pasted": []
+  },
+  "000028_view2": {
+    "parent": 1527,
+    "annotations": [
+      4824
+    ],
+    "pasted": []
+  },
+  "000028_mix1": {
+    "parent": 1527,
+    "annotations": [
+      4824,
+      4828
+    ],
+    "pasted": [
+      4828
+    ]
+  },
+  "000028_paste1": {
+    "parent": 1527,
+    "annotations": [
+      4826
+    ],
+    "pasted": [
+      4826
+    ]
+  },
+  "000028_mix2": {
+    "parent": 1527,
+    "annotations": [
+      4824,
+      4825,
+      4830
+    ],
+    "pasted": [
+      4825,
+      4830
+    ]
+  },
+  "000028_paste2": {
+    "parent": 1527,
+    "annotations": [
+      4831,
+      4827
+    ],
+    "pasted": [
+      4831,
+      4827
+    ]
+  },
+  "000029_orig": {
+    "parent": 1528,
+    "annotations": [
+      4825,
+      4826
+    ],
+    "pasted": []
+  },
+  "000029_neg": {
+    "parent": 1528,
+    "annotations": [],
+    "pasted": []
+  },
+  "000029_view1": {
+    "parent": 1528,
+    "annotations": [
+      4825,
+      4826
+    ],
+    "pasted": []
+  },
+  "000029_view2": {
+    "parent": 1528,
+    "annotations": [
+      4825,
+      4826
+    ],
+    "pasted": []
+  },
+  "000029_mix1": {
+    "parent": 1528,
+    "annotations": [
+      4825,
+      4826,
+      4829
+    ],
+    "pasted": [
+      4829
+    ]
+  },
+  "000029_paste1": {
+    "parent": 1528,
+    "annotations": [
+      4833
+    ],
+    "pasted": [
+      4833
+    ]
+  },
+  "000029_mix2": {
+    "parent": 1528,
+    "annotations": [
+      4825,
+      4826,
+      4832,
+      4824
+    ],
+    "pasted": [
+      4832,
+      4824
+    ]
+  },
+  "000029_paste2": {
+    "parent": 1528,
+    "annotations": [
+      4832,
+      4827
+    ],
+    "pasted": [
+      4832,
+      4827
+    ]
+  },
+  "000030_orig": {
+    "parent": 1529,
+    "annotations": [
+      4827
+    ],
+    "pasted": []
+  },
+  "000030_neg": {
+    "parent": 1529,
+    "annotations": [],
+    "pasted": []
+  },
+  "000030_view1": {
+    "parent": 1529,
+    "annotations": [
+      4827
+    ],
+    "pasted": []
+  },
+  "000030_view2": {
+    "parent": 1529,
+    "annotations": [
+      4827
+    ],
+    "pasted": []
+  },
+  "000030_mix1": {
+    "parent": 1529,
+    "annotations": [
+      4827,
+      4830
+    ],
+    "pasted": [
+      4830
+    ]
+  },
+  "000030_paste1": {
+    "parent": 1529,
+    "annotations": [
+      4833
+    ],
+    "pasted": [
+      4833
+    ]
+  },
+  "000030_mix2": {
+    "parent": 1529,
+    "annotations": [
+      4827,
+      4828,
+      4824
+    ],
+    "pasted": [
+      4828,
+      4824
+    ]
+  },
+  "000030_paste2": {
+    "parent": 1529,
+    "annotations": [
+      4829,
+      4831
+    ],
+    "pasted": [
+      4829,
+      4831
+    ]
+  },
+  "000031_orig": {
+    "parent": 1530,
+    "annotations": [
+      4828,
+      4829
+    ],
+    "pasted": []
+  },
+  "000031_neg": {
+    "parent": 1530,
+    "annotations": [],
+    "pasted": []
+  },
+  "000031_view1": {
+    "parent": 1530,
+    "annotations": [
+      4828,
+      4829
+    ],
+    "pasted": []
+  },
+  "000031_view2": {
+    "parent": 1530,
+    "annotations": [
+      4828,
+      4829
+    ],
+    "pasted": []
+  },
+  "000031_mix1": {
+    "parent": 1530,
+    "annotations": [
+      4828,
+      4829,
+      4826
+    ],
+    "pasted": [
+      4826
+    ]
+  },
+  "000031_paste1": {
+    "parent": 1530,
+    "annotations": [
+      4825
+    ],
+    "pasted": [
+      4825
+    ]
+  },
+  "000031_mix2": {
+    "parent": 1530,
+    "annotations": [
+      4828,
+      4829,
+      4830,
+      4824
+    ],
+    "pasted": [
+      4830,
+      4824
+    ]
+  },
+  "000031_paste2": {
+    "parent": 1530,
+    "annotations": [
+      4831,
+      4827
+    ],
+    "pasted": [
+      4831,
+      4827
+    ]
+  },
+  "000032_orig": {
+    "parent": 1531,
+    "annotations": [
+      4830
+    ],
+    "pasted": []
+  },
+  "000032_neg": {
+    "parent": 1531,
+    "annotations": [],
+    "pasted": []
+  },
+  "000032_view1": {
+    "parent": 1531,
+    "annotations": [
+      4830
+    ],
+    "pasted": []
+  },
+  "000032_view2": {
+    "parent": 1531,
+    "annotations": [
+      4830
+    ],
+    "pasted": []
+  },
+  "000032_mix1": {
+    "parent": 1531,
+    "annotations": [
+      4830,
+      4825
+    ],
+    "pasted": [
+      4825
+    ]
+  },
+  "000032_paste1": {
+    "parent": 1531,
+    "annotations": [
+      4826
+    ],
+    "pasted": [
+      4826
+    ]
+  },
+  "000032_mix2": {
+    "parent": 1531,
+    "annotations": [
+      4830,
+      4833,
+      4832
+    ],
+    "pasted": [
+      4833,
+      4832
+    ]
+  },
+  "000032_paste2": {
+    "parent": 1531,
+    "annotations": [
+      4828,
+      4826
+    ],
+    "pasted": [
+      4828,
+      4826
+    ]
+  },
+  "000033_orig": {
+    "parent": 1532,
+    "annotations": [
+      4831
+    ],
+    "pasted": []
+  },
+  "000033_neg": {
+    "parent": 1532,
+    "annotations": [],
+    "pasted": []
+  },
+  "000033_view1": {
+    "parent": 1532,
+    "annotations": [
+      4831
+    ],
+    "pasted": []
+  },
+  "000033_view2": {
+    "parent": 1532,
+    "annotations": [
+      4831
+    ],
+    "pasted": []
+  },
+  "000033_mix1": {
+    "parent": 1532,
+    "annotations": [
+      4831,
+      4829
+    ],
+    "pasted": [
+      4829
+    ]
+  },
+  "000033_paste1": {
+    "parent": 1532,
+    "annotations": [
+      4827
+    ],
+    "pasted": [
+      4827
+    ]
+  },
+  "000033_mix2": {
+    "parent": 1532,
+    "annotations": [
+      4831,
+      4830,
+      4824
+    ],
+    "pasted": [
+      4830,
+      4824
+    ]
+  },
+  "000033_paste2": {
+    "parent": 1532,
+    "annotations": [
+      4832,
+      4825
+    ],
+    "pasted": [
+      4832,
+      4825
+    ]
+  },
+  "000034_orig": {
+    "parent": 1533,
+    "annotations": [
+      4832,
+      4833
+    ],
+    "pasted": []
+  },
+  "000034_neg": {
+    "parent": 1533,
+    "annotations": [],
+    "pasted": []
+  },
+  "000034_view1": {
+    "parent": 1533,
+    "annotations": [
+      4832,
+      4833
+    ],
+    "pasted": []
+  },
+  "000034_view2": {
+    "parent": 1533,
+    "annotations": [
+      4832,
+      4833
+    ],
+    "pasted": []
+  },
+  "000034_mix1": {
+    "parent": 1533,
+    "annotations": [
+      4832,
+      4833,
+      4829
+    ],
+    "pasted": [
+      4829
+    ]
+  },
+  "000034_paste1": {
+    "parent": 1533,
+    "annotations": [
+      4831
+    ],
+    "pasted": [
+      4831
+    ]
+  },
+  "000034_mix2": {
+    "parent": 1533,
+    "annotations": [
+      4832,
+      4833,
+      4828,
+      4831
+    ],
+    "pasted": [
+      4828,
+      4831
+    ]
+  },
+  "000034_paste2": {
+    "parent": 1533,
+    "annotations": [
+      4828,
+      4830
+    ],
+    "pasted": [
+      4828,
+      4830
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+# Run with Python 3.10. Install a matched torch / torchvision wheel pair for the GPU first.
+# This study used torch 2.5.1+cu121 and torchvision 0.20.1+cu121.
+torch==2.5.1
+torchvision==0.20.1
+numpy==1.26.4
+scipy==1.15.3
+ultralytics==8.4.236
+opencv-python==4.11.0.86
+pillow==11.3.0
+matplotlib==3.10.9
+requests==2.32.5
+pycocotools==2.0.11
+PyYAML==6.0.3
+-r requirements-app.txt

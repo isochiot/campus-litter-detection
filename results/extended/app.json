@@ -1,0 +1,17 @@
+{
+  "selection": "e9_tta",
+  "campus_selection": "adapt_high",
+  "augment": true,
+  "weights": "runs/extended/e9_high/weights/best.pt",
+  "imgsz": 1280,
+  "threshold": 0.475,
+  "adapted": "runs/final/adapt_high/weights/best.pt",
+  "adapted_imgsz": 1280,
+  "adapted_threshold": 0.55,
+  "classes": "runs/final/ten/weights/best.pt",
+  "classes_imgsz": 640,
+  "classes_threshold": 0.3,
+  "broad": "runs/extended/e15_broad/weights/best.pt",
+  "broad_imgsz": 640,
+  "broad_threshold": 0.3
+}

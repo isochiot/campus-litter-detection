@@ -1,0 +1,25 @@
+{
+  "weights": "runs/final/high/weights/best.pt",
+  "sha256": "39934139ae935c9c911e8898237680bb2fed64eeac5a8ccc29efcc074e10c687",
+  "dataset": "e5_1",
+  "imgsz": 1280,
+  "sliced": false,
+  "augment": false,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "val": {
+    "images": 199,
+    "p50_ms": 12.02266499990401,
+    "p95_ms": 14.253775099928134,
+    "mean_ms": 12.428844849243053,
+    "views": 1.0,
+    "peak_MiB": 137.19384765625
+  },
+  "test": {
+    "images": 206,
+    "p50_ms": 11.139067000044633,
+    "p95_ms": 13.177054000095723,
+    "mean_ms": 11.519190359225814,
+    "views": 1.0,
+    "peak_MiB": 137.19384765625
+  }
+}

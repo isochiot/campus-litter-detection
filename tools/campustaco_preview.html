@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusTACO · 增强样本复核</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;color:#142f36;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:26px 36px 18px}
+header,.bar,nav,.keys,figcaption,.group,.step{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,figcaption{justify-content:space-between}
+h1{font-size:27px;letter-spacing:.025em;margin:3px 0}
+.brand{color:#086c61;font:700 13px/1.55 system-ui;letter-spacing:.14em}
+#stats{font-size:15px;color:#436167;font-variant-numeric:tabular-nums}
+.bar{margin:20px 0 14px;padding:12px 0;border-block:1px solid #d5dfdd}
+select,button{font:inherit;border:1px solid #bccdc9;border-radius:7px;background:white;color:inherit;min-height:38px;padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#117369}
+button[aria-pressed=true]{background:#125c54;color:white;border-color:#125c54}
+.keys{gap:18px;font-size:14px}
+.keys span:before{content:"";display:inline-block;border:3px solid #1bd5bf;border-radius:3px;vertical-align:-1px;margin-right:6px;width:10px;height:10px}
+.keys span+span:before{border-color:#ff943d}
+input{accent-color:#0d655c;vertical-align:-1px}
+.group{gap:6px}
+nav{justify-content:space-between;margin-bottom:12px}
+nav label{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure{margin:0;border-radius:10px;background:white;border:1px solid #d7e1df;overflow:hidden}
+figcaption{padding:11px 15px;font-size:16px;font-weight:600}
+figcaption small{font-weight:400;color:#45646a}
+.photo{position:relative;background:#14262c;display:grid;place-items:center}
+.photo a{position:relative;display:block;width:100%}
+img{width:100%;height:auto;display:block}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hide svg{visibility:hidden}
+#note{color:#465e63;font-size:14px;margin:15px 0 0}
+#file{font-variant-numeric:tabular-nums}
+@media(max-width:750px){main{padding:16px}.grid{grid-template-columns:1fr}h1{font-size:23px}button,select{padding:5px 8px}#stats{font-size:13px}.bar{margin-top:10px}.keys{gap:9px}}
+</style>
+<main>
+<header><div><div class="brand">CAMPUS TACO &nbsp; / &nbsp; 03</div><h1>校园垃圾增强样本复核</h1></div><div id="stats"></div></header>
+<div class="bar"><div class="group" id="modes"></div><div class="step"><button id="prev" aria-label="上一张">←</button><select id="file" aria-label="开发集照片"></select><button id="next" aria-label="下一张">→</button></div></div>
+<nav><div class="group" id="variants"></div><div class="keys"><span>原有目标</span><span>粘贴目标</span><label><input type="checkbox" id="show" checked> 显示标注框</label></div></nav>
+<div class="grid" id="grid"></div>
+<p id="note"></p>
+</main>
+<script>
+const data=__CAMPUS_DATA__;
+const byId=id=>document.getElementById(id);
+const photos=[...new Set(data.images.map(i=>i.parent_id))].sort((a,b)=>a-b);
+let pos=photos.indexOf(1523), mode=0, variant=1;
+const modes=[
+ ['背景对照','neg','paste','无明显垃圾的地面裁片','在同一裁片上粘贴','背景经目检，仍可能有未标出的微小物体。'],
+ ['整图粘贴','orig','mix','原始照片','加入其他照片中的目标','保留原图全部标注。新物体取自同组其他照片。'],
+ ['几何与光照','orig','view','原始照片','变换后','同步变换图像与实例掩膜，再从掩膜计算外接框。']
+];
+byId('stats').textContent=photos.length+' 张开发图　/　'+data.images.length+' 张训练样本　/　'+data.annotations.length+' 个框';
+photos.forEach(i=>{
+ const opt=document.createElement('option');
+ opt.textContent='照片 '+String(i-1499).padStart(6,'0')+'  ·  '+data.images.find(im=>im.parent_id===i).fold+' 组';
+ byId('file').append(opt);
+});
+function buttons(id,names,selected,action){
+ const e=byId(id); e.replaceChildren();
+ names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;
+ b.setAttribute('aria-pressed',i===selected);b.onclick=()=>{action(i);update()};e.append(b)});
+}
+function panel(type,title){
+ const im=data.images.find(i=>i.parent_id===photos[pos]&&i.variant===type);
+ const anns=data.annotations.filter(a=>a.image_id===im.id);
+ const figure=document.createElement('figure');
+ const count=anns.filter(a=>a.bbox[2]*a.bbox[3]*(640/Math.max(im.width,im.height))**2<1024).length;
+ let boxes=anns.map(a=>{
+ const [x,y,w,h]=a.bbox;
+ const rect=' x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="none" vector-effect="non-scaling-stroke"';
+ return '<rect'+rect+' stroke="#112830" stroke-opacity=".7" stroke-width="4"/><rect'+rect+' stroke="'+(a.pasted?'#ff943d':'#1bd5bf')+'" stroke-width="2.5"/>';
+ }).join('');
+ figure.innerHTML='<figcaption>'+title+'<small>'+anns.length+' 个目标　'+count+' 个小目标</small></figcaption><div class="photo"><a target="_blank" rel="noopener" href="'+im.file_name+'"><img alt="'+title+'" src="'+im.file_name+'"><svg viewBox="0 0 '+im.width+' '+im.height+'">'+boxes+'</svg></a></div>';
+ return figure;
+}
+function update(){
+ byId('file').selectedIndex=pos;
+ buttons('modes',modes.map(m=>m[0]),mode,i=>mode=i);
+ buttons('variants',mode===2?['翻转与提亮','旋转与调暗']:['加入 1 个目标','加入 2 个目标'],variant,i=>variant=i);
+ const [_,a,b,left,right,tip]=modes[mode];
+ byId('grid').replaceChildren(panel(a,left),panel(b+(variant+1),right));
+ byId('note').textContent=tip+'  方框是训练标注。点击照片可查看原尺寸图像，使用左右方向键切换场景。';
+}
+function step(n){pos=(pos+n+photos.length)%photos.length;update()}
+byId('show').onchange=e=>byId('grid').classList.toggle('hide',!e.target.checked);
+byId('file').onchange=e=>{pos=e.target.selectedIndex;update()};
+byId('prev').onclick=()=>step(-1); byId('next').onclick=()=>step(1);
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+update();
+</script>
+</html>

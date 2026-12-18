@@ -1,0 +1,19 @@
+{
+  "case": "augmented_single",
+  "weights": "runs/campustaco_final/augmented/weights/last.pt",
+  "sha256": "6341df2c3449975c206d637f6351254ddf1294d366757db3fae6a66139bae294",
+  "protocol": "e0e5abead3295cacfc8330e0a87ed753722bc1745db338af7758ab05c36f0871",
+  "gt": "28f82653e9c1ee1ed7c136a044c25ebf21e9a40dfb830c69b2673f88bfe5d471",
+  "predictions": "86bc40be5ef282d7baa39b7885c1d64302aebaa617e2661627a6b0f46bed10f2",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "options": {
+    "size": 1280,
+    "sliced": false,
+    "device": "0",
+    "augment": false,
+    "half": false
+  },
+  "torch": "2.5.1+cu121",
+  "ultralytics": "8.4.236",
+  "peak_allocated_mib": 238.306640625
+}

@@ -1,0 +1,71 @@
+{
+  "source": "https://github.com/LiaoSteve/HAIDA-Trash-Dataset-High-Resolution-Aerial-image",
+  "archive": "https://drive.usercontent.google.com/download?id=12ieYe9479Yee9eYADrGal6CYKxg2lwG_&export=download&confirm=t",
+  "sha256": "64ed1b86fe0b5833e1c7b2385e623fc8eb4fb24f7fb6f9aea05acf46243fda6b",
+  "reference": "https://doi.org/10.3390/aerospace10010084",
+  "subset": "data1 and data7_DJI. NTOU campus and coastal UAV scenes inferred from Figure 2a-b.",
+  "labels": "Only annotated bottles mapped to litter. Empty means no annotated bottles.",
+  "geometry": "Original JPEGs, 1-based inclusive VOC converted to zero-based xywh.",
+  "split": "Whole videos, same date kept together. data7_DJI treated as one sequence.",
+  "caveat": "Frames are correlated. Camera pose, physical items and locations may recur between dates.",
+  "license": "The repository lists MIT. No separate image license was identified in the Drive archive.",
+  "fingerprint": "JPEG SHA-256 and 63 DCT bits on 32x32 grayscale images, median threshold without DC.",
+  "counts": {
+    "train": {
+      "images": 75,
+      "instances": 444,
+      "empty": 0,
+      "small_at_640": 368,
+      "videos": {
+        "0925_001.mp4": 15,
+        "0925_002.mp4": 24,
+        "20190919_trash.mp4": 36
+      }
+    },
+    "val": {
+      "images": 27,
+      "instances": 99,
+      "empty": 0,
+      "small_at_640": 62,
+      "videos": {
+        "20191010.mp4": 27
+      }
+    },
+    "test": {
+      "images": 132,
+      "instances": 509,
+      "empty": 34,
+      "small_at_640": 418,
+      "videos": {
+        "20191104.mp4": 40,
+        "data7_DJI": 92
+      }
+    }
+  },
+  "audit": {
+    "train_val": {
+      "pairs": 2025,
+      "exact_pairs": 0,
+      "min_phash_distance": 18,
+      "pairs_within_six_bits": 0
+    },
+    "train_test": {
+      "pairs": 9900,
+      "exact_pairs": 0,
+      "min_phash_distance": 16,
+      "pairs_within_six_bits": 0
+    },
+    "val_test": {
+      "pairs": 3564,
+      "exact_pairs": 0,
+      "min_phash_distance": 12,
+      "pairs_within_six_bits": 0
+    },
+    "campus_taco": {
+      "pairs": 351000,
+      "exact_pairs": 0,
+      "min_phash_distance": 12,
+      "pairs_within_six_bits": 0
+    }
+  }
+}

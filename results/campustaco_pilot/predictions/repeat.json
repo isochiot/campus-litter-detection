@@ -1,0 +1,43 @@
+{
+  "imgsz": 1280,
+  "fp32": true,
+  "tta": true,
+  "views": 3,
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 300,
+  "models": [
+    {
+      "ids": [
+        1516,
+        1517,
+        1518,
+        1519,
+        1520,
+        1521,
+        1522,
+        1523,
+        1524,
+        1525,
+        1526
+      ],
+      "weights": "runs/campustaco_pilot/repeat_trainB/weights/last.pt",
+      "sha256": "73f23fd2c19c4e0b7d47ef1f57149f3c3038bb47bcdafc1fb8bb5c4babc1cdb5"
+    },
+    {
+      "ids": [
+        1527,
+        1528,
+        1529,
+        1530,
+        1531,
+        1532,
+        1533
+      ],
+      "weights": "runs/campustaco_pilot/repeat_trainA/weights/last.pt",
+      "sha256": "dd0ef64cc69b61d4721456dbd5aee186a1d75ef2da714db282648b7c798ddcde"
+    }
+  ],
+  "ground_truth_sha256": "eedbe964c60dce15ee69116be5674473a2401b72d549bca46967b4dcac22f9b3",
+  "predictions_sha256": "be482f1163e7bc495f972db5b3ef2539063535ed3c7f79574e0c0e468f86e795"
+}

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CampusTACO · 校园背景复核</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f33;--muted:#486167;--line:#d0ddda;--accent:#09685d;--paper:#f4f7f6}
+body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+body:has(dialog[open]){overflow:hidden}
+main{max-width:1270px;margin:auto;padding:28px 32px 40px}
+header,.row,.toolbar,.controls,.toggle,.title,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.toolbar,.title,footer{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:27px;letter-spacing:.025em}h2{font-size:18px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.13em;color:var(--accent)}
+p,small{color:var(--muted)}small{font-size:13px}
+.notice{max-width:690px;margin-top:10px}
+button,select{font:inherit;color:inherit;border:1px solid #b9cdca;border-radius:7px;background:white;cursor:pointer;min-height:38px;padding:6px 12px}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da771e;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+input{margin:0;width:16px;height:16px;accent-color:var(--accent)}
+.toggle{gap:7px;cursor:pointer}
+.tabs{display:flex;gap:5px;padding:4px;background:#e2ebe8;border-radius:10px}
+.tabs button{border:0;background:none}
+.tabs button[aria-pressed=true]{color:white;background:var(--accent);font-weight:600}
+.toolbar{margin:19px 0 15px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.controls{gap:15px}
+select{padding:5px 9px;min-height:34px}
+#models,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+#models button{padding:12px 15px;text-align:left;border-color:var(--line);border-radius:10px}
+#models button:hover{border-color:var(--accent)}
+#models button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);background:#e6f5f0}
+#models strong{font-size:21px;line-height:1.4;color:var(--accent)}
+#models .row{gap:5px}
+#models .row+.row{margin-top:4px}
+#models span{font-size:14px}
+#models small{font-family:ui-monospace,monospace}
+.title{margin:21px 0 12px;gap:6px}
+#summary{font-size:14px}
+.tile{min-width:0;padding:0;background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:left}
+.tile:hover{box-shadow:0 3px 12px #1e474719}
+.caption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-size:14px}
+.caption small{display:block}
+.tag{font-size:13px;padding:2px 8px;border-radius:5px;background:#f0f3f3;color:var(--muted)}
+.tag.alert{background:#fff0d6;color:#8f4106;font-weight:600}
+.photo{position:relative;display:block;background:#1b292a;overflow:hidden}
+.tile .photo{aspect-ratio:1.2}
+.photo img,.photo svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.photo svg{display:block}
+.photo .error{position:absolute;inset:0;display:grid;place-content:center;color:white;text-align:center;padding:12px}
+.hide-boxes .photo svg{visibility:hidden}
+.empty{padding:42px 12px;border:1px dashed #bdcfca;border-radius:10px;text-align:center}
+footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+dialog{width:min(1080px,96vw);max-width:none;padding:0;border:none;border-radius:12px;background:white;color:inherit;max-height:96dvh;overflow:auto}
+dialog::backdrop{background:rgba(9,25,29,.76)}
+dialog .row,dialog .controls,#detail{padding:12px 18px}
+dialog .controls{border-top:1px solid var(--line);font-size:14px}
+dialog .controls .toggle{margin-left:auto}
+dialog .photo{height:min(66dvh,790px)}
+#detail{font-size:14px;overflow-wrap:anywhere}
+#detail b{color:var(--ink)}
+#nav{display:flex;align-items:center;gap:8px}
+[hidden]{display:none!important}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}#models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ main{padding:19px 15px}h1{font-size:24px}
+ #models,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .controls{gap:10px}.tabs button,button,select{padding:5px 8px}
+ #models button{padding:9px}#models strong{font-size:17px}
+ dialog .photo{height:48dvh}
+ dialog .row,dialog .controls,#detail{padding:9px 12px}
+}
+@media(max-width:530px){
+ .grid{grid-template-columns:1fr}.caption small{display:inline;margin-left:10px}
+ .tabs{width:100%}.tabs button{flex:1;font-size:14px}
+ #models .row{display:block}#models small{display:block;font-size:12px}
+ #models .row span{display:block;font-size:13px}
+ dialog .controls .toggle{margin-left:0}
+}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div><div class="brand">CAMPUS TACO</div><h1>校园背景复核</h1></div>
+  <div class="tabs" role="group" aria-label="背景分组">
+   <button id="eval">补充评估</button><button id="dev">开发背景</button>
+  </div>
+ </header>
+ <p class="notice">每张照片只取一块目检未见明显垃圾的区域。局部裁片可能仍含微小物体，需逐框核查。裁片的出框率和每片框数不能代表独立采集的无垃圾整图表现。</p>
+ <section id="comparison" aria-label="模型比较">
+  <div class="toolbar">
+   <div class="controls">
+    <label>批次 <select id="batch"><option value="">全部评估批次</option></select></label>
+    <label>置信度 ≥ <select id="threshold"></select></label>
+    <span>1280 输入 · 测试时增强</span>
+   </div>
+   <div class="controls">
+    <label class="toggle"><input id="show" type="checkbox" checked>显示检测框</label>
+    <label class="toggle"><input id="hits" type="checkbox">仅看有框</label>
+   </div>
+  </div>
+  <div id="models" role="group" aria-label="选择模型查看检测框"></div>
+ </section>
+ <div class="title"><h2 id="group"></h2><p id="summary" role="status"></p></div>
+ <div class="grid" id="grid"></div>
+ <p class="empty" id="empty" hidden>当前条件下没有可显示的裁片。可取消“仅看有框”或降低阈值。</p>
+ <footer><span>点选裁片查看大图。用 ← 和 → 切换，按 Esc 返回。</span><span>离线查看 · 图片与预测均在本机</span></footer>
+</main>
+
+<dialog id="viewer" aria-labelledby="photoTitle">
+ <div class="row">
+  <div><h2 id="photoTitle"></h2><small id="region"></small></div>
+  <div id="nav">
+   <button id="prev" aria-label="上一张裁片">←</button><span id="position"></span>
+   <button id="next" aria-label="下一张裁片">→</button><button id="close">关闭</button>
+  </div>
+ </div>
+ <div class="controls" id="inspect">
+  <select id="model" aria-label="切换模型"></select>
+  <label>置信度 ≥ <select id="detailThreshold"></select></label>
+  <label class="toggle"><input type="checkbox" id="detailShow" checked>显示检测框</label>
+ </div>
+ <div id="large"></div>
+ <p id="detail" role="status"></p>
+</dialog>
+<script>
+const DATA=__BACKGROUND_DATA__;
+const models={e9:"通用 E9",repeat:"等量原图微调",augmented:"完整增强",mild:"减量增强"};
+const $=id=>document.getElementById(id);
+const splitNames={eval:"补充评估",dev:"开发背景"};
+const groups={eval:[],dev:[]};
+for(const item of DATA.items) groups[item.split].push(item);
+let split="eval",model="repeat",threshold=0.475,active=null,visible=[];
+const batchName=item=>"第 "+Number(item.batch.split("_").pop())+" 批";
+const boxes=(item,key=model)=>item.predictions[key].filter(p=>p[4]>=threshold);
+const dialog=$("viewer");
+function element(tag,cls,text){
+ const el=document.createElement(tag);
+ if(cls) el.className=cls;
+ if(text!==undefined) el.textContent=text;
+ return el;
+}
+function showBoxes(on){
+ $("show").checked=$("detailShow").checked=on;
+ document.body.classList.toggle("hide-boxes",!on);
+}
+function photo(item,detailed=false){
+ const holder=element("span","photo");
+ const img=element("img");
+ img.alt=batchName(item)+" · "+item.name+" 背景裁片";
+ img.onerror=()=>holder.replaceChildren(element("span","error","无法加载裁片。请将 images 目录与本页放在一起。"));
+ img.src=item.src;
+ holder.append(img);
+ if(split!=="eval") return holder;
+ const [, ,w,h]=item.roi;
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 "+w+" "+h);
+ svg.setAttribute("aria-hidden","true");
+ function draw(tag,attrs){
+  const el=document.createElementNS(svg.namespaceURI,tag);
+  for(const [name,v] of Object.entries(attrs)) el.setAttribute(name,v);
+  svg.append(el);
+  return el;
+ }
+ const predictions=boxes(item);
+ predictions.forEach(([x,y,right,bottom])=>{
+  const attrs={x,y,width:right-x,height:bottom-y,fill:"none","vector-effect":"non-scaling-stroke"};
+  draw("rect",{...attrs,stroke:"#192221","stroke-width":4});
+  draw("rect",{...attrs,stroke:"#ffaf31","stroke-width":2.5});
+ });
+ if(detailed) predictions.forEach(([x,y,,,score],i)=>{
+  const size=Math.max(w,h)/36;
+  const tx=Math.min(Math.max(0,x),w-size*5.5),ty=Math.max(size*1.2,y-size*.2);
+  draw("text",{x:tx,y:ty,"font-size":size,"font-weight":700,fill:"#ffcf74",
+   "paint-order":"stroke",stroke:"#142222","stroke-width":size*.23}).textContent=(i+1)+" · "+score.toFixed(3);
+ });
+ holder.append(svg);
+ return holder;
+}
+function card(item){
+ const button=element("button","tile");
+ const caption=element("span","caption");
+ const label=element("span");
+ label.append(element("b","",item.name),element("small","",batchName(item)));
+ const n=split==="eval"?boxes(item).length:null;
+ caption.append(label,element("span","tag"+(n?" alert":""),n===null?"未推理":n+" 个框"));
+ button.append(photo(item),caption);
+ button.onclick=()=>{active=item;updateViewer();dialog.showModal()};
+ return button;
+}
+function updateModels(group){
+ for(const [key,label] of Object.entries(models)){
+  const counts=group.map(item=>boxes(item,key).length);
+  const total=counts.reduce((s,n)=>s+n,0),hits=counts.filter(Boolean).length;
+  const btn=$(key+"-btn");
+  btn.setAttribute("aria-pressed",key===model);
+  const top=element("div","row"),bottom=element("div","row");
+  top.append(element("b","",label),element("small","",key));
+  const info=element("span");
+  info.append(element("strong","",hits+" / "+group.length)," 片有框");
+  bottom.append(info,element("span","",total+" 个框"));
+  btn.replaceChildren(top,bottom);
+ }
+}
+function render(){
+ const evaluated=split==="eval";
+ $("comparison").hidden=!evaluated;
+ $("inspect").hidden=!evaluated;
+ for(const key of Object.keys(groups)) $(key).setAttribute("aria-pressed",key===split);
+ $("model").value=model;
+ $("threshold").value=$("detailThreshold").value=String(threshold);
+ const batch=evaluated?$("batch").value:"";
+ const group=groups[split].filter(i=>!batch||i.batch===batch);
+ visible=group;
+ if(evaluated){
+  updateModels(group);
+  const n=group.filter(i=>boxes(i).length).length;
+  const count=group.reduce((sum,i)=>sum+boxes(i).length,0);
+  if($("hits").checked) visible=group.filter(i=>boxes(i).length);
+  $("group").textContent="补充评估 · "+(batch?batchName(group[0]):"第 1、2 批")+" · "+models[model];
+  $("summary").textContent="本组 "+group.length+" 片，"+n+" 片有框（"+(100*n/group.length).toFixed(1)+"%），平均每片 "+(count/group.length).toFixed(2)+" 个框";
+ }else{
+  $("group").textContent="开发背景 · 第 3 批";
+  $("summary").textContent=group.length+" 张裁片用于开发，未运行预测，不参与补充评估。";
+ }
+ $("grid").replaceChildren(...visible.map(card));
+ $("empty").hidden=visible.length!==0;
+ if(dialog.open){
+  // Keep the inspected crop in view even if its boxes disappear at the new threshold.
+  if(!visible.includes(active)){
+   $("hits").checked=false;
+   return render();
+  }
+  updateViewer();
+ }
+}
+function updateViewer(){
+ const [x,y,w,h]=active.roi;
+ $("photoTitle").textContent=splitNames[split]+" · "+batchName(active)+" · "+active.name;
+ $("region").textContent="图像 ID "+active.id+"　裁片 "+w+" × "+h+" 像素　裁片左上角在原图 ("+x+", "+y+")";
+ $("position").textContent=(visible.indexOf(active)+1)+" / "+visible.length;
+ $("prev").disabled=$("next").disabled=visible.length<2;
+ $("large").replaceChildren(photo(active,true));
+ if(split==="dev"){
+  $("detail").textContent="仅供开发复核，未运行模型。";
+  return;
+ }
+ const detections=boxes(active);
+ $("detail").textContent=detections.length+" 个候选框"+(detections.length?
+   "　"+detections.map((b,i)=>"№"+(i+1)+"  "+b[4].toFixed(3)).join("　"):"　当前阈值下未出框。");
+}
+function step(delta){
+ active=visible[(visible.indexOf(active)+delta+visible.length)%visible.length];
+ updateViewer();
+}
+for(const key of Object.keys(groups)){
+ $(key).textContent=splitNames[key]+" · "+groups[key].length;
+ $(key).onclick=()=>{split=key;render()};
+}
+for(const batch of [...new Set(groups.eval.map(i=>i.batch))].sort()){
+ $("batch").add(new Option(batchName({batch}),batch));
+}
+for(const [key,label] of Object.entries(models)){
+ const button=element("button");
+ button.id=key+"-btn";
+ button.onclick=()=>{model=key;render()};
+ $("models").append(button);
+ $("model").add(new Option(label+" · "+key,key));
+}
+for(const id of ["threshold","detailThreshold"]){
+ for(const n of [0.25,0.475]) $(id).add(new Option(n,n));
+ $(id).onchange=e=>{threshold=Number(e.target.value);render()};
+}
+for(const id of ["show","detailShow"]) $(id).onchange=e=>showBoxes(e.target.checked);
+$("model").onchange=e=>{model=e.target.value;render()};
+$("batch").onchange=$("hits").onchange=render;
+$("prev").onclick=()=>step(-1);
+$("next").onclick=()=>step(1);
+$("close").onclick=()=>dialog.close();
+dialog.onkeydown=e=>{
+ if(e.target.tagName==="SELECT") return;
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();step(e.key==="ArrowLeft"?-1:1)}
+};
+render();
+</script>
+</body>
+</html>

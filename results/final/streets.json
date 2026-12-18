@@ -1,0 +1,20 @@
+{
+  "url": "https://zenodo.org/records/8288500/files/annotations.zip?download=1",
+  "sha256": "d57e8306a76458e1e20c0dfd3517831ae242b9936cb8b9ee1ebe8542b5daca82",
+  "images": 13064,
+  "boxes": 79101,
+  "labels": {
+    "litter": 58283,
+    "face mask": 822,
+    "sachet": 3614,
+    "plastic bag": 8231,
+    "bottle": 1896,
+    "trash bin": 768,
+    "straw": 1961,
+    "pile": 1295,
+    "cup": 935,
+    "rope": 1296
+  },
+  "images_with_pile_or_bin": 1290,
+  "usage": "Taxonomy audit only. No images or labels entered training."
+}

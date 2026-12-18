@@ -1,0 +1,8 @@
+{
+  "method": "e9",
+  "weights": "runs/extended/e9_high/weights/best.pt",
+  "sha256": "190019a77eb3da48ce8ee10778808dd2bb7e92db1c19675014b054466a786467",
+  "regions_sha256": "75a8d77c26c450f04397e9becf9af661ad171a33d8d0fdb85667faee4ad0d763",
+  "predictions_sha256": "7095afd5708905dc29a5fb3ec42fa49ebbbad3c2e9e236a89b8972ea1640966b",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

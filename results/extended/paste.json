@@ -1,0 +1,87 @@
+{
+  "base": "data/e5_1",
+  "derived": {
+    "copies_per_image": {
+      "1": 761,
+      "2": 224,
+      "3": 110
+    },
+    "eligible": 439,
+    "eligible_instances": 1265,
+    "images": 1095,
+    "images_per_parent": {
+      "2": 222,
+      "3": 217
+    },
+    "inherited": 5559,
+    "parents": 439,
+    "pasted": 1539,
+    "pasted_by_size": {
+      "0-8": 267,
+      "16-32": 742,
+      "8-16": 530
+    },
+    "pasted_by_source_class": {
+      "Aerosol": 1,
+      "Aluminium foil": 14,
+      "Broken glass": 19,
+      "Cigarette": 383,
+      "Clear plastic bottle": 53,
+      "Corrugated carton": 2,
+      "Crisp packet": 1,
+      "Disposable food container": 9,
+      "Disposable plastic cup": 22,
+      "Drink can": 38,
+      "Drink carton": 8,
+      "Egg carton": 2,
+      "Foam cup": 3,
+      "Foam food container": 2,
+      "Food Can": 2,
+      "Glass bottle": 18,
+      "Meal carton": 1,
+      "Metal bottle cap": 31,
+      "Metal lid": 2,
+      "Normal paper": 24,
+      "Other carton": 22,
+      "Other plastic": 143,
+      "Other plastic bottle": 4,
+      "Other plastic container": 4,
+      "Other plastic wrapper": 89,
+      "Paper bag": 4,
+      "Paper cup": 9,
+      "Plastic bottle cap": 70,
+      "Plastic film": 117,
+      "Plastic lid": 6,
+      "Plastic straw": 25,
+      "Plastic utensils": 5,
+      "Pop tab": 4,
+      "Rope & strings": 11,
+      "Scrap metal": 16,
+      "Shoe": 3,
+      "Single-use carrier bag": 5,
+      "Spread tub": 2,
+      "Styrofoam piece": 36,
+      "Tissues": 18,
+      "Unlabeled litter": 311
+    },
+    "skipped": 0
+  },
+  "manifest_sha256": "bc5302c88fe3d71a1abe393f2d8604cacd68ce9377ef471c3fab1b53a1c35ab1",
+  "original": {
+    "boxes": 3450,
+    "images": 1095,
+    "images_with_small": 527,
+    "small": 1721
+  },
+  "output": "data/ext_paste",
+  "seed": 42,
+  "train": {
+    "boxes": 10548,
+    "images": 2190,
+    "small": 7273
+  },
+  "val": {
+    "boxes": 690,
+    "images": 199
+  }
+}

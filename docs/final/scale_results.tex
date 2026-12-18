@@ -1,0 +1,10 @@
+\paragraph{What the extra pixels buy.}
+With the Control weights fixed, moving from 640 to 1280 at test time finds 93 instead of 60 of the 333 small targets. That gain costs 182 extra false positives and AP50 falls from 0.431 to 0.408. Holding the \emph{test input} at 1280 and replacing Control with High gives a different result. AP50 rises by 0.056 (paired 95\% interval $[0.030,0.079]$) and false positives fall from 384 to 165. High finds 22 fewer small objects in total at this threshold. An improvement in ranking across thresholds need not give higher recall at a particular score.
+
+Relative to Control at 640, High at 1280 recovers 21 previously missed small targets and loses 10 previously found ones. Its AP50 gain of 0.033 has an interval of $[-0.001,0.057]$, including zero. It finds 263 objects overall, one fewer than Control, with 37 fewer false alarms. P2 changes AP50 by only $+0.005$ ($[-0.010,0.021]$) and finds 55 small objects. Eight continuation epochs offer limited evidence about how a new stride-4 branch would behave after longer training.
+
+\paragraph{Configuration choice.}
+High and High with TTA are nearly tied on validation (0.529115 and 0.528966). The selection rule picks the single pass. TTA reaches the highest observed test AP50, 0.471, but increases median latency from 11.1 to 26.1\,ms. Both point estimates fall short of the AP50 and small-recall targets. For High, the 95\% group bootstrap intervals are $[0.389,0.572]$ for AP50 and $[0.139,0.342]$ for \rs{}.
+
+\paragraph{Where false positives occur.}
+Of the 165 false positives for High, 99 have maximum IoU below 0.1 with any label. Another 51 overlap a label by at least 0.1 but less than 0.5. Only 15 meet the IoU cutoff for a label another prediction has already claimed. Suppressing duplicates alone would leave most of the review workload in place.

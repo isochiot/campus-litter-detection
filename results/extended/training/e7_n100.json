@@ -1,0 +1,18 @@
+{
+  "seconds": 746.3641264219987,
+  "peak_allocated_MiB": 3075.43798828125,
+  "peak_reserved_MiB": 3782.0,
+  "parameters": 2604883,
+  "strides": [
+    8.0,
+    16.0,
+    32.0
+  ],
+  "initial": "weights/yolo11n.pt",
+  "initial_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "epochs": 100,
+  "best_epoch": 69,
+  "val_ap": 0.35815,
+  "val_ap50": 0.51079,
+  "sha256": "797aad1e0bc96843b349c4b22bc0c5fe19602d496dc9516ceb2692e4b462df4a"
+}

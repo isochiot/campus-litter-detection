@@ -1,0 +1,18 @@
+{
+  "seconds": 1192.8419276519999,
+  "peak_allocated_MiB": 4145.60546875,
+  "peak_reserved_MiB": 4464.0,
+  "parameters": 9428179,
+  "strides": [
+    8.0,
+    16.0,
+    32.0
+  ],
+  "initial": "runs/extended/e8_s100/weights/best.pt",
+  "initial_sha256": "2e849e22d4c9503ff292cffde20b6f644dcd4f3274b474a126e68181c69df9a0",
+  "epochs": 24,
+  "best_epoch": 12,
+  "val_ap": 0.40219,
+  "val_ap50": 0.55526,
+  "sha256": "70edb22cfd7d1703b64ab8a7367332b3b78eaa4aabb19d19e19aee4a88f0f728"
+}

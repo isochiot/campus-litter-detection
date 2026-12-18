@@ -1,0 +1,2071 @@
+[
+  {
+    "part": "train",
+    "parent": 1516,
+    "slot": 0,
+    "variant": "000017_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4811,
+      4818
+    ],
+    "image": "data/campustaco_aug/images/train/000017_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000017_mix1.txt",
+    "image_sha256": "c091471107c9295581abca2cc49cc4de0223756b77adb4fafb89138050a9f41f",
+    "label_sha256": "6a587938948641a36731469057cf2b33f7dda7164c6cae4a21aaa494e4efb95a"
+  },
+  {
+    "part": "train",
+    "parent": 1516,
+    "slot": 1,
+    "variant": "000017_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4811,
+      4823,
+      4814
+    ],
+    "image": "data/campustaco_aug/images/train/000017_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000017_mix2.txt",
+    "image_sha256": "980f1c250306bc0e4c82f9b8f9925e269381ba51d12a15b1a3f3e66caf563f3b",
+    "label_sha256": "dbbc60bab87476aed918f10301036d4f6ba52b8d1e1bbb3c71c647c37801427a"
+  },
+  {
+    "part": "train",
+    "parent": 1516,
+    "slot": 2,
+    "variant": "000017_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000017_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000017_neg.txt",
+    "image_sha256": "0526da4149412d03d328756c130a98e26ba1efc129ce1c4371011ab156869f16",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1516,
+    "slot": 3,
+    "variant": "000017_orig",
+    "boxes": 1,
+    "source_ids": [
+      4811
+    ],
+    "image": "data/campustaco_aug/images/train/000017_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000017_orig.txt",
+    "image_sha256": "18f8f7ca4d894e26fbeb02f15867fc12405fe30ba1357b05141ac10ec0ec6a60",
+    "label_sha256": "058115f6a11d227974974eda11c8280a5c8340c87a87df24a02900d7e3acf2da"
+  },
+  {
+    "part": "train",
+    "parent": 1516,
+    "slot": 4,
+    "variant": "000017_orig",
+    "boxes": 1,
+    "source_ids": [
+      4811
+    ],
+    "image": "data/campustaco_aug/images/train/000017_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000017_orig.txt",
+    "image_sha256": "18f8f7ca4d894e26fbeb02f15867fc12405fe30ba1357b05141ac10ec0ec6a60",
+    "label_sha256": "058115f6a11d227974974eda11c8280a5c8340c87a87df24a02900d7e3acf2da"
+  },
+  {
+    "part": "train",
+    "parent": 1516,
+    "slot": 5,
+    "variant": "000017_orig",
+    "boxes": 1,
+    "source_ids": [
+      4811
+    ],
+    "image": "data/campustaco_aug/images/train/000017_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000017_orig.txt",
+    "image_sha256": "18f8f7ca4d894e26fbeb02f15867fc12405fe30ba1357b05141ac10ec0ec6a60",
+    "label_sha256": "058115f6a11d227974974eda11c8280a5c8340c87a87df24a02900d7e3acf2da"
+  },
+  {
+    "part": "train",
+    "parent": 1516,
+    "slot": 6,
+    "variant": "000017_view1",
+    "boxes": 1,
+    "source_ids": [
+      4811
+    ],
+    "image": "data/campustaco_aug/images/train/000017_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000017_view1.txt",
+    "image_sha256": "a27387118e021f56d4cf5a1af9b5fe48c96479c474c40963b6cd891c60e6062c",
+    "label_sha256": "4bcfe3f7069179f1947e3cafa2035f22807ded629a29f02d76a29f578e08aaaf"
+  },
+  {
+    "part": "train",
+    "parent": 1516,
+    "slot": 7,
+    "variant": "000017_view2",
+    "boxes": 1,
+    "source_ids": [
+      4811
+    ],
+    "image": "data/campustaco_aug/images/train/000017_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000017_view2.txt",
+    "image_sha256": "56b40acb37e5e8834379d32d532a2fbdabee5d0e399aceb698855451ab409ba0",
+    "label_sha256": "d1da27b8fb92b6fe92c296b4b6761a403968a0fb63f3966a3d94807cbc8df8b9"
+  },
+  {
+    "part": "train",
+    "parent": 1517,
+    "slot": 0,
+    "variant": "000018_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4812,
+      4821
+    ],
+    "image": "data/campustaco_aug/images/train/000018_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000018_mix1.txt",
+    "image_sha256": "28e791b7576de534adaa64fc3df57d44a987dc108522f4393c96e3faf8a42d8f",
+    "label_sha256": "bce7bab1f67cedb1cbbc1200c0e956f9f8b076bd2e00babf5cbd6bf8e2ce4b80"
+  },
+  {
+    "part": "train",
+    "parent": 1517,
+    "slot": 1,
+    "variant": "000018_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4812,
+      4817,
+      4820
+    ],
+    "image": "data/campustaco_aug/images/train/000018_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000018_mix2.txt",
+    "image_sha256": "4f4e821dac7cc41812c452f12ccef5c5b40c2436f577d1b6e61d86057a23b07b",
+    "label_sha256": "ba0de629fcb828eee46ab5e1adc362c77bc8436fbe98bae8c2d90309bdc801f0"
+  },
+  {
+    "part": "train",
+    "parent": 1517,
+    "slot": 2,
+    "variant": "000018_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000018_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000018_neg.txt",
+    "image_sha256": "6f56bd8d38164ac735ec47fd8885193b96c6bf533c4b71b18ed1e0bf85b9c0d1",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1517,
+    "slot": 3,
+    "variant": "000018_orig",
+    "boxes": 1,
+    "source_ids": [
+      4812
+    ],
+    "image": "data/campustaco_aug/images/train/000018_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000018_orig.txt",
+    "image_sha256": "6168acb4ec9853505081894b82965bc1aca29c00d075e1fdb4b141bef21c8b1e",
+    "label_sha256": "99b72096b025fd27c26fdfa414ddcf78e25648fef29e9f025ec79a22fcb7ef17"
+  },
+  {
+    "part": "train",
+    "parent": 1517,
+    "slot": 4,
+    "variant": "000018_orig",
+    "boxes": 1,
+    "source_ids": [
+      4812
+    ],
+    "image": "data/campustaco_aug/images/train/000018_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000018_orig.txt",
+    "image_sha256": "6168acb4ec9853505081894b82965bc1aca29c00d075e1fdb4b141bef21c8b1e",
+    "label_sha256": "99b72096b025fd27c26fdfa414ddcf78e25648fef29e9f025ec79a22fcb7ef17"
+  },
+  {
+    "part": "train",
+    "parent": 1517,
+    "slot": 5,
+    "variant": "000018_orig",
+    "boxes": 1,
+    "source_ids": [
+      4812
+    ],
+    "image": "data/campustaco_aug/images/train/000018_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000018_orig.txt",
+    "image_sha256": "6168acb4ec9853505081894b82965bc1aca29c00d075e1fdb4b141bef21c8b1e",
+    "label_sha256": "99b72096b025fd27c26fdfa414ddcf78e25648fef29e9f025ec79a22fcb7ef17"
+  },
+  {
+    "part": "train",
+    "parent": 1517,
+    "slot": 6,
+    "variant": "000018_view1",
+    "boxes": 1,
+    "source_ids": [
+      4812
+    ],
+    "image": "data/campustaco_aug/images/train/000018_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000018_view1.txt",
+    "image_sha256": "32227d6d72e49e290905073841ed2dae535623ce7d2f3270d6d8ab244fc25857",
+    "label_sha256": "8e8fc52a102d2b939fbb6565cee6ec33420bfbe5b61cdf35576485af77403691"
+  },
+  {
+    "part": "train",
+    "parent": 1517,
+    "slot": 7,
+    "variant": "000018_view2",
+    "boxes": 1,
+    "source_ids": [
+      4812
+    ],
+    "image": "data/campustaco_aug/images/train/000018_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000018_view2.txt",
+    "image_sha256": "1dc4febca00b7e9f1e930d9013e4096de08fe78753945aed9a933bd08137e2e2",
+    "label_sha256": "8e9afdb910bbfb03873c58c3ad303757b884643190c11a9d5564c4ef8e9094dc"
+  },
+  {
+    "part": "train",
+    "parent": 1518,
+    "slot": 0,
+    "variant": "000019_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4813,
+      4819
+    ],
+    "image": "data/campustaco_aug/images/train/000019_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000019_mix1.txt",
+    "image_sha256": "2589dcaa439735676b72cfe859d453340a8099c0049a147334f3455a811f8c24",
+    "label_sha256": "6902f3122aa8056afd0319c1e1e21203ec96cdb8f8fb16eebd4aa146cebabda1"
+  },
+  {
+    "part": "train",
+    "parent": 1518,
+    "slot": 1,
+    "variant": "000019_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4813,
+      4823,
+      4822
+    ],
+    "image": "data/campustaco_aug/images/train/000019_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000019_mix2.txt",
+    "image_sha256": "3e069198388940a098af204ed4de31de485e433c0f3a5a52123beb4ec37d16ab",
+    "label_sha256": "cb99e55ef5ac8364217327097684df26bcd9e6243661e4ed65bc75455791f8e2"
+  },
+  {
+    "part": "train",
+    "parent": 1518,
+    "slot": 2,
+    "variant": "000019_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000019_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000019_neg.txt",
+    "image_sha256": "92a066635d62ebc2e3f912536910ee2503884802f6b5c6c53b77d0b725e46b41",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1518,
+    "slot": 3,
+    "variant": "000019_orig",
+    "boxes": 1,
+    "source_ids": [
+      4813
+    ],
+    "image": "data/campustaco_aug/images/train/000019_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000019_orig.txt",
+    "image_sha256": "bf2aa58c6ab7c0be35bf3f97a3694136cfd0280fca38707cd8b38d99c1ab8985",
+    "label_sha256": "cbf3a6f13507339c1b4ecebec1140e7e821f1c46b3a2f21f44afe282263e581a"
+  },
+  {
+    "part": "train",
+    "parent": 1518,
+    "slot": 4,
+    "variant": "000019_orig",
+    "boxes": 1,
+    "source_ids": [
+      4813
+    ],
+    "image": "data/campustaco_aug/images/train/000019_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000019_orig.txt",
+    "image_sha256": "bf2aa58c6ab7c0be35bf3f97a3694136cfd0280fca38707cd8b38d99c1ab8985",
+    "label_sha256": "cbf3a6f13507339c1b4ecebec1140e7e821f1c46b3a2f21f44afe282263e581a"
+  },
+  {
+    "part": "train",
+    "parent": 1518,
+    "slot": 5,
+    "variant": "000019_orig",
+    "boxes": 1,
+    "source_ids": [
+      4813
+    ],
+    "image": "data/campustaco_aug/images/train/000019_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000019_orig.txt",
+    "image_sha256": "bf2aa58c6ab7c0be35bf3f97a3694136cfd0280fca38707cd8b38d99c1ab8985",
+    "label_sha256": "cbf3a6f13507339c1b4ecebec1140e7e821f1c46b3a2f21f44afe282263e581a"
+  },
+  {
+    "part": "train",
+    "parent": 1518,
+    "slot": 6,
+    "variant": "000019_view1",
+    "boxes": 1,
+    "source_ids": [
+      4813
+    ],
+    "image": "data/campustaco_aug/images/train/000019_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000019_view1.txt",
+    "image_sha256": "3960259627d94c692c05e5c4728d6c6a86c75f5059d59bd8622fa2182c1bba83",
+    "label_sha256": "fcf15e59e0dfcac3187a7d899c89f930e913a3ea5afcb6e9274ae1e7636b01e0"
+  },
+  {
+    "part": "train",
+    "parent": 1518,
+    "slot": 7,
+    "variant": "000019_view2",
+    "boxes": 1,
+    "source_ids": [
+      4813
+    ],
+    "image": "data/campustaco_aug/images/train/000019_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000019_view2.txt",
+    "image_sha256": "4ba94892ad4e0bc3f89052a2c09fcb2cde9c19205ccfeaa39c3a6493c0dbb9d2",
+    "label_sha256": "a26cc8b034e68ace92c751cc33df681df2368343207ada1b8678ce5f381cd8ca"
+  },
+  {
+    "part": "train",
+    "parent": 1519,
+    "slot": 0,
+    "variant": "000020_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4814,
+      4817
+    ],
+    "image": "data/campustaco_aug/images/train/000020_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000020_mix1.txt",
+    "image_sha256": "bcd99eed3aa25e8b25c7ec7c481325f1c97145a18bbbc9a4adc0220726048ec8",
+    "label_sha256": "7cc1c469be2b1d9f8810cd42a2f16130d116de0cacd0a20eb0e99ef26ad347b0"
+  },
+  {
+    "part": "train",
+    "parent": 1519,
+    "slot": 1,
+    "variant": "000020_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4814,
+      4812,
+      4823
+    ],
+    "image": "data/campustaco_aug/images/train/000020_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000020_mix2.txt",
+    "image_sha256": "c21de17602657f42dd403f5c52298bbb4081be9f13ab3c89635750f997149614",
+    "label_sha256": "d9953f1a60f8ca37470a84a58e3cfa52041635a3797a8398553ab0217f762e6e"
+  },
+  {
+    "part": "train",
+    "parent": 1519,
+    "slot": 2,
+    "variant": "000020_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000020_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000020_neg.txt",
+    "image_sha256": "ed2ea237a2b672ffde72abe39d76e175398d71b312a30199a659dceb534b8ff6",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1519,
+    "slot": 3,
+    "variant": "000020_orig",
+    "boxes": 1,
+    "source_ids": [
+      4814
+    ],
+    "image": "data/campustaco_aug/images/train/000020_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000020_orig.txt",
+    "image_sha256": "883af67e45e4462f55bd85259ed9cf8ca1f253f647946b3d370bec5e4deb2de7",
+    "label_sha256": "df70ded5aaa89d3e5b2773937c63080949490e885cafa32df99d40cadcc28d43"
+  },
+  {
+    "part": "train",
+    "parent": 1519,
+    "slot": 4,
+    "variant": "000020_orig",
+    "boxes": 1,
+    "source_ids": [
+      4814
+    ],
+    "image": "data/campustaco_aug/images/train/000020_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000020_orig.txt",
+    "image_sha256": "883af67e45e4462f55bd85259ed9cf8ca1f253f647946b3d370bec5e4deb2de7",
+    "label_sha256": "df70ded5aaa89d3e5b2773937c63080949490e885cafa32df99d40cadcc28d43"
+  },
+  {
+    "part": "train",
+    "parent": 1519,
+    "slot": 5,
+    "variant": "000020_orig",
+    "boxes": 1,
+    "source_ids": [
+      4814
+    ],
+    "image": "data/campustaco_aug/images/train/000020_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000020_orig.txt",
+    "image_sha256": "883af67e45e4462f55bd85259ed9cf8ca1f253f647946b3d370bec5e4deb2de7",
+    "label_sha256": "df70ded5aaa89d3e5b2773937c63080949490e885cafa32df99d40cadcc28d43"
+  },
+  {
+    "part": "train",
+    "parent": 1519,
+    "slot": 6,
+    "variant": "000020_view1",
+    "boxes": 1,
+    "source_ids": [
+      4814
+    ],
+    "image": "data/campustaco_aug/images/train/000020_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000020_view1.txt",
+    "image_sha256": "bbc09dec12b30bd2ee4e3adce7571ae68a55297cd0124e11c34a3de24a52d2a1",
+    "label_sha256": "d8a675a3390a5e15af081b7bf6abc2ed24dbafe369ca45b5f02615e503de8b0f"
+  },
+  {
+    "part": "train",
+    "parent": 1519,
+    "slot": 7,
+    "variant": "000020_view2",
+    "boxes": 1,
+    "source_ids": [
+      4814
+    ],
+    "image": "data/campustaco_aug/images/train/000020_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000020_view2.txt",
+    "image_sha256": "a20a0daaf69b66517b0581a83d66f76dc83243926bbdaa7787513e3a6b039435",
+    "label_sha256": "9428c8e224c2f95b16350bdfe3d11d7d8c0a02fb65109d27cf7042e4dd21b547"
+  },
+  {
+    "part": "train",
+    "parent": 1520,
+    "slot": 0,
+    "variant": "000021_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4815,
+      4814
+    ],
+    "image": "data/campustaco_aug/images/train/000021_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000021_mix1.txt",
+    "image_sha256": "8265e9887aff8f6a6e06f3e892a308bcc620495bade5199ef4d98ea213b07e20",
+    "label_sha256": "0c2ed748a66058ba756cc0425f2cb273ceeb45fed9df4e410ff97a47c74979eb"
+  },
+  {
+    "part": "train",
+    "parent": 1520,
+    "slot": 1,
+    "variant": "000021_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4815,
+      4820,
+      4814
+    ],
+    "image": "data/campustaco_aug/images/train/000021_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000021_mix2.txt",
+    "image_sha256": "ceae5e040f230523932db6341a37f58436848159fb9840e0365ae4d945ea2bfd",
+    "label_sha256": "a90899cbad728b0882fa041b1611da11db9e1cd0efa42afaddf4320dd6ee9c42"
+  },
+  {
+    "part": "train",
+    "parent": 1520,
+    "slot": 2,
+    "variant": "000021_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000021_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000021_neg.txt",
+    "image_sha256": "5a29b698f4b6e7e0dab28e984cd5533eb6c632e780c8883e7363bad735228a26",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1520,
+    "slot": 3,
+    "variant": "000021_orig",
+    "boxes": 1,
+    "source_ids": [
+      4815
+    ],
+    "image": "data/campustaco_aug/images/train/000021_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000021_orig.txt",
+    "image_sha256": "bfbc257d9ffd70e7beda7b03acc37ee7e014a07e689c14b17820ab680dd933b8",
+    "label_sha256": "964e7b9b47e8e66f8b496f6353c9cccb23bfdbdd501c2d1af951d14289a49f90"
+  },
+  {
+    "part": "train",
+    "parent": 1520,
+    "slot": 4,
+    "variant": "000021_orig",
+    "boxes": 1,
+    "source_ids": [
+      4815
+    ],
+    "image": "data/campustaco_aug/images/train/000021_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000021_orig.txt",
+    "image_sha256": "bfbc257d9ffd70e7beda7b03acc37ee7e014a07e689c14b17820ab680dd933b8",
+    "label_sha256": "964e7b9b47e8e66f8b496f6353c9cccb23bfdbdd501c2d1af951d14289a49f90"
+  },
+  {
+    "part": "train",
+    "parent": 1520,
+    "slot": 5,
+    "variant": "000021_orig",
+    "boxes": 1,
+    "source_ids": [
+      4815
+    ],
+    "image": "data/campustaco_aug/images/train/000021_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000021_orig.txt",
+    "image_sha256": "bfbc257d9ffd70e7beda7b03acc37ee7e014a07e689c14b17820ab680dd933b8",
+    "label_sha256": "964e7b9b47e8e66f8b496f6353c9cccb23bfdbdd501c2d1af951d14289a49f90"
+  },
+  {
+    "part": "train",
+    "parent": 1520,
+    "slot": 6,
+    "variant": "000021_view1",
+    "boxes": 1,
+    "source_ids": [
+      4815
+    ],
+    "image": "data/campustaco_aug/images/train/000021_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000021_view1.txt",
+    "image_sha256": "2f9d8260ad312483261451e5a45567ea5848007b4f1f5b346b6222f4a83960f7",
+    "label_sha256": "a8c83c3a2377059598527bd7255cb4ac0dcc4449a86fc4437b3fb93e902147df"
+  },
+  {
+    "part": "train",
+    "parent": 1520,
+    "slot": 7,
+    "variant": "000021_view2",
+    "boxes": 1,
+    "source_ids": [
+      4815
+    ],
+    "image": "data/campustaco_aug/images/train/000021_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000021_view2.txt",
+    "image_sha256": "5b1c73442b7b23f6825d05e310a6d730c5e81d1def2e8e242115de5bf6916188",
+    "label_sha256": "4fb4a61c03d9ccfc92c940e56a69619a9737761b315b4a39f07d185a10113359"
+  },
+  {
+    "part": "train",
+    "parent": 1521,
+    "slot": 0,
+    "variant": "000022_mix1",
+    "boxes": 3,
+    "source_ids": [
+      4816,
+      4817,
+      4813
+    ],
+    "image": "data/campustaco_aug/images/train/000022_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000022_mix1.txt",
+    "image_sha256": "770524e809c108c87b377dfd9cd21559ee2c1db2e94d7b8e196028e7bdcb053d",
+    "label_sha256": "4a704de6599db6fe311296a80741e07f3af56155f89e0023d24a4b24eef7d9d1"
+  },
+  {
+    "part": "train",
+    "parent": 1521,
+    "slot": 1,
+    "variant": "000022_mix2",
+    "boxes": 4,
+    "source_ids": [
+      4816,
+      4817,
+      4818,
+      4821
+    ],
+    "image": "data/campustaco_aug/images/train/000022_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000022_mix2.txt",
+    "image_sha256": "6ab09ffa93ce4f273ea4b937153f677412dc829556d5883fc4257493e7abfb47",
+    "label_sha256": "c142ac6b4e165019dfadb1be4ed8d02453e0c71618fac088c6b9f245e0967d8d"
+  },
+  {
+    "part": "train",
+    "parent": 1521,
+    "slot": 2,
+    "variant": "000022_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000022_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000022_neg.txt",
+    "image_sha256": "55e6793b76cd728c51b26deb3997a3801c07b2aa6374a6dee6c63da7a3e2670b",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1521,
+    "slot": 3,
+    "variant": "000022_orig",
+    "boxes": 2,
+    "source_ids": [
+      4816,
+      4817
+    ],
+    "image": "data/campustaco_aug/images/train/000022_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000022_orig.txt",
+    "image_sha256": "b5ad0ae6f6d86c73118d25a48b2e7069120a4140ff1e9380b79a3c2cb4e3bfc0",
+    "label_sha256": "99e655356457e7b43111cfe063134e856f63723fe41ef217d67a06c936f732f4"
+  },
+  {
+    "part": "train",
+    "parent": 1521,
+    "slot": 4,
+    "variant": "000022_orig",
+    "boxes": 2,
+    "source_ids": [
+      4816,
+      4817
+    ],
+    "image": "data/campustaco_aug/images/train/000022_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000022_orig.txt",
+    "image_sha256": "b5ad0ae6f6d86c73118d25a48b2e7069120a4140ff1e9380b79a3c2cb4e3bfc0",
+    "label_sha256": "99e655356457e7b43111cfe063134e856f63723fe41ef217d67a06c936f732f4"
+  },
+  {
+    "part": "train",
+    "parent": 1521,
+    "slot": 5,
+    "variant": "000022_orig",
+    "boxes": 2,
+    "source_ids": [
+      4816,
+      4817
+    ],
+    "image": "data/campustaco_aug/images/train/000022_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000022_orig.txt",
+    "image_sha256": "b5ad0ae6f6d86c73118d25a48b2e7069120a4140ff1e9380b79a3c2cb4e3bfc0",
+    "label_sha256": "99e655356457e7b43111cfe063134e856f63723fe41ef217d67a06c936f732f4"
+  },
+  {
+    "part": "train",
+    "parent": 1521,
+    "slot": 6,
+    "variant": "000022_view1",
+    "boxes": 2,
+    "source_ids": [
+      4816,
+      4817
+    ],
+    "image": "data/campustaco_aug/images/train/000022_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000022_view1.txt",
+    "image_sha256": "bf9e761829dcce611e85a7e8114c9e2423732b7783f78e0fe3ce5771795c0490",
+    "label_sha256": "bb444068a80844fa6157fd1ba1aa1bd7f969aa84dc89160009dfca84099276f4"
+  },
+  {
+    "part": "train",
+    "parent": 1521,
+    "slot": 7,
+    "variant": "000022_view2",
+    "boxes": 2,
+    "source_ids": [
+      4816,
+      4817
+    ],
+    "image": "data/campustaco_aug/images/train/000022_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000022_view2.txt",
+    "image_sha256": "d63965e804ce6e67cafbbf5245acfa3c65442c67c514bbce6b4d81b2022762cb",
+    "label_sha256": "f525d6ff99da8a26cdc23c28cf256fddd6050c221ccad7d6d5513bec7d42f091"
+  },
+  {
+    "part": "train",
+    "parent": 1522,
+    "slot": 0,
+    "variant": "000023_mix1",
+    "boxes": 3,
+    "source_ids": [
+      4818,
+      4819,
+      4816
+    ],
+    "image": "data/campustaco_aug/images/train/000023_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000023_mix1.txt",
+    "image_sha256": "5c814a8a298fc75b80401aa1b493b288f08820ef3d1a8a4b84df4a6df3d7f4d5",
+    "label_sha256": "f6bfaa965bc6c1c3b84648b3e229a3912d1505f70aa1bfc24efcf0d4378f5dea"
+  },
+  {
+    "part": "train",
+    "parent": 1522,
+    "slot": 1,
+    "variant": "000023_mix2",
+    "boxes": 4,
+    "source_ids": [
+      4818,
+      4819,
+      4815,
+      4823
+    ],
+    "image": "data/campustaco_aug/images/train/000023_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000023_mix2.txt",
+    "image_sha256": "18e4b0401ef9ecece8064cb42371b1c906720d8c1419adbad92e5b9cae6d9106",
+    "label_sha256": "d6a73e00edf1e88d5604f40cf7a5da5753326084f5b924ad865ceff2b13d85a9"
+  },
+  {
+    "part": "train",
+    "parent": 1522,
+    "slot": 2,
+    "variant": "000023_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000023_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000023_neg.txt",
+    "image_sha256": "57f562a85ec4f91a6bbf7fd26560b3e5235e5491d413352977c2252da6e463e5",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1522,
+    "slot": 3,
+    "variant": "000023_orig",
+    "boxes": 2,
+    "source_ids": [
+      4818,
+      4819
+    ],
+    "image": "data/campustaco_aug/images/train/000023_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000023_orig.txt",
+    "image_sha256": "a97e726e135ed7c1527b379abea7da5abbd31a287167610d77e885b85869ac6d",
+    "label_sha256": "5aa870d8914a3eceda7302097bd6c7e20b657ae532e5eed4230e29e78dfd700a"
+  },
+  {
+    "part": "train",
+    "parent": 1522,
+    "slot": 4,
+    "variant": "000023_orig",
+    "boxes": 2,
+    "source_ids": [
+      4818,
+      4819
+    ],
+    "image": "data/campustaco_aug/images/train/000023_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000023_orig.txt",
+    "image_sha256": "a97e726e135ed7c1527b379abea7da5abbd31a287167610d77e885b85869ac6d",
+    "label_sha256": "5aa870d8914a3eceda7302097bd6c7e20b657ae532e5eed4230e29e78dfd700a"
+  },
+  {
+    "part": "train",
+    "parent": 1522,
+    "slot": 5,
+    "variant": "000023_orig",
+    "boxes": 2,
+    "source_ids": [
+      4818,
+      4819
+    ],
+    "image": "data/campustaco_aug/images/train/000023_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000023_orig.txt",
+    "image_sha256": "a97e726e135ed7c1527b379abea7da5abbd31a287167610d77e885b85869ac6d",
+    "label_sha256": "5aa870d8914a3eceda7302097bd6c7e20b657ae532e5eed4230e29e78dfd700a"
+  },
+  {
+    "part": "train",
+    "parent": 1522,
+    "slot": 6,
+    "variant": "000023_view1",
+    "boxes": 2,
+    "source_ids": [
+      4818,
+      4819
+    ],
+    "image": "data/campustaco_aug/images/train/000023_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000023_view1.txt",
+    "image_sha256": "a92fed7ee492a8747a5544eca41c8f19bfcd9b1a97b9eb8e44074558c01ad511",
+    "label_sha256": "a221fccbfe861c115752bc45838b894d026edd4b454b341f1ec16f2c2c5ccb4c"
+  },
+  {
+    "part": "train",
+    "parent": 1522,
+    "slot": 7,
+    "variant": "000023_view2",
+    "boxes": 2,
+    "source_ids": [
+      4818,
+      4819
+    ],
+    "image": "data/campustaco_aug/images/train/000023_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000023_view2.txt",
+    "image_sha256": "3bd0b1e30296837910e14f742d4f1a4836b80736e2d3244936a6a661c803f51c",
+    "label_sha256": "e7caeea0b194e2172fe18f09f68e536290f6e06af2a7b701bc29b9ffd17f00fa"
+  },
+  {
+    "part": "train",
+    "parent": 1523,
+    "slot": 0,
+    "variant": "000024_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4820,
+      4819
+    ],
+    "image": "data/campustaco_aug/images/train/000024_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000024_mix1.txt",
+    "image_sha256": "e96ab4edcdf587022d5c2c8658f819f3a3413998c6718ccfebf1ab8f297240b3",
+    "label_sha256": "e6122e83bb0e7632359ada01aa3376092d3532f6a11cd9b36f48efd28b116105"
+  },
+  {
+    "part": "train",
+    "parent": 1523,
+    "slot": 1,
+    "variant": "000024_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4820,
+      4812,
+      4814
+    ],
+    "image": "data/campustaco_aug/images/train/000024_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000024_mix2.txt",
+    "image_sha256": "a73d83f01126602f834600bd55caba422201203813d1d2d2c2781ad791e9ce73",
+    "label_sha256": "3f5045c8d0ea8df5fc5c1bc65e7b1336172b56ce2917800135a9cf6433b090ed"
+  },
+  {
+    "part": "train",
+    "parent": 1523,
+    "slot": 2,
+    "variant": "000024_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000024_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000024_neg.txt",
+    "image_sha256": "ffeff579cc48c62af0514a69c928d631249f450310cd10bb0a6c06f44ce1fe57",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1523,
+    "slot": 3,
+    "variant": "000024_orig",
+    "boxes": 1,
+    "source_ids": [
+      4820
+    ],
+    "image": "data/campustaco_aug/images/train/000024_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000024_orig.txt",
+    "image_sha256": "66d3d3cec2111885db677c153d5e48c6e14e9b1c78d85f4e172401c61b6d52e2",
+    "label_sha256": "ab4432ec58591bd4b5d1112024105ca6d309b476182172e160014124fde7ff1e"
+  },
+  {
+    "part": "train",
+    "parent": 1523,
+    "slot": 4,
+    "variant": "000024_orig",
+    "boxes": 1,
+    "source_ids": [
+      4820
+    ],
+    "image": "data/campustaco_aug/images/train/000024_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000024_orig.txt",
+    "image_sha256": "66d3d3cec2111885db677c153d5e48c6e14e9b1c78d85f4e172401c61b6d52e2",
+    "label_sha256": "ab4432ec58591bd4b5d1112024105ca6d309b476182172e160014124fde7ff1e"
+  },
+  {
+    "part": "train",
+    "parent": 1523,
+    "slot": 5,
+    "variant": "000024_orig",
+    "boxes": 1,
+    "source_ids": [
+      4820
+    ],
+    "image": "data/campustaco_aug/images/train/000024_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000024_orig.txt",
+    "image_sha256": "66d3d3cec2111885db677c153d5e48c6e14e9b1c78d85f4e172401c61b6d52e2",
+    "label_sha256": "ab4432ec58591bd4b5d1112024105ca6d309b476182172e160014124fde7ff1e"
+  },
+  {
+    "part": "train",
+    "parent": 1523,
+    "slot": 6,
+    "variant": "000024_view1",
+    "boxes": 1,
+    "source_ids": [
+      4820
+    ],
+    "image": "data/campustaco_aug/images/train/000024_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000024_view1.txt",
+    "image_sha256": "587bfd4fc89f5f688647cc16760b8b13d526595d2fe1172b06136cef92fcdb76",
+    "label_sha256": "d30c0504c08874cdfe56460990a218e725546f0a0eef2ada6c3e29d9fd0d01e8"
+  },
+  {
+    "part": "train",
+    "parent": 1523,
+    "slot": 7,
+    "variant": "000024_view2",
+    "boxes": 1,
+    "source_ids": [
+      4820
+    ],
+    "image": "data/campustaco_aug/images/train/000024_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000024_view2.txt",
+    "image_sha256": "a5ece45c635aff06a871369610df947b2affb00a098e82d03245d95932212711",
+    "label_sha256": "ef07902e242c1cba6cab1531a86004af405146fd606e3b550b474795228b7b97"
+  },
+  {
+    "part": "train",
+    "parent": 1524,
+    "slot": 0,
+    "variant": "000025_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4821,
+      4822
+    ],
+    "image": "data/campustaco_aug/images/train/000025_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000025_mix1.txt",
+    "image_sha256": "ed07e72245cad7d6310eec451cd8d2b55728673234b0d5d56ccd03d10cfa821f",
+    "label_sha256": "66b6444131bfb6cb89d0a6794d4f26ccedf3d5d061ec002cd20088d7422a2ea3"
+  },
+  {
+    "part": "train",
+    "parent": 1524,
+    "slot": 1,
+    "variant": "000025_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4821,
+      4817,
+      4815
+    ],
+    "image": "data/campustaco_aug/images/train/000025_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000025_mix2.txt",
+    "image_sha256": "64eba990a8fdee45b4727de00ccfa444fd9716e570eadf39b1b3eb9214576a32",
+    "label_sha256": "b812c001ffc90bfb4d85f5fcd020d2c6cdd0240d81d0047f251da227a4cbce68"
+  },
+  {
+    "part": "train",
+    "parent": 1524,
+    "slot": 2,
+    "variant": "000025_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000025_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000025_neg.txt",
+    "image_sha256": "8ca585f1668057fc908715ac065d1f51e5b520e9c7f0e8370637cfce4173ed58",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1524,
+    "slot": 3,
+    "variant": "000025_orig",
+    "boxes": 1,
+    "source_ids": [
+      4821
+    ],
+    "image": "data/campustaco_aug/images/train/000025_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000025_orig.txt",
+    "image_sha256": "86f913fbc0ad6b8f984cc5def2f58659f121cfeadcd7320e6c0cb68a9d497bd9",
+    "label_sha256": "6cddf3bbfa598cb0e00a28d3596ee68134c3ed490a68de7c443d08f642dd929d"
+  },
+  {
+    "part": "train",
+    "parent": 1524,
+    "slot": 4,
+    "variant": "000025_orig",
+    "boxes": 1,
+    "source_ids": [
+      4821
+    ],
+    "image": "data/campustaco_aug/images/train/000025_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000025_orig.txt",
+    "image_sha256": "86f913fbc0ad6b8f984cc5def2f58659f121cfeadcd7320e6c0cb68a9d497bd9",
+    "label_sha256": "6cddf3bbfa598cb0e00a28d3596ee68134c3ed490a68de7c443d08f642dd929d"
+  },
+  {
+    "part": "train",
+    "parent": 1524,
+    "slot": 5,
+    "variant": "000025_orig",
+    "boxes": 1,
+    "source_ids": [
+      4821
+    ],
+    "image": "data/campustaco_aug/images/train/000025_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000025_orig.txt",
+    "image_sha256": "86f913fbc0ad6b8f984cc5def2f58659f121cfeadcd7320e6c0cb68a9d497bd9",
+    "label_sha256": "6cddf3bbfa598cb0e00a28d3596ee68134c3ed490a68de7c443d08f642dd929d"
+  },
+  {
+    "part": "train",
+    "parent": 1524,
+    "slot": 6,
+    "variant": "000025_view1",
+    "boxes": 1,
+    "source_ids": [
+      4821
+    ],
+    "image": "data/campustaco_aug/images/train/000025_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000025_view1.txt",
+    "image_sha256": "dfbbafc5c0bc8a61db421370a532dcd3c934b4d811532804f10aecd15924151a",
+    "label_sha256": "47ce4cccbb892fd4820ee264b45c2c134a64eafc5f0a8854a6595f65f34f632b"
+  },
+  {
+    "part": "train",
+    "parent": 1524,
+    "slot": 7,
+    "variant": "000025_view2",
+    "boxes": 1,
+    "source_ids": [
+      4821
+    ],
+    "image": "data/campustaco_aug/images/train/000025_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000025_view2.txt",
+    "image_sha256": "27d178021b4959e39df9b7266fd19c2d635fc7867bcdba3a64a427d01098d020",
+    "label_sha256": "61d11fa36268561a356bcf6bd975d523130a2f21197ccfa9c815f07bff39b757"
+  },
+  {
+    "part": "train",
+    "parent": 1525,
+    "slot": 0,
+    "variant": "000026_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4822,
+      4817
+    ],
+    "image": "data/campustaco_aug/images/train/000026_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000026_mix1.txt",
+    "image_sha256": "28603900f281dbe5603797a7893430d9fd2347ee304efc89f168474536fb5495",
+    "label_sha256": "47e7388216e98fb69ee3356331545ce144b07f821f4788896a3bc280976acced"
+  },
+  {
+    "part": "train",
+    "parent": 1525,
+    "slot": 1,
+    "variant": "000026_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4822,
+      4813,
+      4820
+    ],
+    "image": "data/campustaco_aug/images/train/000026_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000026_mix2.txt",
+    "image_sha256": "71cf7c80259f6483b4791550869c61ad0fd4c9fb681c88805d209ee7023fbcaf",
+    "label_sha256": "b1e118f91d30b677fe7a78e38c51f69a6c15af888927dd8ba921746765ebcd4d"
+  },
+  {
+    "part": "train",
+    "parent": 1525,
+    "slot": 2,
+    "variant": "000026_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000026_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000026_neg.txt",
+    "image_sha256": "c2c9eae7e6451fe21e288a137f36104c8aa6a712cc409dc6e4f7f76aebc19ae0",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1525,
+    "slot": 3,
+    "variant": "000026_orig",
+    "boxes": 1,
+    "source_ids": [
+      4822
+    ],
+    "image": "data/campustaco_aug/images/train/000026_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000026_orig.txt",
+    "image_sha256": "0f3bbaf8b6394682f52b5fd9e316e2721b99a1f769f274b1e37c68ef6f8313a2",
+    "label_sha256": "92ca4b21e57e14bbabf50113f5d9576e8b0df45c1d3035761a7b993de3fcdaaa"
+  },
+  {
+    "part": "train",
+    "parent": 1525,
+    "slot": 4,
+    "variant": "000026_orig",
+    "boxes": 1,
+    "source_ids": [
+      4822
+    ],
+    "image": "data/campustaco_aug/images/train/000026_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000026_orig.txt",
+    "image_sha256": "0f3bbaf8b6394682f52b5fd9e316e2721b99a1f769f274b1e37c68ef6f8313a2",
+    "label_sha256": "92ca4b21e57e14bbabf50113f5d9576e8b0df45c1d3035761a7b993de3fcdaaa"
+  },
+  {
+    "part": "train",
+    "parent": 1525,
+    "slot": 5,
+    "variant": "000026_orig",
+    "boxes": 1,
+    "source_ids": [
+      4822
+    ],
+    "image": "data/campustaco_aug/images/train/000026_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000026_orig.txt",
+    "image_sha256": "0f3bbaf8b6394682f52b5fd9e316e2721b99a1f769f274b1e37c68ef6f8313a2",
+    "label_sha256": "92ca4b21e57e14bbabf50113f5d9576e8b0df45c1d3035761a7b993de3fcdaaa"
+  },
+  {
+    "part": "train",
+    "parent": 1525,
+    "slot": 6,
+    "variant": "000026_view1",
+    "boxes": 1,
+    "source_ids": [
+      4822
+    ],
+    "image": "data/campustaco_aug/images/train/000026_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000026_view1.txt",
+    "image_sha256": "ed8b63e8dc6fae8387aaa1b7c3558ccc75520523ea9c24bacbb9f048b456414b",
+    "label_sha256": "e904bb3ddb32dd2f38484b41670568fdd363548f0c802bc88f240a9f9f2cfca1"
+  },
+  {
+    "part": "train",
+    "parent": 1525,
+    "slot": 7,
+    "variant": "000026_view2",
+    "boxes": 1,
+    "source_ids": [
+      4822
+    ],
+    "image": "data/campustaco_aug/images/train/000026_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000026_view2.txt",
+    "image_sha256": "63cae8d8023e7f38c86b7ca6867f41aefeec3d76bf495f05893f30ce42dd88b9",
+    "label_sha256": "004bf46507f29e372cf1b45518e3e0e1d1e646a53818d78a149db19fd36c33c0"
+  },
+  {
+    "part": "train",
+    "parent": 1526,
+    "slot": 0,
+    "variant": "000027_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4823,
+      4811
+    ],
+    "image": "data/campustaco_aug/images/train/000027_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000027_mix1.txt",
+    "image_sha256": "439d8addcf2defe728f1c571368346725f771a0afa346781ef8d079d16bcb6b2",
+    "label_sha256": "c18bfd42a0aec4c58453be8f6b015e21f6936819ac05094d27cd29a79db52ac1"
+  },
+  {
+    "part": "train",
+    "parent": 1526,
+    "slot": 1,
+    "variant": "000027_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4823,
+      4815,
+      4818
+    ],
+    "image": "data/campustaco_aug/images/train/000027_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000027_mix2.txt",
+    "image_sha256": "965512d39a5ecfc54aaf4a750702c0ede313a42f636b8930770049b3d83c1ff9",
+    "label_sha256": "a70a32eeaf81be5fc71db8bb3abf116a8d0e48d621b9aa5200da334a533b977e"
+  },
+  {
+    "part": "train",
+    "parent": 1526,
+    "slot": 2,
+    "variant": "000027_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000027_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000027_neg.txt",
+    "image_sha256": "f64befa9bac3de857cb0bd882b253185a803e59a534b6742d2433a4c6fd0864a",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1526,
+    "slot": 3,
+    "variant": "000027_orig",
+    "boxes": 1,
+    "source_ids": [
+      4823
+    ],
+    "image": "data/campustaco_aug/images/train/000027_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000027_orig.txt",
+    "image_sha256": "382c0d4eb8848650ee87b6f37a499aa55817c1004b4230c8ba0af352b4f89980",
+    "label_sha256": "35c036fe1a70953dad58636912b121ab4caeb0c5655438618f4f07c5f178c62a"
+  },
+  {
+    "part": "train",
+    "parent": 1526,
+    "slot": 4,
+    "variant": "000027_orig",
+    "boxes": 1,
+    "source_ids": [
+      4823
+    ],
+    "image": "data/campustaco_aug/images/train/000027_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000027_orig.txt",
+    "image_sha256": "382c0d4eb8848650ee87b6f37a499aa55817c1004b4230c8ba0af352b4f89980",
+    "label_sha256": "35c036fe1a70953dad58636912b121ab4caeb0c5655438618f4f07c5f178c62a"
+  },
+  {
+    "part": "train",
+    "parent": 1526,
+    "slot": 5,
+    "variant": "000027_orig",
+    "boxes": 1,
+    "source_ids": [
+      4823
+    ],
+    "image": "data/campustaco_aug/images/train/000027_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000027_orig.txt",
+    "image_sha256": "382c0d4eb8848650ee87b6f37a499aa55817c1004b4230c8ba0af352b4f89980",
+    "label_sha256": "35c036fe1a70953dad58636912b121ab4caeb0c5655438618f4f07c5f178c62a"
+  },
+  {
+    "part": "train",
+    "parent": 1526,
+    "slot": 6,
+    "variant": "000027_view1",
+    "boxes": 1,
+    "source_ids": [
+      4823
+    ],
+    "image": "data/campustaco_aug/images/train/000027_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000027_view1.txt",
+    "image_sha256": "37c16e1cd62e2d30294d7e1206363cb68e18f5801e792f5a6b59f1ee171a96f3",
+    "label_sha256": "76ba69543cf7f97b4d26ae3ec84be4c233a70d0326a7eff31da43506d917e89e"
+  },
+  {
+    "part": "train",
+    "parent": 1526,
+    "slot": 7,
+    "variant": "000027_view2",
+    "boxes": 1,
+    "source_ids": [
+      4823
+    ],
+    "image": "data/campustaco_aug/images/train/000027_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000027_view2.txt",
+    "image_sha256": "2c5dfc417f30e47621098e508264b605d9a63f8a0b57c89f29d65ea55ec3f8fc",
+    "label_sha256": "698e1714f73e03d7598970493b43e165c4ceb6c82ba33c626c9ee527cebaaba5"
+  },
+  {
+    "part": "train",
+    "parent": 1527,
+    "slot": 0,
+    "variant": "000028_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4824,
+      4828
+    ],
+    "image": "data/campustaco_aug/images/train/000028_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000028_mix1.txt",
+    "image_sha256": "4a43eb5b480211b864e771ab637f761c90ad2cce9496d566272f15c314ed33f1",
+    "label_sha256": "8ea1b85dec055683b8b2322dda3c0a98e06e24b6e7d42c3bf0c7d8f4f024c545"
+  },
+  {
+    "part": "train",
+    "parent": 1527,
+    "slot": 1,
+    "variant": "000028_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4824,
+      4825,
+      4830
+    ],
+    "image": "data/campustaco_aug/images/train/000028_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000028_mix2.txt",
+    "image_sha256": "dfa485ca200a931d7ad34cb86d77142ca3be913138ffa018c7ab256ddf0fdcad",
+    "label_sha256": "f8265e451bd81a2a86d0dfa7e73fda46d14b6e672c06a4e3b75ea39c5ce3f513"
+  },
+  {
+    "part": "train",
+    "parent": 1527,
+    "slot": 2,
+    "variant": "000028_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000028_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000028_neg.txt",
+    "image_sha256": "da33a82f8dbf0280b2d58cc8f33718e16bb3397863afcb6bb7111c591b12e264",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1527,
+    "slot": 3,
+    "variant": "000028_orig",
+    "boxes": 1,
+    "source_ids": [
+      4824
+    ],
+    "image": "data/campustaco_aug/images/train/000028_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000028_orig.txt",
+    "image_sha256": "904258c6bdce5b18d63c60bed700d18300bf08f26d93faa9cef8882183596d05",
+    "label_sha256": "eee6b4f4814a4296f7ab8c554444f8962fcaf454fb0408987f10e224e080dec6"
+  },
+  {
+    "part": "train",
+    "parent": 1527,
+    "slot": 4,
+    "variant": "000028_orig",
+    "boxes": 1,
+    "source_ids": [
+      4824
+    ],
+    "image": "data/campustaco_aug/images/train/000028_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000028_orig.txt",
+    "image_sha256": "904258c6bdce5b18d63c60bed700d18300bf08f26d93faa9cef8882183596d05",
+    "label_sha256": "eee6b4f4814a4296f7ab8c554444f8962fcaf454fb0408987f10e224e080dec6"
+  },
+  {
+    "part": "train",
+    "parent": 1527,
+    "slot": 5,
+    "variant": "000028_orig",
+    "boxes": 1,
+    "source_ids": [
+      4824
+    ],
+    "image": "data/campustaco_aug/images/train/000028_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000028_orig.txt",
+    "image_sha256": "904258c6bdce5b18d63c60bed700d18300bf08f26d93faa9cef8882183596d05",
+    "label_sha256": "eee6b4f4814a4296f7ab8c554444f8962fcaf454fb0408987f10e224e080dec6"
+  },
+  {
+    "part": "train",
+    "parent": 1527,
+    "slot": 6,
+    "variant": "000028_view1",
+    "boxes": 1,
+    "source_ids": [
+      4824
+    ],
+    "image": "data/campustaco_aug/images/train/000028_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000028_view1.txt",
+    "image_sha256": "15960e2fb132e2516be821d7da7bcb16e4ab4f0b080ff2880808ec8cabded774",
+    "label_sha256": "96001620c1ead9221a927d531329a961cb91dcabd4eff302cdcabc7f81f8fcf7"
+  },
+  {
+    "part": "train",
+    "parent": 1527,
+    "slot": 7,
+    "variant": "000028_view2",
+    "boxes": 1,
+    "source_ids": [
+      4824
+    ],
+    "image": "data/campustaco_aug/images/train/000028_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000028_view2.txt",
+    "image_sha256": "1167b96a7f0e7e4f21d30c96854ec06a33004bc1d7570875e22f0235709696af",
+    "label_sha256": "64eebfb2d0a362542bfd19f66b4d9f6cd07f9b128066928add79680c5120acbd"
+  },
+  {
+    "part": "train",
+    "parent": 1528,
+    "slot": 0,
+    "variant": "000029_mix1",
+    "boxes": 3,
+    "source_ids": [
+      4825,
+      4826,
+      4829
+    ],
+    "image": "data/campustaco_aug/images/train/000029_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000029_mix1.txt",
+    "image_sha256": "d990540aa2c4019917a0be8eeb70c0d23775ea8bcabb5e926cfcc4166970a77f",
+    "label_sha256": "7f776fa148ef8098d8dfd2b4a63738d704278fb1a668c07b031749e1855a80c3"
+  },
+  {
+    "part": "train",
+    "parent": 1528,
+    "slot": 1,
+    "variant": "000029_mix2",
+    "boxes": 4,
+    "source_ids": [
+      4825,
+      4826,
+      4832,
+      4824
+    ],
+    "image": "data/campustaco_aug/images/train/000029_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000029_mix2.txt",
+    "image_sha256": "ffeacff001b90c4951c9e32610a9b2b6e17d4b78dcb41045c158c390daa307b1",
+    "label_sha256": "46339f218b5b7a57dfedf5332d2575e00e5b802486c15f78c7c3af8c881444cc"
+  },
+  {
+    "part": "train",
+    "parent": 1528,
+    "slot": 2,
+    "variant": "000029_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000029_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000029_neg.txt",
+    "image_sha256": "fd3804df2c2c65547e18fd5c905cf49b046a35c783cd750be1c9ef99f1a77e19",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1528,
+    "slot": 3,
+    "variant": "000029_orig",
+    "boxes": 2,
+    "source_ids": [
+      4825,
+      4826
+    ],
+    "image": "data/campustaco_aug/images/train/000029_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000029_orig.txt",
+    "image_sha256": "79d8839f61911b83253ba3b8d361aebafb2120bc90e6a6d5780b23812bfb26bc",
+    "label_sha256": "0a325469dda127248ce998d38fcfa1b984f5faa925649f97640746fc45d9ffa0"
+  },
+  {
+    "part": "train",
+    "parent": 1528,
+    "slot": 4,
+    "variant": "000029_orig",
+    "boxes": 2,
+    "source_ids": [
+      4825,
+      4826
+    ],
+    "image": "data/campustaco_aug/images/train/000029_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000029_orig.txt",
+    "image_sha256": "79d8839f61911b83253ba3b8d361aebafb2120bc90e6a6d5780b23812bfb26bc",
+    "label_sha256": "0a325469dda127248ce998d38fcfa1b984f5faa925649f97640746fc45d9ffa0"
+  },
+  {
+    "part": "train",
+    "parent": 1528,
+    "slot": 5,
+    "variant": "000029_orig",
+    "boxes": 2,
+    "source_ids": [
+      4825,
+      4826
+    ],
+    "image": "data/campustaco_aug/images/train/000029_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000029_orig.txt",
+    "image_sha256": "79d8839f61911b83253ba3b8d361aebafb2120bc90e6a6d5780b23812bfb26bc",
+    "label_sha256": "0a325469dda127248ce998d38fcfa1b984f5faa925649f97640746fc45d9ffa0"
+  },
+  {
+    "part": "train",
+    "parent": 1528,
+    "slot": 6,
+    "variant": "000029_view1",
+    "boxes": 2,
+    "source_ids": [
+      4825,
+      4826
+    ],
+    "image": "data/campustaco_aug/images/train/000029_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000029_view1.txt",
+    "image_sha256": "10a289c12f074daa98010c541bb243a82529f2091cd6fca2c41af31c48f37746",
+    "label_sha256": "6b5ef3edc2fdc13f3587a6d7be8a823ae4e6a4519b3622d218a0b533eb010b91"
+  },
+  {
+    "part": "train",
+    "parent": 1528,
+    "slot": 7,
+    "variant": "000029_view2",
+    "boxes": 2,
+    "source_ids": [
+      4825,
+      4826
+    ],
+    "image": "data/campustaco_aug/images/train/000029_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000029_view2.txt",
+    "image_sha256": "fe7e71f1c6a08456fd3c9cbe6cb567fe8951dca2b4885b706fa0eca4ae68c7d7",
+    "label_sha256": "ee826ed80b615668a62e654e4d1d8f73dedb96cfa68ccb5fc25df7bd9a83c40b"
+  },
+  {
+    "part": "train",
+    "parent": 1529,
+    "slot": 0,
+    "variant": "000030_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4827,
+      4830
+    ],
+    "image": "data/campustaco_aug/images/train/000030_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000030_mix1.txt",
+    "image_sha256": "3a6688b30cde0377c682543afceae6d712738ba83b86f3d73b964130eefcb829",
+    "label_sha256": "78d17967733f0ab84b89d3350dddb70bd1d0293da352de6c408975ddeeae25c2"
+  },
+  {
+    "part": "train",
+    "parent": 1529,
+    "slot": 1,
+    "variant": "000030_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4827,
+      4828,
+      4824
+    ],
+    "image": "data/campustaco_aug/images/train/000030_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000030_mix2.txt",
+    "image_sha256": "a461160176269854d63d58dea19d8ab20e8d54693839fa7c9accd2a1fc623dc4",
+    "label_sha256": "e0cc397104fb77a008b68a77b07af1ae8c9fe7015d61aeee223403e1ba6c83fe"
+  },
+  {
+    "part": "train",
+    "parent": 1529,
+    "slot": 2,
+    "variant": "000030_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000030_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000030_neg.txt",
+    "image_sha256": "0d5a3d23b231891ef75d134af79e928b855bbd46737fb6e158fe57e45dce30c5",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1529,
+    "slot": 3,
+    "variant": "000030_orig",
+    "boxes": 1,
+    "source_ids": [
+      4827
+    ],
+    "image": "data/campustaco_aug/images/train/000030_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000030_orig.txt",
+    "image_sha256": "218e17c4f9f467a5ae8915cf7cbf3bbbd1f35a488f77039b999f613b9660d3c0",
+    "label_sha256": "4b08119d4d46864e7f6c742f0c39d91b6e629fc56fbfd38f7be3e61326072f25"
+  },
+  {
+    "part": "train",
+    "parent": 1529,
+    "slot": 4,
+    "variant": "000030_orig",
+    "boxes": 1,
+    "source_ids": [
+      4827
+    ],
+    "image": "data/campustaco_aug/images/train/000030_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000030_orig.txt",
+    "image_sha256": "218e17c4f9f467a5ae8915cf7cbf3bbbd1f35a488f77039b999f613b9660d3c0",
+    "label_sha256": "4b08119d4d46864e7f6c742f0c39d91b6e629fc56fbfd38f7be3e61326072f25"
+  },
+  {
+    "part": "train",
+    "parent": 1529,
+    "slot": 5,
+    "variant": "000030_orig",
+    "boxes": 1,
+    "source_ids": [
+      4827
+    ],
+    "image": "data/campustaco_aug/images/train/000030_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000030_orig.txt",
+    "image_sha256": "218e17c4f9f467a5ae8915cf7cbf3bbbd1f35a488f77039b999f613b9660d3c0",
+    "label_sha256": "4b08119d4d46864e7f6c742f0c39d91b6e629fc56fbfd38f7be3e61326072f25"
+  },
+  {
+    "part": "train",
+    "parent": 1529,
+    "slot": 6,
+    "variant": "000030_view1",
+    "boxes": 1,
+    "source_ids": [
+      4827
+    ],
+    "image": "data/campustaco_aug/images/train/000030_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000030_view1.txt",
+    "image_sha256": "39b58a616c3959d14f6c46f8166df2082cab06335b4fac01c890fa848f30a53c",
+    "label_sha256": "3c47f5acdb075e7c85b12e4d09d9cb5087fd5f17880d5688f42f3ff39f53eed1"
+  },
+  {
+    "part": "train",
+    "parent": 1529,
+    "slot": 7,
+    "variant": "000030_view2",
+    "boxes": 1,
+    "source_ids": [
+      4827
+    ],
+    "image": "data/campustaco_aug/images/train/000030_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000030_view2.txt",
+    "image_sha256": "cd0a7a6846d0416634b1b9c8995e817f8aa8e96244c17936ba28f589496c811b",
+    "label_sha256": "3f88abd752d753f37fcc866f8af8c9b277d7e442718fb173ee93de17fe356bcc"
+  },
+  {
+    "part": "train",
+    "parent": 1530,
+    "slot": 0,
+    "variant": "000031_mix1",
+    "boxes": 3,
+    "source_ids": [
+      4828,
+      4829,
+      4826
+    ],
+    "image": "data/campustaco_aug/images/train/000031_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000031_mix1.txt",
+    "image_sha256": "1fecd61f9d2f9fd2e284d50e5b33bc47cb4c14df51710c6cdbf7b3c98edf0dc4",
+    "label_sha256": "6ead0deb5244e364ac619132edbdff4ec5b476a79c22cc16c1055c836ef4c304"
+  },
+  {
+    "part": "train",
+    "parent": 1530,
+    "slot": 1,
+    "variant": "000031_mix2",
+    "boxes": 4,
+    "source_ids": [
+      4828,
+      4829,
+      4830,
+      4824
+    ],
+    "image": "data/campustaco_aug/images/train/000031_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000031_mix2.txt",
+    "image_sha256": "a8b6f94fc41fe28f13451ef5aad8fc195ed1839e18bd665ab227382072f5bf93",
+    "label_sha256": "7e765af86cd2dc1ecb87ea03ea1e3ce7b29885b2f838c32b5113c462020db69f"
+  },
+  {
+    "part": "train",
+    "parent": 1530,
+    "slot": 2,
+    "variant": "000031_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000031_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000031_neg.txt",
+    "image_sha256": "9266224a740ca50438bc13b66705da219fb78af41e95c156b0c425784ec2a919",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1530,
+    "slot": 3,
+    "variant": "000031_orig",
+    "boxes": 2,
+    "source_ids": [
+      4828,
+      4829
+    ],
+    "image": "data/campustaco_aug/images/train/000031_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000031_orig.txt",
+    "image_sha256": "ce4fbd4749d1cd7d00a4d69f359ae3aad4036bcb8809c74f6e1709de023d1720",
+    "label_sha256": "6fb1eb5b8be4d697c3349c919b0146adef47a5848632cfd57c4aef70f297740d"
+  },
+  {
+    "part": "train",
+    "parent": 1530,
+    "slot": 4,
+    "variant": "000031_orig",
+    "boxes": 2,
+    "source_ids": [
+      4828,
+      4829
+    ],
+    "image": "data/campustaco_aug/images/train/000031_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000031_orig.txt",
+    "image_sha256": "ce4fbd4749d1cd7d00a4d69f359ae3aad4036bcb8809c74f6e1709de023d1720",
+    "label_sha256": "6fb1eb5b8be4d697c3349c919b0146adef47a5848632cfd57c4aef70f297740d"
+  },
+  {
+    "part": "train",
+    "parent": 1530,
+    "slot": 5,
+    "variant": "000031_orig",
+    "boxes": 2,
+    "source_ids": [
+      4828,
+      4829
+    ],
+    "image": "data/campustaco_aug/images/train/000031_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000031_orig.txt",
+    "image_sha256": "ce4fbd4749d1cd7d00a4d69f359ae3aad4036bcb8809c74f6e1709de023d1720",
+    "label_sha256": "6fb1eb5b8be4d697c3349c919b0146adef47a5848632cfd57c4aef70f297740d"
+  },
+  {
+    "part": "train",
+    "parent": 1530,
+    "slot": 6,
+    "variant": "000031_view1",
+    "boxes": 2,
+    "source_ids": [
+      4828,
+      4829
+    ],
+    "image": "data/campustaco_aug/images/train/000031_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000031_view1.txt",
+    "image_sha256": "398c87b420ecab8a46ed9762a48964322b026bbfaa3f80c50c44f728c8a553b1",
+    "label_sha256": "5bafea84ab0f7e498169e38aa4547ccd22ebe2cb84e80c7b9e4254c1a0ed6619"
+  },
+  {
+    "part": "train",
+    "parent": 1530,
+    "slot": 7,
+    "variant": "000031_view2",
+    "boxes": 2,
+    "source_ids": [
+      4828,
+      4829
+    ],
+    "image": "data/campustaco_aug/images/train/000031_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000031_view2.txt",
+    "image_sha256": "3c2d311fdb6a9a5e8ffad0944ef2319f6e798fd660570402a29a829a942b98da",
+    "label_sha256": "1a57ae6e1793b0c7e7f783fb4f8786e4b4eb589fa36cd2e79d45302f95c28792"
+  },
+  {
+    "part": "train",
+    "parent": 1531,
+    "slot": 0,
+    "variant": "000032_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4830,
+      4825
+    ],
+    "image": "data/campustaco_aug/images/train/000032_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000032_mix1.txt",
+    "image_sha256": "ba442f0d59d8fbeeb6bed94319c05ed3810e717f39b29af40e74053abc2d610d",
+    "label_sha256": "08957b2b9f54fe57f84b20615a25b690cf70baf659ebd1ff45ab28e4317e8e19"
+  },
+  {
+    "part": "train",
+    "parent": 1531,
+    "slot": 1,
+    "variant": "000032_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4830,
+      4833,
+      4832
+    ],
+    "image": "data/campustaco_aug/images/train/000032_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000032_mix2.txt",
+    "image_sha256": "0b292a3e15cee0cdfe86ed0bd20a47c7d9d0dd7b60a498c2dbfc9de60c2e2f1e",
+    "label_sha256": "4880fde3c69380d6ae7322e01468d640f28fea78028cd33d46c1c9b517ca1727"
+  },
+  {
+    "part": "train",
+    "parent": 1531,
+    "slot": 2,
+    "variant": "000032_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000032_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000032_neg.txt",
+    "image_sha256": "a89d930725f360a30308afb725061d978eb1ce7bfe1d3e0fa686730088af74fa",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1531,
+    "slot": 3,
+    "variant": "000032_orig",
+    "boxes": 1,
+    "source_ids": [
+      4830
+    ],
+    "image": "data/campustaco_aug/images/train/000032_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000032_orig.txt",
+    "image_sha256": "f80527585eb8a446a6c098474ba711c0293d3c50c2595a37f30e134d4f1cd5fc",
+    "label_sha256": "8a097c7c52c41b85a88efdf462133d91381f70ebd127695fa726535a1f76e26e"
+  },
+  {
+    "part": "train",
+    "parent": 1531,
+    "slot": 4,
+    "variant": "000032_orig",
+    "boxes": 1,
+    "source_ids": [
+      4830
+    ],
+    "image": "data/campustaco_aug/images/train/000032_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000032_orig.txt",
+    "image_sha256": "f80527585eb8a446a6c098474ba711c0293d3c50c2595a37f30e134d4f1cd5fc",
+    "label_sha256": "8a097c7c52c41b85a88efdf462133d91381f70ebd127695fa726535a1f76e26e"
+  },
+  {
+    "part": "train",
+    "parent": 1531,
+    "slot": 5,
+    "variant": "000032_orig",
+    "boxes": 1,
+    "source_ids": [
+      4830
+    ],
+    "image": "data/campustaco_aug/images/train/000032_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000032_orig.txt",
+    "image_sha256": "f80527585eb8a446a6c098474ba711c0293d3c50c2595a37f30e134d4f1cd5fc",
+    "label_sha256": "8a097c7c52c41b85a88efdf462133d91381f70ebd127695fa726535a1f76e26e"
+  },
+  {
+    "part": "train",
+    "parent": 1531,
+    "slot": 6,
+    "variant": "000032_view1",
+    "boxes": 1,
+    "source_ids": [
+      4830
+    ],
+    "image": "data/campustaco_aug/images/train/000032_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000032_view1.txt",
+    "image_sha256": "14404c14a9d3e053f670f8de5d0e2343eb57e9ecef1b06cde2b90ad9be2a93b1",
+    "label_sha256": "e3fbd78eb2f43c8d109f81a1b3566db954c95a438d5ea42481b78346bc3bc9ad"
+  },
+  {
+    "part": "train",
+    "parent": 1531,
+    "slot": 7,
+    "variant": "000032_view2",
+    "boxes": 1,
+    "source_ids": [
+      4830
+    ],
+    "image": "data/campustaco_aug/images/train/000032_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000032_view2.txt",
+    "image_sha256": "54aad989fd5464a7a0a35639fa92da523417428db60a37ec9601bbd45d13444f",
+    "label_sha256": "19a882cb17f9209f007599ddca255576892202cd322c7cb69931357a5eccdb9c"
+  },
+  {
+    "part": "train",
+    "parent": 1532,
+    "slot": 0,
+    "variant": "000033_mix1",
+    "boxes": 2,
+    "source_ids": [
+      4831,
+      4829
+    ],
+    "image": "data/campustaco_aug/images/train/000033_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000033_mix1.txt",
+    "image_sha256": "4b59f6ac60eb3641598c8d33d1c9327a2168a0f6e53dc27c4852e59375d8715a",
+    "label_sha256": "b47381679beed7b0dd607f005b4d2cac272cd6f728815c5c8e986085e87ea6dd"
+  },
+  {
+    "part": "train",
+    "parent": 1532,
+    "slot": 1,
+    "variant": "000033_mix2",
+    "boxes": 3,
+    "source_ids": [
+      4831,
+      4830,
+      4824
+    ],
+    "image": "data/campustaco_aug/images/train/000033_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000033_mix2.txt",
+    "image_sha256": "d7644cf407bdc3cf7d8e8b9908b24582afde4c8e8203b6b2741e1f41db132315",
+    "label_sha256": "6ad9d2f904860854682c8f21e89a46b6379f2da89c9454d036cff61c88823013"
+  },
+  {
+    "part": "train",
+    "parent": 1532,
+    "slot": 2,
+    "variant": "000033_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000033_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000033_neg.txt",
+    "image_sha256": "dcc39b87f63ef199042b61f761c9eb5cc96b772e21980bbd765cd26e2c54a3cf",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1532,
+    "slot": 3,
+    "variant": "000033_orig",
+    "boxes": 1,
+    "source_ids": [
+      4831
+    ],
+    "image": "data/campustaco_aug/images/train/000033_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000033_orig.txt",
+    "image_sha256": "58318e4075ae656aa35c1a3e65da602b64b300715107320adfba3ceed1e20b00",
+    "label_sha256": "264cfaf251ca81bc5eb358b0ed57a043ab7a31fe19e25c277a98d3361c6ff157"
+  },
+  {
+    "part": "train",
+    "parent": 1532,
+    "slot": 4,
+    "variant": "000033_orig",
+    "boxes": 1,
+    "source_ids": [
+      4831
+    ],
+    "image": "data/campustaco_aug/images/train/000033_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000033_orig.txt",
+    "image_sha256": "58318e4075ae656aa35c1a3e65da602b64b300715107320adfba3ceed1e20b00",
+    "label_sha256": "264cfaf251ca81bc5eb358b0ed57a043ab7a31fe19e25c277a98d3361c6ff157"
+  },
+  {
+    "part": "train",
+    "parent": 1532,
+    "slot": 5,
+    "variant": "000033_orig",
+    "boxes": 1,
+    "source_ids": [
+      4831
+    ],
+    "image": "data/campustaco_aug/images/train/000033_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000033_orig.txt",
+    "image_sha256": "58318e4075ae656aa35c1a3e65da602b64b300715107320adfba3ceed1e20b00",
+    "label_sha256": "264cfaf251ca81bc5eb358b0ed57a043ab7a31fe19e25c277a98d3361c6ff157"
+  },
+  {
+    "part": "train",
+    "parent": 1532,
+    "slot": 6,
+    "variant": "000033_view1",
+    "boxes": 1,
+    "source_ids": [
+      4831
+    ],
+    "image": "data/campustaco_aug/images/train/000033_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000033_view1.txt",
+    "image_sha256": "f3698e3ff779377454c85c0381946c99545ccfa3dd98cf16e5dfeca1a7d5ccdf",
+    "label_sha256": "38d2587f0fef5b125e2f6c1f1d0b2bc4a9159f51d152adac0a1ea648b1423d9b"
+  },
+  {
+    "part": "train",
+    "parent": 1532,
+    "slot": 7,
+    "variant": "000033_view2",
+    "boxes": 1,
+    "source_ids": [
+      4831
+    ],
+    "image": "data/campustaco_aug/images/train/000033_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000033_view2.txt",
+    "image_sha256": "bb12d379bd19d9d511dc9082233c6f780bac558d8b7ab5967ff467f7fb4c0378",
+    "label_sha256": "bfc282344f7316bf4bd8b25361b787158de8285bfbd620936012eb318e892029"
+  },
+  {
+    "part": "train",
+    "parent": 1533,
+    "slot": 0,
+    "variant": "000034_mix1",
+    "boxes": 3,
+    "source_ids": [
+      4832,
+      4833,
+      4829
+    ],
+    "image": "data/campustaco_aug/images/train/000034_mix1.jpg",
+    "label": "data/campustaco_aug/labels/train/000034_mix1.txt",
+    "image_sha256": "a51fc6cd47e4a5bc1b9288511b2b114eb4d0cd168604a41d89b806504fdda161",
+    "label_sha256": "2d43eae847c79c4bfa345adb0825ac19d3525c7d4be1693eea2c05331aaf03f2"
+  },
+  {
+    "part": "train",
+    "parent": 1533,
+    "slot": 1,
+    "variant": "000034_mix2",
+    "boxes": 4,
+    "source_ids": [
+      4832,
+      4833,
+      4828,
+      4831
+    ],
+    "image": "data/campustaco_aug/images/train/000034_mix2.jpg",
+    "label": "data/campustaco_aug/labels/train/000034_mix2.txt",
+    "image_sha256": "9a0d5e6be6c47b4c0a1b3bf96f98327b53d6ce8b346cc140738e66465155bd8d",
+    "label_sha256": "ad93fbdf61ce4e9229562395b2385a138136f5182721626c9c37d980c8f29602"
+  },
+  {
+    "part": "train",
+    "parent": 1533,
+    "slot": 2,
+    "variant": "000034_neg",
+    "boxes": 0,
+    "source_ids": [],
+    "image": "data/campustaco_aug/images/train/000034_neg.jpg",
+    "label": "data/campustaco_aug/labels/train/000034_neg.txt",
+    "image_sha256": "22533e4666555558e4dff140da7bd389ccd3d1943ea57cda6062e03dc6dee6d1",
+    "label_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "part": "train",
+    "parent": 1533,
+    "slot": 3,
+    "variant": "000034_orig",
+    "boxes": 2,
+    "source_ids": [
+      4832,
+      4833
+    ],
+    "image": "data/campustaco_aug/images/train/000034_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000034_orig.txt",
+    "image_sha256": "333304bc075d4b2a15276957ca5d52b61a019400af251f7a4387b3f4fa0a1f5a",
+    "label_sha256": "09c1eb18a08ee2ee53fa0010ceaac9886cd97f0a4b133e08db99bbb743f2621a"
+  },
+  {
+    "part": "train",
+    "parent": 1533,
+    "slot": 4,
+    "variant": "000034_orig",
+    "boxes": 2,
+    "source_ids": [
+      4832,
+      4833
+    ],
+    "image": "data/campustaco_aug/images/train/000034_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000034_orig.txt",
+    "image_sha256": "333304bc075d4b2a15276957ca5d52b61a019400af251f7a4387b3f4fa0a1f5a",
+    "label_sha256": "09c1eb18a08ee2ee53fa0010ceaac9886cd97f0a4b133e08db99bbb743f2621a"
+  },
+  {
+    "part": "train",
+    "parent": 1533,
+    "slot": 5,
+    "variant": "000034_orig",
+    "boxes": 2,
+    "source_ids": [
+      4832,
+      4833
+    ],
+    "image": "data/campustaco_aug/images/train/000034_orig.jpg",
+    "label": "data/campustaco_aug/labels/train/000034_orig.txt",
+    "image_sha256": "333304bc075d4b2a15276957ca5d52b61a019400af251f7a4387b3f4fa0a1f5a",
+    "label_sha256": "09c1eb18a08ee2ee53fa0010ceaac9886cd97f0a4b133e08db99bbb743f2621a"
+  },
+  {
+    "part": "train",
+    "parent": 1533,
+    "slot": 6,
+    "variant": "000034_view1",
+    "boxes": 2,
+    "source_ids": [
+      4832,
+      4833
+    ],
+    "image": "data/campustaco_aug/images/train/000034_view1.jpg",
+    "label": "data/campustaco_aug/labels/train/000034_view1.txt",
+    "image_sha256": "26b99e643a52c6cb875eef5a609b1fd839361a5e3fbffc08ed367e7bb324e5c1",
+    "label_sha256": "a4db1911922cfa86eaa65345712be1ba7bd65cb7057c5e5f241cbeafead4c77d"
+  },
+  {
+    "part": "train",
+    "parent": 1533,
+    "slot": 7,
+    "variant": "000034_view2",
+    "boxes": 2,
+    "source_ids": [
+      4832,
+      4833
+    ],
+    "image": "data/campustaco_aug/images/train/000034_view2.jpg",
+    "label": "data/campustaco_aug/labels/train/000034_view2.txt",
+    "image_sha256": "c64b72275da18f05b93a2242902527011f897d9f5595b321aa756c8689bb0a9b",
+    "label_sha256": "e197d1c5ff154d4abab1c2c8cbb545a3571b4fae2336a987b353a654aec09472"
+  }
+]
