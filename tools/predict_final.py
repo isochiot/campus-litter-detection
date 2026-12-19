@@ -1,6 +1,7 @@
 """E5 paired predictions, from decoded images, with single-image latency measurements."""
 
 import argparse
+import gc
 import hashlib
 import json
 import os
@@ -17,12 +18,7 @@ OUT = RESULTS / "final"
 # Every row fixes the checkpoint, dataset, inference resolution and tiling.
 CASES = {
     "source": ("source", "e5_1", 640, False),
-    "control": ("control", "e5_1", 640, False),
-    "up": ("control", "e5_1", 1280, False),
     "high": ("high", "e5_1", 1280, False),
-    "tta": ("high", "e5_1", 1280, False),
-    "down": ("high", "e5_1", 640, False),
-    "p2": ("p2", "e5_1", 640, False),
     "ten": ("ten", "e5_10", 640, False),
     "transfer": ("source", "campus", 640, False),
     "transfer_tile": ("source", "campus", 640, True),
@@ -100,9 +96,13 @@ def infer(case, device, *, config=None, out=OUT, weight=None, half=False):
     job, dataset, size, sliced = config or CASES[case]
     ds = ROOT / "data" / dataset
     weight = weight or RUNS / "final" / job / "weights/best.pt"
+    # Ultralytics predictors can retain the previous model through reference cycles.
+    # Release them before measuring the next checkpoint's peak allocated memory.
+    if device != "cpu":
+        gc.collect()
     model = YOLO(str(weight))
     cuda = device != "cpu"
-    augment = case == "tta" or case.endswith("_tta")
+    augment = case.endswith("_tta")
     info = {
         "weights": str(weight.relative_to(ROOT)),
         "sha256": hashlib.sha256(weight.read_bytes()).hexdigest(),

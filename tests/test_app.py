@@ -84,6 +84,12 @@ class AppTests(unittest.TestCase):
             with patch("app.EXTENDED_CONFIG", config), patch("app.CAMPUS_WEIGHTS", repeat):
                 _, extended = parse_options(["--extended"])
                 self.assertNotIn("本校微调", extended)
+                settings["broad"] = str(root / "missing.pt")
+                config.write_text(json.dumps(settings))
+                _, default = parse_options([])
+                self.assertEqual(default["单类检测"], extended["单类检测"])
+                self.assertNotIn("六类识别", default)
+                config.write_text(json.dumps({**settings, "broad": str(e9)}))
                 with self.assertRaisesRegex(FileNotFoundError, "repeat"):
                     parse_options(["--campustaco"])
                 repeat.touch()

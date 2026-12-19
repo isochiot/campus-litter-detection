@@ -1,19 +1,6 @@
 #!/usr/bin/env python3
 """Convert TACO's COCO annotations into a YOLO detection dataset.
 
-Handles the two things that bite you on TACO specifically:
-
-1. Grouped splitting. TACO was photographed in sessions; consecutive file
-   numbers inside a batch are often near-duplicates of the same item. A random
-   per-image split leaks those across train/val and inflates mAP. Images are
-   therefore grouped by (batch, stem // group_size) and each group lands
-   entirely in one split.
-
-2. Source scaling. Annotation boxes are in original-image pixel space. When
-   --source thumb640 is used the images are 640px on the long side, so boxes
-   are rescaled using the *actual* decoded thumbnail dimensions rather than an
-   assumed factor.
-
 Outputs (under --out):
     images/{train,val,test}/*.jpg
     labels/{train,val,test}/*.txt
@@ -22,19 +9,17 @@ Outputs (under --out):
     gt_coco_{split}.json  COCO ground truth for evaluation
 
 Example:
-    python tools/taco2yolo.py --source thumb640x --map map_1 --out data/yolo_1cls_full --reuse-split configs/splits/full.json
+    python tools/taco2yolo.py --source upright1280 --map map_1 --out data/e5_1 --reuse-split configs/splits/full.json
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
-import random
 import shutil
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 
 from PIL import Image
 
@@ -59,20 +44,11 @@ def load_class_map(path: os.PathLike) -> dict[str, str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--annotations", default=ANNOTATIONS)
-    ap.add_argument("--source", default="thumb640",
-                    help="subdirectory under data/ holding the images: thumb640 | thumb640x | orig")
+    ap.add_argument("--source", default="upright1280",
+                    help="subdirectory under data/ holding the images: upright1280 | orig")
     ap.add_argument("--map", default="map_1", help="map_1 | map_10 | path to a csv")
-    ap.add_argument("--out", default="data/yolo_1cls")
-    ap.add_argument("--split", default="0.70,0.15,0.15", help="train,val,test ratios")
-    ap.add_argument("--group-size", type=int, default=10, help="consecutive file numbers treated as one capture group")
-    ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument(
-        "--reuse-split",
-        default=None,
-        help="path to an existing split.json; keeps every already-assigned capture group in its "
-        "original split and only slots new images in, so previously trained models remain valid "
-        "to evaluate on the new test set",
-    )
+    ap.add_argument("--out", default="data/e5_1")
+    ap.add_argument("--reuse-split", default="configs/splits/full.json", help="frozen capture-group split")
     args = ap.parse_args()
 
     out_dir = ROOT / args.out
@@ -131,42 +107,16 @@ def main() -> int:
         batch = im["file_name"].split("/")[0]
         stem = os.path.splitext(os.path.basename(im["file_name"]))[0]
         digits = "".join(ch for ch in stem if ch.isdigit()) or "0"
-        groups[(batch, int(digits) // args.group_size)].append(im["id"])
+        groups[(batch, int(digits) // 10)].append(im["id"])
 
-    ratios = [float(x) for x in args.split.split(",")]
-    total_groups = len(groups)
-    split_of: dict[int, str] = {}
-
-    if args.reuse_split:
-        reuse_path = ROOT / args.reuse_split
-        with open(reuse_path, "r", encoding="utf-8") as f:
-            old = json.load(f)
-        old_split = {int(k): v for k, v in old["split_of"].items()}
-        group_to_split: dict[tuple, str] = {}
-        for gk, ids in groups.items():
-            votes = Counter(old_split[i] for i in ids if i in old_split)
-            if votes:
-                group_to_split[gk] = votes.most_common(1)[0][0]
-        # Groups made up entirely of newly-available images get a deterministic
-        # hash-based assignment so repeated runs stay identical.
-        for gk in sorted(groups, key=str):
-            if gk in group_to_split:
-                continue
-            h = int(hashlib.md5(repr(gk).encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
-            group_to_split[gk] = ("train" if h < ratios[0]
-                                  else ("val" if h < ratios[0] + ratios[1] else "test"))
-        for gk, ids in groups.items():
-            for img_id in ids:
-                split_of[img_id] = group_to_split[gk]
-    else:
-        group_keys = sorted(groups.keys())
-        random.Random(args.seed).shuffle(group_keys)
-        n_train = int(total_groups * ratios[0])
-        n_val = int(total_groups * ratios[1])
-        for i, key in enumerate(group_keys):
-            part = "train" if i < n_train else ("val" if i < n_train + n_val else "test")
-            for img_id in groups[key]:
-                split_of[img_id] = part
+    frozen = json.loads((ROOT / args.reuse_split).read_text())
+    split_of = {}
+    for ids in groups.values():
+        parts = {frozen["split_of"][str(i)] for i in ids}
+        if len(parts) != 1 or not parts <= {"train", "val", "test"}:
+            ap.error(f"Invalid or overlapping capture group: {ids}")
+        part = parts.pop()
+        split_of.update((i, part) for i in ids)
 
     for part in ("train", "val", "test"):
         os.makedirs(os.path.join(out_dir, "images", part), exist_ok=True)
@@ -247,7 +197,7 @@ def main() -> int:
     with open(os.path.join(out_dir, "split.json"), "w", encoding="utf-8") as f:
         json.dump({"split_of": {str(k): v for k, v in split_of.items()},
                    "source": args.source, "map": os.path.basename(map_arg),
-                   "classes": ordered, "seed": args.seed, "group_size": args.group_size}, f, indent=1)
+                   "classes": ordered, "seed": frozen.get("seed", 0), "group_size": 10}, f, indent=1)
 
     yaml_path = os.path.join(out_dir, "data.yaml")
     with open(yaml_path, "w", encoding="utf-8") as f:
@@ -258,7 +208,7 @@ def main() -> int:
             f.write(f"  {i}: {n}\n")
 
     print(f"source={args.source}  map={os.path.basename(map_arg)}  classes={len(ordered)}:{ordered}")
-    print(f"可用图片 {len(usable)}  缺失 {missing}  采集组 {total_groups}  实例 {ann_counter}")
+    print(f"可用图片 {len(usable)}  缺失 {missing}  采集组 {len(groups)}  实例 {ann_counter}")
     print(f"丢弃（映射表无此类别） {sum(dropped.values())} 个实例；无标注图 {skipped_no_label} 张")
     for part in ("train", "val", "test"):
         s = stats[part]

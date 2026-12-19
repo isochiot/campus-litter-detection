@@ -1,3 +1,0 @@
-For High, both rules choose $t_s=0.275$. Lowering the other threshold to 0.20 increases total recall by 0.016 but leaves small recall unchanged and adds 0.15 false positives per image. Size-dependent thresholds sometimes help F1 on HAIDA, with the clearest change for Adapt. They do not recover additional small items in any pair in Table~\ref{tab:thresholds}.
-
-As a sensitivity check, we relaxed the budget and chose the highest global threshold with validation \rs{} above 0.30 for High. At 0.175, validation \rs{} was 0.311 and test \rs{} was 0.258. The more permissive score of 0.05 gives test \rs{} of 0.408 at a cost of 4.51 false positives per image. A recall target without an associated review budget is therefore ambiguous.

@@ -1,11 +1,7 @@
-# Python 3.10+ · install the PyTorch build for your device first if needed.
-torch>=2.0
-torchvision>=0.15
-ultralytics>=8.4,<9
-pycocotools>=2.0.7
-sahi>=0.11
-requests>=2.28
-Pillow>=9.2
-numpy>=1.24
-matplotlib>=3.7
-scipy>=1.10
+# Python 3.10. Install the matching GPU wheels first for CUDA training.
+-r requirements-eval.txt
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.4.236
+requests==2.32.5
+gradio==6.33.0

@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 from evaluation import iou_xywh
-from final_metrics import VAL_OVERLAP, Review, calibrate, coco, ground_truth, load_case
+from final_metrics import VAL_OVERLAP, Review, calibrate, coco, load_case
 from predict_final import CASES, OUT
 from project_paths import ROOT, RUNS
 from train_final import JOBS
@@ -23,7 +23,7 @@ def save(path, value):
 
 def table(rows, path):
     with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(stream, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -119,33 +119,6 @@ def diagnostic(gt, ds, review, baseline):
     return {"size": spans, "fp_by_max_iou": dict(counts)}
 
 
-def class_diagnostics(summary, selected):
-    gt, dets = load_case("ten", "test")
-    single_gt, single = load_case(selected, "test")
-    assert [(a["id"], a["image_id"], a["bbox"]) for a in gt["annotations"]] == [
-        (a["id"], a["image_id"], a["bbox"]) for a in single_gt["annotations"]
-    ]
-    # Class-blind scoring keeps all surviving per-class NMS boxes including duplicates.
-    pooled = [dict(d, category_id=1) for d in dets]
-    train = ground_truth("e5_10", "train")[0]
-    count = Counter(a["category_id"] for a in train["annotations"])
-    hits = {}
-    for key, g, ds in [("named", gt, dets), ("pooled", single_gt, pooled), ("single", single_gt, single)]:
-        hits[key] = {aid for _, _, _, aid in Review(g, ds).match(0.25, 0.25) if aid is not None}
-    classes = summary["ten"]["metrics"]["classes"]
-    for cat in gt["categories"]:
-        cid = cat["id"]
-        subset = [a for a in gt["annotations"] if a["category_id"] == cid]
-        classes[cat["name"]].update(
-            train=count[cid],
-            test=len(subset),
-            small=sum(a["area"] < 1024 for a in subset),
-            **{k: sum(a["id"] in h for a in subset) for k, h in hits.items()},
-        )
-    summary["ten"]["pooled"] = {"metrics": coco(single_gt, pooled), "fixed": Review(single_gt, pooled).point()}
-    table([dict(label=k, **v) for k, v in classes.items()], OUT / "classes.csv")
-
-
 def training():
     logs = OUT / "training"
     logs.mkdir(exist_ok=True)
@@ -178,11 +151,7 @@ def main():
         training()
     if set(json.loads((OUT / "taco_audit.json").read_text())["validation_exclude_ids"]) != VAL_OVERLAP:
         raise ValueError("Verify the train/validation duplicates before scoring this archive.")
-    summary, samples, rows = {}, {}, []
-    base_hits = {}
-    for name in ["control", "transfer"]:
-        g, d = load_case(name, "test")
-        base_hits[CASES[name][1]] = {aid for _, _, _, aid in Review(g, d).match(0.25, 0.25) if aid is not None}
+    summary, rows = {}, []
     for case, (_, dataset, _, _) in CASES.items():
         meta = json.loads((OUT / "predictions" / (case + ".json")).read_text())
         if (
@@ -213,14 +182,17 @@ def main():
                 chosen = max(feasible, key=lambda v: v["threshold"][0])
                 item["recall_target"] = {"validation": chosen, "test": test.point(*chosen["threshold"])}
             metrics, matches = coco(gt, ds, return_matches=True)
-            n, samples[case] = grouped(gt, test, matches, metrics["AP50"])
-            item.update(metrics=metrics, groups=n, ci95=intervals(samples[case]))
+            n, samples = grouped(gt, test, matches, metrics["AP50"])
+            item.update(metrics=metrics, groups=n, ci95=intervals(samples))
         else:
             item["metrics"] = coco(gt, ds)
         if dataset == "campus":
             item["groups"] = dict(subsets(gt, ds))
-        if dataset in base_hits:
-            item["errors"] = diagnostic(gt, ds, test, base_hits[dataset])
+        if case == "ten":
+            # Compare the same post-NMS boxes with and without class labels.
+            single, _ = load_case("source", "test")
+            pooled = [dict(d, category_id=1) for d in ds]
+            item["pooled"] = {"metrics": coco(single, pooled), "fixed": Review(single, pooled).point()}
         summary[case] = item
         row = dict(
             case=case,
@@ -238,23 +210,6 @@ def main():
             flush=True,
         )
 
-    for case, draws in samples.items():
-        summary[case]["paired_vs_control"] = intervals(draws - samples["control"])
-    summary["high"]["paired_vs_up"] = intervals(samples["high"] - samples["up"])
-    primary = max(
-        ("source", "control", "up", "down", "high", "p2", "tta"),
-        key=lambda k: summary[k]["validation"]["metrics"]["AP50"],
-    )
-    campus = max(("adapt", "adapt_high"), key=lambda k: summary[k]["validation"]["metrics"]["AP50"])
-    config = {"selection": primary, "campus_selection": campus, "augment": primary == "tta"}
-    for key, case in [("", primary), ("adapted", campus), ("classes", "ten")]:
-        name, _, size, _ = CASES[case]
-        prefix = key + "_" if key else ""
-        config[key or "weights"] = f"runs/final/{name}/weights/best.pt"
-        config[prefix + "imgsz"] = size
-        config[prefix + "threshold"] = summary[case]["policies"]["global"]["threshold"][0]
-    class_diagnostics(summary, primary)
-    save(OUT / "app.json", config)
     table(rows, OUT / "comparison.csv")
     save(OUT / "metrics.json", summary)
 

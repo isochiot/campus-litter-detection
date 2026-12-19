@@ -21,7 +21,7 @@ E12 将含有可复制小目标的 TACO 训练场景重复采样，再把真实�
 
 ## 复现与核验
 
-在仓库根目录使用 Python 3.10 和 [requirements-final.txt](../../requirements-final.txt) 中的版本。需要本地 TACO 原始标注和 `data/e5_1`，缺少后者时先用 `python tools/prepare_final.py` 从本地归档准备。生成脚本会保护已有的 `data/ext_paste`，已有数据时只需执行第二条命令。
+在仓库根目录使用 Python 3.10 和 [requirements.txt](../../requirements.txt) 中的版本。需要本地 TACO 原始标注和 `data/e5_1`，缺少后者时先用 `python tools/prepare_final.py` 从本地归档准备。生成脚本会保护已有的 `data/ext_paste`，已有数据时只需执行第二条命令。
 
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python tools/prepare_paste.py

@@ -9,7 +9,6 @@ from itertools import product
 import numpy as np
 from evaluation import bucket_of, iou_xywh
 from predict_final import CASES, OUT
-from project_paths import ROOT
 from scipy.optimize import minimize
 from scipy.special import expit, logit
 
@@ -20,10 +19,9 @@ VAL_OVERLAP = {1084, 1157}
 
 
 def ground_truth(dataset, split):
-    path = ROOT / "data" / dataset / f"gt_coco_{split}.json"
-    if not path.is_file():
-        archive = OUT if dataset != "e5_broad" else OUT.parent / "extended"
-        path = archive / "ground_truth" / dataset / path.name
+    # Always pair saved predictions with the labels archived at inference.
+    archive = OUT if dataset != "e5_broad" else OUT.parent / "extended"
+    path = archive / "ground_truth" / dataset / f"gt_coco_{split}.json"
     gt = json.loads(path.read_text())
     scales = {}
     for im in gt["images"]:

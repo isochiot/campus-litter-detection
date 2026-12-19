@@ -12,7 +12,6 @@ from pathlib import Path
 from PIL import ImageDraw, ImageFont
 from project_paths import RESULTS, ROOT
 
-CONFIG = RESULTS / "final/app.json"
 EXTENDED_CONFIG = RESULTS / "extended/app.json"
 CAMPUS_WEIGHTS = ROOT / "runs/campustaco_final/repeat/weights/last.pt"
 REVIEW = 0.50
@@ -49,7 +48,7 @@ class Profile:
             raise ValueError("推理尺寸必须为正数。")
 
 
-def profiles(config=CONFIG, *, campustaco=False, **overrides):
+def profiles(config=EXTENDED_CONFIG, *, campustaco=False, **overrides):
     settings = json.loads(config.read_text(encoding="utf-8")) if config.is_file() else {}
     settings.update({key: value for key, value in overrides.items() if value is not None})
     size = settings.get("imgsz", 640)
@@ -77,9 +76,8 @@ def profiles(config=CONFIG, *, campustaco=False, **overrides):
             raise FileNotFoundError(path)
     if settings.get("broad"):
         path = ROOT / settings["broad"]
-        if not path.is_file():
-            raise FileNotFoundError(path)
-        models["六类识别"] = Profile(path, settings["broad_imgsz"], settings["broad_threshold"])
+        if path.is_file():
+            models["六类识别"] = Profile(path, settings["broad_imgsz"], settings["broad_threshold"])
     if campustaco:
         if not CAMPUS_WEIGHTS.is_file():
             raise FileNotFoundError(f"找不到本校微调权重 {CAMPUS_WEIGHTS}，请先完成 repeat 训练。")
@@ -296,8 +294,8 @@ def build_app(models, device):
 
 def parse_options(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--extended", action="store_true", help="使用扩展实验的通用权重和六类模型")
-    parser.add_argument("--campustaco", action="store_true", help="在扩展版中增加本校微调模型，默认仍为 E9")
+    parser.add_argument("--extended", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--campustaco", action="store_true", help="增加本校微调模型，默认仍为 E9")
     parser.add_argument("--weights", help="单类权重")
     parser.add_argument("--adapted", help="仅标注瓶子的航拍微调权重")
     parser.add_argument("--classes", help="十类权重")
@@ -306,9 +304,8 @@ def parse_options(argv=None):
     parser.add_argument("--device", default=None, help="CPU 用 cpu，首张显卡用 0")
     parser.add_argument("--port", type=int, default=7860)
     args = parser.parse_args(argv)
-    extended = args.extended or args.campustaco
-    config = EXTENDED_CONFIG if extended else CONFIG
-    if extended and not config.is_file():
+    config = EXTENDED_CONFIG
+    if not config.is_file():
         parser.error("缺少扩展实验配置，请先完成 E9、E15 的评估。")
     models = profiles(
         config,

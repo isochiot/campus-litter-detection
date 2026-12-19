@@ -15,7 +15,7 @@ fi
 if [[ ! -f data/campus/data.yaml ]]; then
     "$python_bin" tools/prepare_campus.py
 fi
-for job in source high p2 control ten adapt adapt_high; do
+for job in source high ten adapt adapt_high; do
     if [[ -f "runs/final/$job/training.json" && -f "runs/final/$job/weights/best.pt" ]]; then
         echo "Using completed training run $job"
     else
@@ -25,4 +25,3 @@ done
 "$python_bin" tools/predict_final.py --device "$device"
 "$python_bin" tools/analyze_final.py
 "$python_bin" tools/check_final.py
-"$python_bin" tools/figures_final.py

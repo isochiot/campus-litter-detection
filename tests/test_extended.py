@@ -3,6 +3,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import call, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -13,6 +14,24 @@ from train_extended import JOBS
 
 
 class ExtendedTests(unittest.TestCase):
+    def test_inference_and_archive_modes(self):
+        import eval_extended
+
+        with patch.object(eval_extended, "run") as run:
+            eval_extended.main(["--infer-all", "--device", "0"])
+            self.assertEqual(run.call_args_list, [call(k, "0", False) for k in eval_extended.EXPERIMENTS])
+            run.reset_mock()
+            eval_extended.main(["--from-archive"])
+            self.assertEqual(run.call_args_list, [call(k, "0", True) for k in eval_extended.EXPERIMENTS])
+            run.reset_mock()
+            eval_extended.main(["e9_tta", "--device", "cpu"])
+            run.assert_called_once_with("e9_tta", "cpu", False)
+            run.reset_mock()
+            for args in ([], ["--infer-all", "--from-archive"], ["--infer-all", "e9_tta"]):
+                with self.subTest(args=args), patch("sys.stderr"), self.assertRaises(SystemExit):
+                    eval_extended.main(args)
+            run.assert_not_called()
+
     def test_prior_archive(self):
         output = RESULTS / "final"
         gt, boxes = load_case("source", "test", dataset="e5_1", out=output)

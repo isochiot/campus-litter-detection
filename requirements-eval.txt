@@ -1,0 +1,8 @@
+# Offline scoring, plots and tests (Python 3.10).
+numpy==1.26.4
+scipy==1.15.3
+opencv-python==4.11.0.86
+pillow==11.3.0
+matplotlib==3.10.9
+pycocotools==2.0.11
+PyYAML==6.0.3

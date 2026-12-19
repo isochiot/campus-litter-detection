@@ -1,2 +1,0 @@
-# Optional local review interface. Install after requirements.txt.
-gradio==6.33.0

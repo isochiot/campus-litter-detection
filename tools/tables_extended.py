@@ -171,24 +171,6 @@ def main():
         s = metrics["e15_broad"]
         old, new = s["ten_in_six"]["metrics"]["classes"], s["metrics"]["classes"]
         write("six", [[k, old[k]["AP50"], new[k]["AP50"], old[k]["AP"], new[k]["AP"]] for k in new])
-    defaults = []
-    for k in BUDGET + ABLATION:
-        if k not in metrics:
-            continue
-        s = metrics[k]
-        o = s["policies"]["global"]
-        defaults.append(
-            [
-                k.replace("_", r"\_"),
-                o["threshold"][0],
-                o["precision"],
-                o["recall"],
-                o["small"],
-                o["f1"],
-                f"{o['fp_image']:.2f}",
-            ]
-        )
-    write("defaults", defaults)
 
 
 if __name__ == "__main__":

@@ -15,22 +15,6 @@
     "val_ap50": 0.49047,
     "epochs": 24
   },
-  "control": {
-    "seconds": 142.41923995900015,
-    "peak_allocated_MiB": 641.74853515625,
-    "peak_reserved_MiB": 832.0,
-    "parameters": 2604883,
-    "strides": [
-      8.0,
-      16.0,
-      32.0
-    ],
-    "initial": "runs/final/source/weights/best.pt",
-    "best_epoch": 5,
-    "val_ap": 0.34127,
-    "val_ap50": 0.48048,
-    "epochs": 8
-  },
   "high": {
     "seconds": 260.496757465,
     "peak_allocated_MiB": 2318.2099609375,
@@ -45,23 +29,6 @@
     "best_epoch": 8,
     "val_ap": 0.39152,
     "val_ap50": 0.53244,
-    "epochs": 8
-  },
-  "p2": {
-    "seconds": 155.76698134799994,
-    "peak_allocated_MiB": 1244.8310546875,
-    "peak_reserved_MiB": 1716.0,
-    "parameters": 2720436,
-    "strides": [
-      4.0,
-      8.0,
-      16.0,
-      32.0
-    ],
-    "initial": "runs/final/source/weights/best.pt",
-    "best_epoch": 8,
-    "val_ap": 0.34277,
-    "val_ap50": 0.47877,
     "epochs": 8
   },
   "ten": {

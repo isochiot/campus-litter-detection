@@ -52,7 +52,7 @@ AP50 按全部保留的预测分数排序，AP 取 IoU 0.50 至 0.95 的 COCO �
 
 ### 为什么保留多组结果
 
-- **中期计划的三种条件**在相同的 0.25 阈值下，E9 整图、原图微调整图、原图微调加切片依次命中 11、10、11 个目标。切片找回照片 000004 的一块纸片，误报从 11 增到 36，时延从 21.8 ms 升到 183.4 ms。原图微调加 TTA 也找到这块纸片，仍只有 11 个误报。
+- **整图与切片推理**在相同的 0.25 阈值下，E9 整图、原图微调整图、原图微调加切片依次命中 11、10、11 个目标。切片找回照片 000004 的一块纸片，误报从 11 增到 36，时延从 21.8 ms 升到 183.4 ms。原图微调加 TTA 也找到这块纸片，仍只有 11 个误报。
 - **增强的代价**在 0.25 下，四种 TTA 方案的命中对象完全相同。完整增强比原图微调多 33 个误报，其中 31 个净增来自最大 IoU 小于 0.1 的框。完整增强配合切片找到了花盆旁的纸团，达到 7/10 小目标命中，同时产生 103 个误报。AP50 较高并不能直接推断某个工作阈值下复核更省时。
 - **界面默认阈值**为 0.475。原图微调相对 E9 多漏照片 000004 的纸片，误报从 17 降到 6。完整增强相对原图微调多找到该纸片和照片 000014 的圆盖，代价是多 17 个误报。演示保留通用 E9 为默认，提供“本校微调”供对照。没有按这次测试排名改阈值或替换默认权重。
 
@@ -81,33 +81,45 @@ AP50 按全部保留的预测分数排序，AP 取 IoU 0.50 至 0.95 的 COCO �
 
 **误报示例。** 阈值为 0.25 时，四组模型都标出了样本 000007 中的同一片落叶。E9 和等量原图微调的置信度分别为 0.329 和 0.437，完整增强和减量增强分别为 0.583 和 0.596。默认阈值 0.475 过滤了前两组的误报。完整增强在 0.25 下共报出 4 个框，其中 2 个位于该样本，合计触发 3 个样本。
 
-本机可打开 `runs/campustaco_background/index.html`，或解压 `runs/campustaco_background/CampusTACO-background.zip` 后打开其中的 `index.html`。选择阈值 0.25，勾选“仅看有框”，点击照片 000007 即可核查落叶误报。
+## 离线核验
 
-## 复现与演示
-
-项目包保留训练记录、权重、测试框及预测。原始校园照片与掩膜单独保管，不随交付包分发。安装 [Python 3.10 依赖](../../requirements-final.txt) 后，在项目根目录即可离线核验。已有工作区使用 `.venv/bin/python`。
+在仓库根目录安装 [Python 3.10 评估依赖](../../requirements-eval.txt)。下面的命令可分别检查方案、整图得分、逐图计数与背景裁片。无需启动模型。若同一路径下存在本地权重，也会核对权重哈希。
 
 ```bash
 sha256sum -c results/campustaco_final/protocol.sha256
 python tools/eval_campustaco_final.py --from-archive
 python tests/test_campustaco_final.py --summary
 python tools/background_campustaco.py check
-python tools/tables_campustaco_final.py
-bash docs/final/build.sh --extended
-python tools/app.py --campustaco --device cpu
 ```
 
-离线复算会核对 72 行汇总和 384 条逐图记录。独立核验程序直接读取原始坐标预测，与 COCO 工具的匹配结果交叉检查。演示可将 `cpu` 改为 `0` 使用本机 GPU。默认选中通用单类检测，可选择“本校微调”比较同一张照片。正式微调权重位于 `runs/campustaco_final/{repeat,augmented,mild}/weights/last.pt`。
+整图复算核对 72 行汇总和 384 条逐图记录，背景复算核对 128 条逐片计数和 24 行汇总。`python tools/verify.py` 还会复算两折开发集、核验公开数据实验，并在临时目录比对报告表格。
 
-如需**重新训练**，请使用新的工作副本，保留原始数据目录 `CampusTACO/`、E9 父权重、冻结配置、`results/campustaco_pilot/comparison.csv` 和 `results/campustaco_final/protocol.sha256`。训练与评估的输出目录应为空，防止覆盖已归档结果。以下命令只适用于这种新副本。已有完整工作区直接用 `python tools/train_campustaco_final.py --check` 检查训练来源即可。
+## 重新训练
+
+在包含 [CampusTACO](../../CampusTACO/README.md) 的仓库中，按[环境说明](../../README.md)安装完整依赖。校园训练和计时使用 CUDA 设备 0。若已按公开数据指南运行完整的 `retrain.py`，可直接进行背景裁片实验。已有 E9 且只希望重跑校园实验时执行以下命令。
 
 ```bash
-python tools/prepare_campustaco.py
-python tools/augment_campustaco.py
-python tools/check_campustaco_aug.py
-python tools/train_campustaco_final.py
-python tools/eval_campustaco_final.py --infer
-python tools/tables_campustaco_final.py
+python tools/retrain.py --e9 runs/extended/e9_high/weights/best.pt --out runs/local-fit
 ```
 
-[开发阶段的训练与复现](campustaco_augmentation.md)另列。重新训练时运行时长和权重哈希可能变化。正式评估完成后请使用归档复算，后续实验保留本次结果作为历史对照。项目根目录运行 `python tools/package_campustaco_final.py` 可从完整工作区生成两份带 SHA-256 清单的压缩包。
+`--e9` 可指向另一份训练得到的 E9 检查点。`--out` 须是新目录。下文路径均相对于该目录。原始方案与仓库中的预测保持不变。
+
+1. [导出脚本](../../tools/prepare_campustaco.py)生成 `runs/campustaco_v03/{dev,test}/`。[增强和两折开发](campustaco_augmentation.md)只读取开发样本。试验会核对训练照片、粘贴供体和持出照片的所属组。
+2. [重训脚本](../../tools/retrain.py)校验划分与增强标注，在本次副本中记录 E9 和两折汇总的 SHA-256。原报告的阈值、训练预算和主对比保持固定。新方案保存在 `configs/campustaco_final.json`，校验值写入 `results/campustaco_final/protocol.sha256`。
+3. [最终训练](../../tools/train_campustaco_final.py)保存三个 `runs/campustaco_final/{repeat,augmented,mild}/weights/last.pt`，依次对应 Repeat、Full、Reduced。之后[测试脚本](../../tools/eval_campustaco_final.py)对四个模型各运行单次整图、TTA、切片三种推理。结果在 `results/campustaco_final/`。可用 `python tools/train_campustaco_final.py --check` 检查数据来源和训练预算。
+4. 如需核验新结果，在新目录运行 `python tools/eval_campustaco_final.py --from-archive`。若测试在完整配置之间中断，可在该目录运行 `python tools/eval_campustaco_final.py --resume`。保留已生成的训练和预测文件，避免不同批次结果混用。
+
+### 补充背景裁片实验
+
+在完成重训的输出目录中运行，完整重训用 `cd runs/retrain`，仅校园微调用 `cd runs/local-fit`。像素导出依赖 C++17、libpng 和 libjpeg 开发库。沿用已固定的 16 个测试窗口，另存本轮模型和裁片校验值。不要将这批裁片用于选模型。
+
+```bash
+mkdir -p .local/clean
+c++ -O2 -std=c++17 tools/extract_campus_roi.cpp -lpng -ljpeg -o .local/clean/extract_campus_roi
+python tools/background_campustaco.py prepare
+python tools/background_campustaco.py infer
+python tools/background_campustaco.py check
+python tools/background_campustaco.py package
+```
+
+打开 `runs/campustaco_background/index.html`，选择阈值 0.25，勾选「仅看有框」，点击 000007 检查落叶误报。裁片的坐标和筛选过程见[背景数据说明](../../results/campustaco_background/README.md)。

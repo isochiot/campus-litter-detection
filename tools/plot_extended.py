@@ -2,16 +2,18 @@
 
 import csv
 import json
-import shutil
 
 import matplotlib as mpl
 
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from final_metrics import Review, load_case
+from matplotlib.patches import Rectangle
 from matplotlib.ticker import PercentFormatter
 from project_paths import RESULTS, ROOT
 
+FIGURES = ROOT / "docs/final/figures"
 OUT = RESULTS / "extended"
 OLD = RESULTS / "final"
 COLORS = ["#953e18", "#147b77", "#1b3962", "#6955a0"]
@@ -70,24 +72,40 @@ def duration():
     bx.text(
         0.97, 0.965, "Dots mark score 0.25", va="top", ha="right", color="#465566", transform=bx.transAxes
     )
-    for ext in ("pdf", "png"):
-        fig.savefig(OUT / f"duration.{ext}", dpi=200, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(FIGURES / "duration.pdf", dpi=200, bbox_inches="tight", pad_inches=0.04, metadata={"CreationDate": None})
+    fig.savefig(OUT / "duration.png", dpi=200, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)
 
 
-def paper():
-    from figures_final import domain, examples
-    from tables_extended import NAMES
-    figures = ROOT / "docs/final/figures"
-    shutil.copyfile(OUT / "duration.pdf", figures / "duration.pdf")
-    if (OUT / "scores/e14_campus.json").exists():
-        summary = json.loads((OLD / "metrics.json").read_text())
-        summary["e14_campus"] = json.loads((OUT / "scores/e14_campus.json").read_text())
-        domain(summary, extra=["e14_campus"], names=NAMES, filename="extended_campus")
-    if (OUT / "scores/e9_high.json").exists() and (ROOT / "data/e5_1/images/test").exists():
-        examples("e9_high", filename="extended_examples.pdf", dataset="e5_1", out=OUT)
+def examples():
+    """Three TACO scenes selected for scale and background, prior to final model scoring."""
+    gt, dets = load_case("e9_high", "test", dataset="e5_1", out=OUT)
+    hits = {aid for _, _, _, aid in Review(gt, dets).match(.25, .25) if aid is not None}
+    images = {im["id"]: im for im in gt["images"]}
+    chosen = (227, 264, 625)
+    widths = [images[i]["width"] / images[i]["height"] for i in chosen]
+    fig, axes = plt.subplots(1, 3, figsize=(5.5, 1.98), gridspec_kw={"width_ratios": widths})
+    fig.subplots_adjust(left=.002, right=.998, bottom=0, top=.91, wspace=.05)
+    for i, ax in zip(chosen, axes, strict=True):
+        im = images[i]
+        photo = plt.imread(ROOT / "data/e5_1/images/test" / im["file_name"])
+        ax.imshow(photo, extent=(0, im["width"], im["height"], 0))
+        targets = [a for a in gt["annotations"] if a["image_id"] == i]
+        count = 0
+        for a in targets:
+            x, y, w, h = a["bbox"]
+            found = a["id"] in hits
+            count += found
+            for lw, col in [(1.7, "#132d38"), (.9, "#33ffde" if found else "#ffb12d")]:
+                ax.add_patch(Rectangle((x, y), w, h, fill=False, lw=lw, color=col))
+        ax.set_title(f"ID {i}    {count}/{len(targets)} found", fontsize=7.5, loc="left", pad=3)
+        ax.set_axis_off()
+    fig.savefig(FIGURES / "extended_examples.pdf", dpi=250, bbox_inches="tight", pad_inches=.01,
+                metadata={"CreationDate": None})
+    plt.close(fig)
 
 
 if __name__ == "__main__":
     duration()
-    paper()
+    if (OUT / "scores/e9_high.json").exists() and (ROOT / "data/e5_1/images/test").exists():
+        examples()

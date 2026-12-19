@@ -1,6 +1,6 @@
 # CampusTACO v0.3 独立测试归档
 
-[结果与复现](../../docs/guides/campustaco_final.md) · [论文第 6–7 页](../../docs/final_report_revised.pdf#page=6) · [固定方案](../../configs/campustaco_final.json) · [开发阶段](../campustaco_pilot/README.md)
+[结果与复现](../../docs/guides/campustaco_final.md) · [论文第 7–8 页](../../docs/final_report_revised.pdf#page=7) · [固定方案](../../configs/campustaco_final.json) · [开发阶段](../campustaco_pilot/README.md)
 
 - `training/` 保存三个最终微调任务的训练配置、每轮损失、耗时、训练来源清单和权重哈希。训练只使用 ID 1516–1533。
 - `ground_truth.json` 记录前两批 16 张图的原图尺寸、哈希和 22 个框。检测统一为类别 1，`source_category` 保留原始类别。

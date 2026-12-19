@@ -16,9 +16,7 @@ OUTPUT = RUNS / "final"
 JOBS = {
     # name: (dataset, input size, epochs, batch, multi-scale jitter, initial LR)
     "source": ("e5_1", 640, 24, 16, 0.15, 0.0015),
-    "control": ("e5_1", 640, 8, 4, 0.0, 0.0005),
     "high": ("e5_1", 1280, 8, 4, 0.0, 0.0005),
-    "p2": ("e5_1", 640, 8, 4, 0.0, 0.0005),
     "ten": ("e5_10", 640, 16, 16, 0.15, 0.001),
     "adapt": ("campus", 640, 20, 4, 0.0, 0.0008),
     "adapt_high": ("campus", 1280, 20, 4, 0.0, 0.0008),
@@ -68,8 +66,6 @@ def train(job, device):
     if job == "adapt_high":
         source = OUTPUT / "high/weights/best.pt"
     model = YOLO(str(source))
-    if job == "p2":
-        model = extend_p2(model)
     start = perf_counter()
     model.train(
         data=str(ROOT / "data" / dataset / "data.yaml"),

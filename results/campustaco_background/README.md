@@ -17,7 +17,7 @@
 
 本地裁片包 `runs/campustaco_background/CampusTACO-background.zip` 内附原始像素 PNG、空白 YOLO 标签、原图坐标清单、统计表和离线页面。解压后打开 `index.html` 可查看全部背景、切换模型及阈值、查看误报位置。与模型交付包分开保存，仅供本地项目使用。
 
-项目根目录下用以下命令可只读核验预测及汇总。依赖沿用 `requirements-final.txt`。无本地原图时，最后一条命令跳过像素检查。
+项目根目录下用以下命令可只读核验预测及汇总。依赖沿用 `requirements.txt`。无本地原图时，最后一条命令跳过像素检查。
 
 ```bash
 sha256sum -c results/campustaco_background/regions.sha256

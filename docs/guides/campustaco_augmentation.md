@@ -1,6 +1,6 @@
 # CampusTACO 校园照片增强与开发集试验
 
-[本地样本对照页](../../data/campustaco_aug/preview.html) · [增强数据压缩包](../../runs/campustaco_v03/CampusTACO-augmented.zip) · [分组与阈值对照表](../../results/campustaco_pilot/comparison.csv) · [逐目标匹配记录](../../results/campustaco_pilot/metrics.json)
+[分组与阈值对照表](../../results/campustaco_pilot/comparison.csv) · [逐目标匹配记录](../../results/campustaco_pilot/metrics.json)
 
 本页记录开发阶段。[最终微调和 16 张留出照片的测试](campustaco_final.md)已在固定方案后完成。
 
@@ -54,15 +54,14 @@
 
 ## 本地使用与复现
 
-解压增强包后打开 `preview.html`，可切换照片、变换类型和标注框。图片中没有烧录方框。YOLO 检测标签统一为类别 0，COCO 检测框统一为类别 1，标注的 `source_id` 指向开发集原始实例，`pasted` 标记粘贴物。未生成新的分割掩膜。直接用单个目录随机分割会造成泄漏。两份 YAML 已把另一组的原始照片指定为验证数据。
-
-本地已有增强数据和开发集，以下命令可在项目根目录重建到一个空目录并离线复算指标。依赖沿用 `requirements-final.txt`。
+使用 [README](../../README.md) 的 Python 环境。在没有生成过开发数据的目录中，以下步骤只需 CPU 和仓库中的校园源数据。
 
 ```bash
-source .venv/bin/activate
-python tools/augment_campustaco.py --out runs/campustaco_rebuilt
+python tools/prepare_campustaco.py
+python tools/augment_campustaco.py
 python tools/check_campustaco_aug.py
-python tools/pilot_campustaco.py --stage score --check-local
 ```
 
-[生成脚本](../../tools/augment_campustaco.py)的默认输出为 `data/campustaco_aug`。训练程序读取该目录。完整试验使用[微调脚本](../../tools/pilot_campustaco.py)中的固定配置与组别。新工作区从 `runs/campustaco_v03/dev`、`runs/extended/e9_high/weights/best.pt` 和增强数据开始，执行 `python tools/pilot_campustaco.py --stage all --device 0`。该程序会保护已存在的微调目录与预测。只从归档复算时可用 `--stage score`，省略 `--check-local`。
+检查通过时应有 144 张图、223 个框和 108 个粘贴实例。打开 `data/campustaco_aug/preview.html` 可切换照片、变换类型和标注框。YOLO 检测标签统一为类别 0，COCO 框统一为类别 1。`source_id` 指向原始实例，`pasted` 标记粘贴物。两份 YAML 均把另一组的原始照片指定为验证数据，请保持来源分组。
+
+仅复算开发集可运行 `python tools/pilot_campustaco.py --stage score`，它会更新 `results/campustaco_pilot/` 的汇总表和 JSON。若要保留所有归档文件不变，运行 `python tools/verify.py`。从 E9 开始重新训练和推理请用[校园重训入口](campustaco_final.md#重新训练)，它会在独立目录内完成以上步骤并进行两折训练。

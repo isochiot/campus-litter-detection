@@ -13,10 +13,7 @@ Features
 Usage
 -----
     # original-resolution JPEGs, ~4.6 GB
-    python tools/download_parallel.py --size orig --workers 48
-
-    # Earlier subset of 1,034 thumbnails. Missing URLs are skipped by default.
-    python tools/download_parallel.py --size 640 --workers 48
+    python tools/download_parallel.py --workers 48
 
     # smoke test on the first 20 images
     python tools/download_parallel.py --limit 20
@@ -47,9 +44,8 @@ BAR_EMPTY = "\u2591"
 class Progress:
     """Thread-safe counter + single-line renderer."""
 
-    def __init__(self, total: int, label: str, quiet: bool = False, ascii_bar: bool = False):
+    def __init__(self, total: int, quiet: bool = False, ascii_bar: bool = False):
         self.total = total
-        self.label = label
         self.quiet = quiet
         self.full = "#" if ascii_bar else BAR_FULL
         self.empty = "-" if ascii_bar else BAR_EMPTY
@@ -130,25 +126,6 @@ def fmt_dur(seconds: float) -> str:
     return f"{s}s"
 
 
-def pick_url(image: dict, size: str, fallback_orig: bool = False) -> str | None:
-    if size == "640":
-        thumb = image.get("flickr_640_url")
-        if thumb:
-            return thumb
-        # 466/1500 images have no thumbnail; default is to skip them rather than
-        # silently pull the multi-megabyte original into the thumbnail cache.
-        return image.get("flickr_url") if fallback_orig else None
-    return image.get("flickr_url")
-
-
-def dest_path(data_dir: str, file_name: str, size: str) -> str:
-    # Keep the batch_N/ layout for originals so the annotations stay valid;
-    # park thumbnails in a parallel tree so both caches can coexist.
-    if size == "640":
-        return os.path.join(data_dir, "thumb640", file_name)
-    return os.path.join(data_dir, file_name)
-
-
 def download_one(session, url: str, path: str, retries: int, timeout: float):
     """Returns (status, bytes_written, size_on_disk, error)."""
     if os.path.isfile(path):
@@ -197,13 +174,6 @@ def main() -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("--annotations", default=ANNOTATIONS, help="path to annotations.json")
-    ap.add_argument("--size", choices=("orig", "640"), default="orig", help="original JPEGs or 640px thumbnails")
-    ap.add_argument(
-        "--fallback-orig",
-        action="store_true",
-        help="with --size 640, download the original for images that have no thumbnail URL "
-        "(off by default: those would waste bandwidth, resize them locally instead)",
-    )
     ap.add_argument("--workers", type=int, default=48, help="concurrent connections (48 measured optimal)")
     ap.add_argument("--retries", type=int, default=4)
     ap.add_argument("--timeout", type=float, default=45.0)
@@ -229,18 +199,15 @@ def main() -> int:
     tasks = []
     missing_url = 0
     for im in images:
-        url = pick_url(im, args.size, args.fallback_orig)
+        url = im.get("flickr_url")
         if not url:
             missing_url += 1
             continue
-        tasks.append((url, dest_path(data_dir, im["file_name"], args.size)))
+        tasks.append((url, os.path.join(data_dir, im["file_name"])))
 
-    print(f"TACO 下载   size={args.size}   workers={args.workers}   图片 {len(tasks)} 张   目标 {data_dir}")
+    print(f"TACO 下载   原图   workers={args.workers}   图片 {len(tasks)} 张   目标 {data_dir}")
     if missing_url:
-        if args.size == "640" and not args.fallback_orig:
-            print(f"            {missing_url} 张无缩略图 URL，已跳过（原图下完后可在本地缩放补齐）")
-        else:
-            print(f"            {missing_url} 张无可用 URL，已跳过")
+        print(f"            {missing_url} 张无可用 URL，已跳过")
     if args.dry_run:
         for url, path in tasks[:10]:
             print(f"  {url}\n    -> {path}")
@@ -256,7 +223,7 @@ def main() -> int:
         url, path = item
         return download_one(local.s, url, path, args.retries, args.timeout)
 
-    progress = Progress(len(tasks), args.size, quiet=args.quiet, ascii_bar=args.ascii)
+    progress = Progress(len(tasks), quiet=args.quiet, ascii_bar=args.ascii)
     failures: list[tuple[str, str]] = []
     pool = ThreadPoolExecutor(max_workers=args.workers)
 

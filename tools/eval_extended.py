@@ -10,7 +10,7 @@ import numpy as np
 import yaml
 from analyze_final import diagnostic, grouped, intervals, save, subsets, table
 from final_metrics import Review, calibrate, coco, load_case
-from predict_final import infer
+from predict_final import CASES, infer
 from project_paths import RESULTS, ROOT, RUNS
 
 DEST = RESULTS / "extended"
@@ -169,7 +169,13 @@ def report():
         rows.append(row)
     table(rows, DEST / "comparison.csv")
     if "e9_high" in scores and "e15_broad" in scores:
-        app = json.loads((RESULTS / "final/app.json").read_text())
+        campus = max(("adapt", "adapt_high"), key=lambda k: old[k]["validation"]["metrics"]["AP50"])
+        app = {"campus_selection": campus}
+        for key, case in (("adapted", campus), ("classes", "ten")):
+            job, _, size, _ = CASES[case]
+            app[key] = f"runs/final/{job}/weights/best.pt"
+            app[f"{key}_imgsz"] = size
+            app[f"{key}_threshold"] = old[case]["policies"]["global"]["threshold"][0]
         primary = max(
             (name for name in ("e9_high", "e9_tta") if name in scores),
             key=lambda name: scores[name]["validation"]["metrics"]["AP50"],
@@ -202,11 +208,23 @@ def run(case, device, from_archive=False):
     report()
 
 
-if __name__ == "__main__":
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("cases", choices=EXPERIMENTS, nargs="+")
+    ap.add_argument("cases", nargs="*", metavar="CASE", help="One or more named configurations")
     ap.add_argument("--device", default="0")
-    ap.add_argument("--from-archive", action="store_true")
-    args = ap.parse_args()
-    for name in args.cases:
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--from-archive", action="store_true", help="Rescore saved predictions, all cases by default")
+    mode.add_argument("--infer-all", action="store_true", help="Regenerate all predictions with existing checkpoints")
+    args = ap.parse_args(argv)
+    if args.infer_all and args.cases:
+        ap.error("--infer-all cannot be combined with named cases.")
+    if not (args.cases or args.from_archive or args.infer_all):
+        ap.error("Specify a case, --infer-all, or --from-archive.")
+    if set(args.cases) - EXPERIMENTS.keys():
+        ap.error(f"Available cases: {', '.join(EXPERIMENTS)}")
+    for name in args.cases or EXPERIMENTS:
         run(name, args.device, args.from_archive)
+
+
+if __name__ == "__main__":
+    main()

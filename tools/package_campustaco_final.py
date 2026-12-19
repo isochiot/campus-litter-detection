@@ -57,12 +57,13 @@ def source_files():
     files = [PAPER / "neurips_2025.sty", *PAPER.glob("extended*.tex")]
     figures = ("duration.pdf", "extended_examples.pdf", "extended_local.pdf", "extended_local_app.png")
     files.extend(PAPER / "figures" / name for name in figures)
-    files.extend(f for f in PAPER.glob("tables/ext_*.tex") if f.name != "ext_defaults.tex")
+    files.extend(PAPER.glob("tables/ext_*.tex"))
     return {"main.tex" if f.name == "extended.tex" else f.relative_to(PAPER).as_posix(): f for f in files}
 
 
 def bundle_files():
     files = [ROOT / "README.md", ROOT / "data/annotations.json", *ROOT.glob("requirements*.txt")]
+    files.append(PAPER / "neurips-source.zip")
     files.extend(ROOT / "weights" / f"yolo11{s}.pt" for s in ("n", "s"))
     for folder in ("docs", "tools", "tests", "configs", "results", "licenses"):
         for f in (ROOT / folder).rglob("*"):
@@ -81,10 +82,13 @@ def bundle_files():
                 files.append(f)
     entries = {p.relative_to(ROOT).as_posix(): p for p in files}
     # Use the archived, project-relative YAML copies instead of absolute training paths.
-    for group, count in (("final", 7), ("extended", 12), ("campustaco_final", 3), ("campustaco_pilot", 6)):
+    for group, count in (("final", 5), ("extended", 12), ("campustaco_final", 3), ("campustaco_pilot", 6)):
         campus = group.startswith("campustaco_")
         filename = "last.pt" if campus else "best.pt"
         weights = sorted((ROOT / "runs" / group).glob(f"*/weights/{filename}"))
+        if group == "final":
+            jobs = read(RESULTS / "final/training/summary.json")
+            weights = [p for p in weights if p.parent.parent.name in jobs]
         if group == "campustaco_pilot" and not weights:
             continue
         require(len(weights) == count, f"Expected {count} {group} checkpoints, found {len(weights)}")
@@ -98,11 +102,6 @@ def bundle_files():
             entries[f"{prefix}/training.json"] = (
                 archive / f"{run.name}.json" if campus else run / "training.json"
             )
-    old = ROOT / "runs/extended/CampusLitter-extended.zip"
-    if old.exists():
-        with ZipFile(old) as z:
-            missing = set(z.namelist()) - entries.keys() - {"SHA256SUMS"}
-            require(not missing, f"Missing legacy members {sorted(missing)}")
     return entries
 
 
@@ -211,6 +210,7 @@ def write_zip(path, entries, hashes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Check inputs only, without creating ZIPs")
+    parser.add_argument("--output", type=Path, default=DEST, help="Destination directory for both ZIPs")
     args = parser.parse_args()
     bundle = bundle_files()
     hashes = fingerprints(bundle)
@@ -227,13 +227,14 @@ def main():
     if args.check:
         return
     # Only replace previous final outputs once both new ZIPs have passed the read-back checks.
-    with TemporaryDirectory(dir=DEST) as temporary:
+    args.output.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=args.output) as temporary:
         for name, entries, checksums in packages:
             write_zip(Path(temporary) / name, entries, checksums)
         for name, _, _ in packages:
-            dest = DEST / name
+            dest = args.output / name
             (Path(temporary) / name).replace(dest)
-            print(f"{sha(dest)}  {dest.relative_to(ROOT)}  ({dest.stat().st_size:,} bytes)")
+            print(f"{sha(dest)}  {dest}  ({dest.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":

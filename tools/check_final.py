@@ -5,14 +5,13 @@ import math
 
 import numpy as np
 from evaluation import recall_by_bucket
-from final_metrics import load_case
+from final_metrics import Review, coco, load_case
 from predict_final import CASES, OUT
 
 
 def main():
     report = json.loads((OUT / "metrics.json").read_text())
     assert set(report) == set(CASES)
-    selected = json.loads((OUT / "app.json").read_text())
     n = 0
     for k, item in report.items():
         gt, detections = load_case(k, "test")
@@ -27,7 +26,7 @@ def main():
                 assert set(f["boxes"][:, 0]) <= set(f["ids"])
                 assert len(f["ids"]) == len(f["ms"]) == len(set(f["ids"]))
                 assert np.isfinite(f["boxes"]).all() and (f["ms"] > 0).all()
-                assert (f["views"] == (7 if k.endswith("_tile") else 3 if k == "tta" else 1)).all()
+                assert (f["views"] == (7 if k.endswith("_tile") else 1)).all()
                 if split == "test":
                     assert len(f["ids"]) == item["images"] == len(gt["images"])
                     assert math.isclose(np.median(f["ms"]), item["latency"]["p50_ms"])
@@ -35,12 +34,11 @@ def main():
         for rule, decision in item["validation"]["selected"].items():
             assert decision["fp_image"] <= 1
             assert item["policies"][rule]["threshold"] == decision["threshold"]
+        assert coco(gt, detections) == item["metrics"], k
         if k == "ten":
-            classes = item["metrics"]["classes"].values()
-            assert sum(d["test"] for d in classes) == n_gt
-            assert sum(d["named"] for d in classes) == p["tp"]
-            assert sum(d["pooled"] for d in classes) == item["pooled"]["fixed"]["tp"]
-            assert sum(d["single"] for d in classes) == report[selected["selection"]]["fixed"]["tp"]
+            single, _ = load_case("source", "test")
+            pooled = [dict(d, category_id=1) for d in detections]
+            assert Review(single, pooled).point() == item["pooled"]["fixed"]
         else:
             reference = recall_by_bucket(gt, detections, thresholds=(0.25,))["0.25"]
             for field in ["small", "medium", "large", "fp_per_image", "overall", "precision"]:

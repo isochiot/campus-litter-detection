@@ -19,24 +19,17 @@ class DatasetTests(unittest.TestCase):
     def test_frozen_splits(self):
         meta = read_json(ROOT / "data/annotations.json")
         full = read_json(ROOT / "configs/splits/full.json")["split_of"]
-        subset = read_json(ROOT / "configs/splits/subset.json")["split_of"]
         self.assertEqual(set(full), {str(im["id"]) for im in meta["images"]})
         self.assertEqual(Counter(full.values()), {"train": 1095, "val": 199, "test": 206})
-        self.assertEqual(Counter(subset.values()), {"train": 729, "val": 149, "test": 156})
-        self.assertLessEqual(subset.items(), full.items())
         targets = Counter(full[str(ann["image_id"])] for ann in meta["annotations"])
         self.assertEqual(targets, {"train": 3450, "val": 690, "test": 644})
-        for path in (ROOT / "results").glob("*.json"):
-            report = read_json(path)
-            for metrics in report["results"].values():
-                self.assertEqual(sum(metrics["counts"].values()), targets[report["split"]])
 
-    def test_thumbnail_conversion_and_overwrite_protection(self):
+    def test_resized_conversion_and_overwrite_protection(self):
         from PIL import Image
 
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            image = base / "thumb640x/batch_1/000001.jpg"
+            image = base / "upright1280/batch_1/000001.jpg"
             image.parent.mkdir(parents=True)
             Image.new("RGB", (100, 50)).save(image)
             ann_path = base / "annotations.json"
@@ -48,7 +41,7 @@ class DatasetTests(unittest.TestCase):
             out = base / "converted"
             command = [
                 sys.executable, "-X", "utf8", str(ROOT / "tools/taco2yolo.py"),
-                "--annotations", str(ann_path), "--source", "thumb640x",
+                "--annotations", str(ann_path), "--source", "upright1280",
                 "--reuse-split", "configs/splits/full.json", "--out", str(out),
             ]
             subprocess.run(command, cwd=tmp, check=True, capture_output=True)
